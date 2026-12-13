@@ -42,6 +42,10 @@ svg.logo.dark{--ink:#F7F1E8;--acc:#F07845;--soft:#000}
 .acc{fill:var(--acc);transition:fill .7s ease .15s}
 .accs{stroke:var(--acc);transition:stroke .7s ease .15s}
 .shd{fill:var(--soft);transition:fill .7s ease}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,300px));gap:18px}
+.vids figure{margin:0;background:#fff;border-radius:22px;padding:12px;display:grid;gap:8px}
+.vids video{width:100%;aspect-ratio:9/16;border-radius:14px;background:#F7F1E8;display:block}
+.vids figcaption{font-size:14px;color:#4A5568;line-height:1.4}.vids figcaption b{color:#172B40}
 @media(max-width:760px){.top{grid-template-columns:1fr}.reel{margin:0 auto}.ctl{justify-content:center}}
 </style>
 </head>
@@ -67,6 +71,12 @@ svg.logo.dark{--ink:#F7F1E8;--acc:#F07845;--soft:#000}
   <div class="cd"><b>Вариант 3. Из дома в новый дом</b><ol><li>«how to move» выезжает по буквам.</li><li>Первая «o» становится домиком.</li><li>Из домика рисуется пунктир маршрута, по нему летит точка.</li><li>Точка долетает, последняя «o» превращается в метку с отскоком и кругами.</li><li>Перекраска в Metro Signal.</li></ol></div>
   <div class="cd"><b>Как смотреть</b>Кнопка «Медленно» замедляет ролик вдвое, чтобы рассмотреть каждое движение. «По кругу» выключает автосмену вариантов.</div>
  </div>
+</div>
+
+<h2>Ролики из Higgsfield</h2>
+<div class="vids">
+<figure><video src="logo/logo-1-pin.mp4" controls playsinline loop muted autoplay preload="metadata"></video><figcaption><b>1. Метка.</b> 5 секунд, со звуком: включите звук в плеере.</figcaption></figure>
+<figure><video src="logo/logo-3-route.mp4" controls playsinline loop muted autoplay preload="metadata"></video><figcaption><b>3. Из дома в новый дом.</b> 5 секунд, со звуком: включите звук в плеере.</figcaption></figure>
 </div>
 
 <h2>Статичные версии</h2>
