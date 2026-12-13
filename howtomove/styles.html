@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HowToMove style directions</title>
+<meta name="claude:search" content="Six high fidelity visual directions for the HowToMove relocation app home screen with the Orbi bird mascot: editorial, aurora glass, bento, sage, neo brutal and liquid glass.">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;background:#ECEDEF;color:#111;padding:40px 24px 60px;-webkit-font-smoothing:antialiased}
+.intro{max-width:1180px;margin:0 auto 28px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.intro h1{font-family:ui-serif,"New York",Georgia,serif;font-weight:500;font-size:40px;letter-spacing:-.02em}
+.intro p{color:#5c6068;max-width:520px;font-size:15px;line-height:1.5}
+.wall{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px 28px}@media(min-width:1100px){.wall{grid-template-columns:repeat(3,1fr)}}
+.col h2{font-size:18px;font-weight:650;margin:16px 4px 4px;letter-spacing:-.01em}
+.col p{font-size:14px;color:#5c6068;margin:0 4px;line-height:1.45}
+.col .ref{font-size:12px;color:#8a8e96;margin-top:6px}
+.ph{width:100%;max-width:340px;aspect-ratio:340/720;margin:0 auto;border-radius:46px;overflow:hidden;position:relative;box-shadow:0 30px 60px -30px #0006,0 0 0 10px #111,0 0 0 11px #333}
+.scr{position:absolute;inset:0;padding:54px 20px 0;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.sb{position:absolute;top:16px;left:30px;right:30px;display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.island{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:96px;height:28px;background:#000;border-radius:20px}
+.tabbar{position:absolute;left:16px;right:16px;bottom:18px;height:62px;border-radius:24px;display:flex;justify-content:space-around;align-items:center}
+.tabbar svg{width:22px;height:22px}
+.oi{display:block;width:100%;height:auto}
+.row{display:flex;align-items:center;gap:12px}
+.ck{width:22px;height:22px;border-radius:8px;flex:none;display:grid;place-items:center}
+.small{font-size:12px}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* A editorial */
+.a{background:#F7F7F5;color:#141414}
+.a .sb{color:#141414}
+.a .greet{font-family:ui-serif,"New York",Georgia,serif;font-size:34px;line-height:1.02;letter-spacing:-.03em;font-weight:500}
+.a .greet em{font-style:italic;color:#2B44FF}
+.a .meta{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7b7b7b;border-top:1px solid #141414;padding-top:8px}
+.a .hero{display:grid;grid-template-columns:1fr 112px;gap:10px;align-items:end;border-bottom:1px solid #d9d9d5;padding-bottom:14px}
+.a .big{font-family:ui-serif,"New York",Georgia,serif;font-size:64px;line-height:.9;letter-spacing:-.04em}
+.a .big small{font-size:18px;color:#7b7b7b;letter-spacing:0}
+.a .seg{display:flex;gap:4px;margin-top:10px}.a .seg i{flex:1;height:4px;background:#e2e2de}.a .seg i.on{background:#141414}.a .seg i.cur{background:#2B44FF}
+.a .next{background:#141414;color:#fff;border-radius:18px;padding:16px}
+.a .next .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9aa4ff}
+.a .next b{display:block;font-family:ui-serif,"New York",Georgia,serif;font-weight:500;font-size:22px;margin:6px 0 12px;letter-spacing:-.01em}
+.a .next .go{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.a .next .go span:last-child{width:34px;height:34px;border-radius:50%;background:#2B44FF;display:grid;place-items:center}
+.a .li{border-bottom:1px solid #e2e2de;padding:10px 0;font-size:14px}
+.a .li .ck{border:1.5px solid #141414;border-radius:50%}
+.a .li .dt{margin-left:auto;font-size:12px;color:#7b7b7b}
+.a .tabbar{background:#141414;color:#8c8c8c}.a .tabbar .on{color:#fff}
+
+/* B aurora glass */
+.b{background:#07080F;color:#fff}
+.b .blob{position:absolute;border-radius:50%;filter:blur(50px)}
+.b .sb{color:#fff;z-index:2}
+.b .scr{z-index:1}
+.b .glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:26px}
+.b .top{display:flex;justify-content:space-between;align-items:center}
+.b .top b{font-size:26px;font-weight:700;letter-spacing:-.03em}
+.b .top .av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#8B7CFF,#43E0C8)}
+.b .hero{padding:16px;display:grid;grid-template-columns:1fr 118px;align-items:center;position:relative}
+.b .pct{font-size:48px;font-weight:700;letter-spacing:-.04em;line-height:1;background:linear-gradient(90deg,#fff,#b9b2ff);-webkit-background-clip:text;color:transparent}
+.b .ring{height:6px;border-radius:6px;background:rgba(255,255,255,.12);margin-top:12px;overflow:hidden}
+.b .ring i{display:block;width:40%;height:100%;background:linear-gradient(90deg,#7B6CFF,#43E0C8);border-radius:6px;box-shadow:0 0 12px #7B6CFF}
+.b .chips{display:flex;gap:8px}
+.b .chip{padding:8px 12px;border-radius:14px;font-size:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.b .chip.on{background:#fff;color:#07080F;font-weight:600}
+.b .next{padding:16px}
+.b .next .k{font-size:12px;color:#43E0C8;font-weight:600}
+.b .next b{display:block;font-size:19px;font-weight:650;margin:6px 0 4px;letter-spacing:-.01em}
+.b .btn{margin-top:12px;height:44px;border-radius:14px;background:linear-gradient(90deg,#7B6CFF,#5B8CFF);display:grid;place-items:center;font-weight:600;font-size:14px;box-shadow:0 10px 30px -10px #7B6CFF}
+.b .li{padding:12px 14px;font-size:14px}
+.b .li .ck{border:1.5px solid rgba(255,255,255,.35)}
+.b .li .dt{margin-left:auto;color:rgba(255,255,255,.5);font-size:12px}
+.b .tabbar{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:rgba(255,255,255,.45);z-index:3}.b .tabbar .on{color:#fff}
+
+/* C bento */
+.c{background:#E9EBF0;color:#0F172A}
+.c .sb{color:#0F172A}
+.c .top{display:flex;justify-content:space-between;align-items:center}
+.c .top .t{font-size:13px;color:#64748B}
+.c .top b{display:block;font-size:24px;font-weight:700;letter-spacing:-.03em;color:#0F172A}
+.c .top .av{width:40px;height:40px;border-radius:14px;background:#0F172A;color:#fff;display:grid;place-items:center;font-weight:700}
+.c .bento{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.c .tile{background:#fff;border-radius:24px;padding:14px;box-shadow:0 1px 0 #fff inset,0 8px 20px -14px #0F172A55}
+.c .sky{grid-column:span 2;background:linear-gradient(160deg,#B8D4FF 0%,#DCE7FF 55%,#F2F5FF 100%);display:grid;grid-template-columns:1fr 120px;align-items:end;padding:16px 10px 0 16px;overflow:hidden}
+.c .sky .lab{font-size:12px;font-weight:600;color:#3B5BDB;background:#ffffffaa;border-radius:10px;padding:4px 8px;display:inline-block}
+.c .sky b{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em;margin:8px 0 4px}
+.c .sky .s{font-size:12px;color:#475569;margin-bottom:16px}
+.c .num{font-size:30px;font-weight:750;letter-spacing:-.04em;line-height:1}
+.c .num small{font-size:13px;color:#94A3B8;font-weight:600}
+.c .cap{font-size:12px;color:#64748B;margin-top:4px}
+.c .bars{display:flex;gap:4px;align-items:end;height:30px;margin-top:10px}.c .bars i{flex:1;background:#E2E8F0;border-radius:4px}.c .bars i.on{background:#4C6EF5}
+.c .next{grid-column:span 2;display:flex;align-items:center;gap:12px}
+.c .next .ic{width:44px;height:44px;border-radius:14px;background:#EEF2FF;color:#4C6EF5;display:grid;place-items:center;flex:none}
+.c .next b{font-size:15px;font-weight:650;display:block}
+.c .next .go{margin-left:auto;width:36px;height:36px;border-radius:12px;background:#0F172A;color:#fff;display:grid;place-items:center;flex:none}
+.c .tabbar{background:#0F172A;color:#64748B}.c .tabbar .on{color:#fff}
+
+/* D sage */
+.d{background:#E4E9E1;color:#17261D}
+.d .sb{color:#17261D}
+.d .top{display:flex;justify-content:space-between;align-items:center}
+.d .top b{font-family:ui-serif,"New York",Georgia,serif;font-weight:500;font-size:28px;letter-spacing:-.02em}
+.d .top .pill{font-size:12px;padding:6px 10px;border-radius:20px;background:#17261D;color:#E4E9E1}
+.d .hero{background:#1F3A2B;color:#EAF0E6;border-radius:30px;padding:18px 18px 0;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 130px;align-items:end}
+.d .hero .arc{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px solid #ffffff22}
+.d .hero .arc2{position:absolute;right:-20px;top:-20px;width:140px;height:140px;border-radius:50%;border:1px solid #ffffff22}
+.d .hero .k{font-size:12px;color:#B9D3A8}
+.d .hero b{display:block;font-family:ui-serif,"New York",Georgia,serif;font-weight:500;font-size:26px;line-height:1.05;margin:6px 0 10px}
+.d .dots{display:flex;gap:6px;margin-bottom:18px}.d .dots i{width:22px;height:6px;border-radius:6px;background:#ffffff2a}.d .dots i.on{background:#CDE8A0}
+.d .card{background:#F4F6F1;border-radius:22px;padding:16px}
+.d .card .k{font-size:12px;color:#5E7A62;font-weight:600}
+.d .card b{display:block;font-size:17px;font-weight:650;margin:4px 0 12px}
+.d .btn{height:44px;border-radius:22px;background:#17261D;color:#EAF0E6;display:flex;justify-content:space-between;align-items:center;padding:0 6px 0 18px;font-size:14px;font-weight:600}
+.d .btn span:last-child{width:32px;height:32px;border-radius:50%;background:#CDE8A0;color:#17261D;display:grid;place-items:center}
+.d .li{padding:10px 4px;font-size:14px;border-bottom:1px solid #cdd6c8}
+.d .li .ck{border:1.5px solid #17261D;border-radius:50%}
+.d .li .dt{margin-left:auto;font-size:12px;color:#5E7A62}
+.d .tabbar{background:#F4F6F1;color:#8BA08D}.d .tabbar .on{color:#17261D}
+
+/* E neubrutal */
+.e{background:#F3F3F1;color:#0A0A0A}
+.e .sb{color:#0A0A0A}
+.e .bx{border:2.5px solid #0A0A0A;border-radius:18px;box-shadow:4px 4px 0 #0A0A0A}
+.e .top{display:flex;justify-content:space-between;align-items:center}
+.e .top b{font-size:30px;font-weight:900;letter-spacing:-.04em;text-transform:uppercase;line-height:.95}
+.e .tag{background:#FF7AC6;padding:6px 10px;font-size:12px;font-weight:800;border:2.5px solid #0A0A0A;border-radius:12px;transform:rotate(3deg)}
+.e .hero{background:#3A5BFF;color:#fff;padding:14px 10px 0 14px;display:grid;grid-template-columns:1fr 116px;align-items:end;overflow:hidden}
+.e .hero .n{font-size:56px;font-weight:900;letter-spacing:-.05em;line-height:.9}
+.e .hero .n small{font-size:16px;font-weight:800}
+.e .meter{display:flex;gap:4px;margin:10px 0 14px}.e .meter i{flex:1;height:12px;border:2px solid #0A0A0A;background:#fff;border-radius:4px}.e .meter i.on{background:#B8FF3B}
+.e .next{background:#fff;padding:14px}
+.e .next .k{display:inline-block;background:#B8FF3B;border:2px solid #0A0A0A;border-radius:8px;padding:2px 8px;font-size:11px;font-weight:800;text-transform:uppercase}
+.e .next b{display:block;font-size:19px;font-weight:850;margin:8px 0 10px;letter-spacing:-.02em}
+.e .btn{background:#0A0A0A;color:#fff;border-radius:12px;height:44px;display:grid;place-items:center;font-weight:800;font-size:14px;box-shadow:3px 3px 0 #FF7AC6}
+.e .li{background:#fff;padding:10px 12px;font-size:14px;font-weight:600}
+.e .li .ck{border:2.5px solid #0A0A0A;border-radius:6px}
+.e .li .dt{margin-left:auto;font-size:12px;font-weight:800}
+.e .tabbar{background:#fff;border:2.5px solid #0A0A0A;box-shadow:4px 4px 0 #0A0A0A;color:#9a9a9a;border-radius:20px}.e .tabbar .on{color:#0A0A0A}
+
+/* F liquid glass light */
+.f{background:radial-gradient(120% 70% at 0% 0%,#C9D8FF 0%,transparent 60%),radial-gradient(90% 60% at 100% 30%,#E6D4FF 0%,transparent 60%),radial-gradient(100% 60% at 50% 100%,#C8F1EC 0%,transparent 60%),#EEF1F8;color:#0B1530}
+.f .sb{color:#0B1530}
+.f .lg{background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);box-shadow:0 1px 0 #fff inset,0 20px 40px -24px #2b3d7a55;border-radius:28px}
+.f .top{text-align:center}
+.f .top .t{font-size:12px;color:#5B6788;font-weight:600}
+.f .top b{display:block;font-size:30px;font-weight:700;letter-spacing:-.035em}
+.f .hero{padding:4px 16px 16px;text-align:center}
+.f .hero img{width:150px;margin:0 auto -6px}
+.f .hero .s{font-size:13px;color:#5B6788}
+.f .hero b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em;margin:2px 0 10px}
+.f .track{height:8px;border-radius:8px;background:rgba(11,21,48,.08);overflow:hidden}.f .track i{display:block;height:100%;width:40%;border-radius:8px;background:linear-gradient(90deg,#6C8CFF,#A67CFF)}
+.f .next{padding:14px;display:flex;align-items:center;gap:12px}
+.f .next .ic{width:44px;height:44px;border-radius:16px;background:linear-gradient(135deg,#6C8CFF,#A67CFF);color:#fff;display:grid;place-items:center;flex:none}
+.f .next b{display:block;font-size:15px;font-weight:650}
+.f .next .s{font-size:12px;color:#5B6788}
+.f .tabbar{background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);color:#8590AE;border-radius:31px}.f .tabbar .on{color:#0B1530}
+.refs{max-width:1180px;margin:48px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.refs div{background:#fff;border-radius:20px;padding:18px}
+.refs h3{font-size:15px;margin-bottom:8px}
+.refs a{display:block;color:#2B44FF;font-size:14px;line-height:1.7;text-decoration:none}
+.refs a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="intro"><h1>Six directions for HowToMove</h1><p>Same home screen, same content, six visual systems. Orbi stays the only warm thing on screen so it pops, everything else steps back.</p></div>
+<div class="wall">
+
+<div class="col">
+<div class="ph"><div class="scr a">
+ <div class="island"></div><div class="sb"><span>9:41</span><span>5G</span></div>
+ <div class="meta"><span>Amsterdam</span><span>Arrive 1 Sep</span></div>
+ <div class="greet">Your move,<br><em>in order.</em></div>
+ <div class="hero"><div><div class="big">06<small> / 15 tasks</small></div><div class="seg"><i class="on"></i><i class="cur"></i><i></i><i></i><i></i></div><div class="small" style="margin-top:6px;color:#7b7b7b">Stage 2, Prepare</div></div><img class="oi" src="orbi/2.webp" alt=""></div>
+ <div class="next"><div class="k">Next, in 3 days</div><b>Book a municipality slot</b><div class="go"><span>Housing and registration</span><span><svg class="i" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div>
+ <div><div class="row li"><span class="ck"></span>Open a bank account<span class="dt">Sep 8</span></div><div class="row li"><span class="ck"></span>Health insurance<span class="dt">Sep 12</span></div></div>
+ <div class="tabbar"><svg class="i on" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><svg class="i" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/></svg><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div>
+</div></div>
+<h2>A. Editorial</h2><p>Serif headlines, ink black, one cobalt accent, thin rules like a magazine. Calm and confident, reads as a serious tool.</p><div class="ref">Mood: Kinfolk, Airbnb Editions, Things 3</div>
+</div>
+
+<div class="col">
+<div class="ph"><div class="scr b">
+ <div class="blob" style="width:260px;height:260px;background:#5B3CFF;top:-60px;left:-80px;opacity:.55"></div>
+ <div class="blob" style="width:220px;height:220px;background:#12C2A8;top:160px;right:-90px;opacity:.4"></div>
+ <div class="blob" style="width:200px;height:200px;background:#2E5BFF;bottom:60px;left:-60px;opacity:.35"></div>
+ <div class="island"></div><div class="sb"><span>9:41</span><span>5G</span></div>
+ <div class="top" style="position:relative"><div><div class="small" style="color:rgba(255,255,255,.55)">Good morning, Alex</div><b>Amsterdam</b></div><div class="av"></div></div>
+ <div class="glass hero"><div><div class="small" style="color:rgba(255,255,255,.6)">Move progress</div><div class="pct">40%</div><div class="ring"><i></i></div><div class="small" style="margin-top:8px;color:rgba(255,255,255,.6)">Stage 2 of 5</div></div><img class="oi" src="orbi/2.webp" alt="" style="filter:drop-shadow(0 10px 30px #7B6CFF88)"></div>
+ <div class="chips" style="position:relative"><span class="chip on">This week</span><span class="chip">Documents</span><span class="chip">Budget</span></div>
+ <div class="glass next"><div class="k">Next, in 3 days</div><b>Book a municipality slot</b><div class="small" style="color:rgba(255,255,255,.55)">Slots fill up 2 to 3 weeks ahead</div><div class="btn">Open task</div></div>
+ <div class="glass row li"><span class="ck"></span>Open a bank account<span class="dt">Sep 8</span></div>
+ <div class="tabbar"><svg class="i on" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><svg class="i" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/></svg><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div>
+</div></div>
+<h2>B. Aurora glass</h2><p>Deep night with soft violet and teal light, frosted glass cards, glowing progress. Premium and techy, very current.</p><div class="ref">Mood: iOS widgets, Arc, Revolut Ultra</div>
+</div>
+
+<div class="col">
+<div class="ph"><div class="scr c">
+ <div class="island"></div><div class="sb"><span>9:41</span><span>5G</span></div>
+ <div class="top"><div><span class="t">Monday, 25 Aug</span><b>Hi, Alex</b></div><div class="av">A</div></div>
+ <div class="bento">
+  <div class="tile sky"><div><span class="lab">Stage 2 of 5</span><b>Orbi is packing</b><div class="s">9 tasks to the next stage</div></div><img class="oi" src="orbi/2.webp" alt=""></div>
+  <div class="tile"><div class="num">6<small>/15</small></div><div class="cap">Tasks done</div><div class="bars"><i class="on" style="height:40%"></i><i class="on" style="height:70%"></i><i class="on" style="height:55%"></i><i style="height:30%"></i><i style="height:20%"></i></div></div>
+  <div class="tile"><div class="num">€2.4k</div><div class="cap">Budget left</div><div class="bars"><i class="on" style="height:100%"></i><i class="on" style="height:100%"></i><i style="height:100%"></i></div></div>
+  <div class="tile next"><div class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><div><div class="cap" style="margin:0;color:#4C6EF5;font-weight:600">Next, in 3 days</div><b>Book a municipality slot</b></div><div class="go"><svg class="i" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+ </div>
+ <div class="tabbar"><svg class="i on" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><svg class="i" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/></svg><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div>
+</div></div>
+<h2>C. Bento</h2><p>Cool grey canvas, white tiles with big numbers, a sky tile for Orbi. Clear dashboard feel, everything at a glance.</p><div class="ref">Mood: Apple Fitness, Notion Calendar, Linear</div>
+</div>
+
+<div class="col">
+<div class="ph"><div class="scr d">
+ <div class="island"></div><div class="sb"><span>9:41</span><span>5G</span></div>
+ <div class="top"><b>Amsterdam</b><span class="pill">37 days to go</span></div>
+ <div class="hero"><div class="arc"></div><div class="arc2"></div><div style="position:relative"><div class="k">Stage 2, Prepare</div><b>6 of 15 steps<br>behind you</b><div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div><img class="oi" src="orbi/2.webp" alt="" style="position:relative"></div>
+ <div class="card"><div class="k">Next, in 3 days</div><b>Book a municipality slot</b><div class="btn"><span>Open task</span><span><svg class="i" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div>
+ <div><div class="row li"><span class="ck"></span>Open a bank account<span class="dt">Sep 8</span></div><div class="row li"><span class="ck"></span>Health insurance<span class="dt">Sep 12</span></div></div>
+ <div class="tabbar"><svg class="i on" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><svg class="i" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/></svg><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div>
+</div></div>
+<h2>D. Sage</h2><p>Muted sage and deep forest green, serif accents, pill buttons. Calm and grounded, takes the stress out of moving.</p><div class="ref">Mood: Aesop, Headspace, Airbnb Luxe</div>
+</div>
+
+
+<div class="col">
+<div class="ph"><div class="scr e">
+ <div class="island"></div><div class="sb"><span>9:41</span><span>5G</span></div>
+ <div class="top"><b>Move<br>mode</b><span class="tag">37 days</span></div>
+ <div class="bx hero"><div><div class="small" style="font-weight:800">AMSTERDAM, STAGE 2</div><div class="n">06<small>/15</small></div><div class="meter"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div><img class="oi" src="orbi/2.webp" alt=""></div>
+ <div class="bx next"><span class="k">Next in 3 days</span><b>Book a municipality slot</b><div class="btn">Let's do it</div></div>
+ <div class="bx row li"><span class="ck"></span>Open a bank account<span class="dt">SEP 8</span></div>
+ <div class="tabbar"><svg class="i on" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><svg class="i" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/></svg><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div>
+</div></div>
+<h2>E. Neo brutal</h2><p>Thick black outlines, hard shadows, cobalt, lime and pink. Loud, young, very memorable, gamification feels native.</p><div class="ref">Mood: Gumroad, Figma Config, Duolingo campaigns</div>
+</div>
+
+<div class="col">
+<div class="ph"><div class="scr f">
+ <div class="island"></div><div class="sb"><span>9:41</span><span>5G</span></div>
+ <div class="top"><span class="t">37 DAYS TO AMSTERDAM</span><b>Hi, Alex</b></div>
+ <div class="lg hero"><img class="oi" src="orbi/2.webp" alt=""><div class="s">Stage 2 of 5</div><b>Orbi is packing his bag</b><div class="track"><i></i></div><div class="s" style="margin-top:8px">6 of 15 tasks done</div></div>
+ <div class="lg next"><div class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><div><b>Book a municipality slot</b><div class="s">Next, in 3 days</div></div><span style="margin-left:auto"><svg class="i" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+ <div class="tabbar"><svg class="i on" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><svg class="i" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/></svg><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div>
+</div></div>
+<h2>F. Liquid glass</h2><p>Light frosted panes over a soft blue and lilac haze, centred Orbi as the hero. Feels like a native iOS app from this year.</p><div class="ref">Mood: iOS Liquid Glass, Apple Weather, Calm</div>
+</div>
+</div>
+
+<div class="refs">
+<div><h3>Pinterest</h3>
+<a href="https://www.pinterest.com/pin/796222409155566353/">Dark mode glassmorphism, mobile patterns</a>
+<a href="https://www.pinterest.com/pin/687150855690167502/">Liquid glass mobile UI elements</a>
+<a href="https://in.pinterest.com/pin/bento-grid-mobile-app--333829391148603199/">Bento grid mobile app, Sam Halpert</a>
+<a href="https://www.pinterest.com/taqwah_agency/bento-grid-ui-ux-design-bento-branding-ideas/">Board: 110 bento grid UI</a>
+<a href="https://www.pinterest.com/pin/neubrutalist-design-inspiration--656751558176700223/">Neubrutalism wallet app</a>
+<a href="https://www.pinterest.com/treathargrave/neobrutalism/">Board: neobrutalism</a></div>
+<div><h3>GitHub</h3>
+<a href="https://github.com/meliwat/awesome-ios-design-md">awesome-ios-design-md: 200 app design systems</a>
+<a href="https://github.com/TrustOtc/awesome-mobile-design-md">awesome-mobile-design-md: 10 mobile styles</a>
+<a href="https://github.com/topics/mobile-app-design">Topic: mobile-app-design</a>
+<a href="https://github.com/goabstract/Awesome-Design-Tools/blob/master/Awesome-Design-UI-Kits.md">Awesome design UI kits</a></div>
+<div><h3>Apps to study</h3>
+<a href="https://finch.care">Finch: a pet that grows with your habits</a>
+<a href="https://culturedcode.com/things/">Things 3: editorial calm</a>
+<a href="https://www.revolut.com">Revolut: dark premium</a>
+<a href="https://www.headspace.com">Headspace: soft and friendly</a></div>
+</div>
+</body>
+</html>

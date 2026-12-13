@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HowToMove customer journey map</title>
+<meta name="claude:search" content="Customer journey map for the HowToMove relocation app: nine stages from discovery to Premium, each with the user goal, actions, the app screens they see, feelings, pain points and the metric tracked, with the Orbi bird mascot.">
+<style>
+
+:root{--acc:#3D7CF6;--acc2:#E7EFFF;--ink:#0E1730;--mut:#6E7894;--line:#E5EAF4;--btn:#0A1226;--bgA:#DCE7FF;--bgB:#F5F8FF;--card:#fff;
+--sh:0 1px 0 #fff inset,0 12px 28px -18px rgba(30,60,140,.35),0 2px 6px -3px rgba(30,60,140,.12)}
+*{box-sizing:border-box;margin:0}
+
+.head{max-width:1240px;margin:0 auto 32px;color:#fff;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.head h1{font-size:40px;font-weight:750;letter-spacing:-.035em}
+.head p{max-width:520px;opacity:.85;line-height:1.5}
+.row{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:36px 28px}
+.shot{width:340px}
+.shot h2{color:#fff;font-size:16px;font-weight:650;margin:16px 6px 2px}
+.shot p{color:#fff;opacity:.8;font-size:13px;margin:0 6px;line-height:1.45}
+.ph{width:340px;height:720px;border-radius:52px;background:#fff;padding:9px;box-shadow:0 40px 70px -30px rgba(6,20,60,.6)}
+.scr{position:relative;height:100%;border-radius:44px;overflow:hidden;background:linear-gradient(180deg,var(--bgA) 0%,#E9F0FF 40%,var(--bgB) 100%);padding:52px 18px 0}
+.scr:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 18%,rgba(255,255,255,.55) 26%,transparent 34%),linear-gradient(100deg,transparent 58%,rgba(255,255,255,.4) 64%,transparent 70%);pointer-events:none}
+.scr>*{position:relative}
+.sb{position:absolute;top:16px;left:30px;right:26px;display:flex;justify-content:space-between;font-size:14px;font-weight:650;z-index:3}
+.sb i{display:flex;gap:5px;align-items:center}
+.isl{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:100px;height:30px;border-radius:20px;background:#000;z-index:3}
+.home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:120px;height:5px;border-radius:5px;background:#0A1226;z-index:4}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.oi{display:block;width:100%;height:auto}
+/* atoms */
+.circ{width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:var(--sh);display:grid;place-items:center;color:var(--ink)}
+.bar{height:5px;border-radius:5px;background:#D3DEF5;overflow:hidden;flex:1}.bar i{display:block;height:100%;border-radius:5px;background:var(--acc)}
+.btn{height:54px;border-radius:18px;background:var(--btn);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px;box-shadow:0 14px 26px -14px rgba(10,18,38,.9),inset 0 1px 0 rgba(255,255,255,.08)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+.skip{text-align:center;color:var(--acc);font-weight:600;font-size:15px;margin-top:14px}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--sh)}
+.tile{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
+.t-doc{background:#E7EFFF;color:#3D7CF6}.t-home{background:#FFF0E3;color:#EF8A2B}.t-bank{background:#E4F6EE;color:#1FA672}.t-ins{background:#F0EAFF;color:#7C5CF0}
+.pb{height:6px;border-radius:6px;background:#EDF1F8;overflow:hidden}.pb i{display:block;height:100%;border-radius:6px}
+.cap{font-size:13px;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:9px;font-size:12px;font-weight:600;background:#F1F4FA;color:#56607C}
+.chip.blue{background:var(--acc2);color:#2A63DA}.chip.red{background:#FFE6E3;color:#D0402F}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:86px;background:rgba(255,255,255,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;justify-content:space-around;align-items:flex-start;padding:8px 10px 0;box-shadow:0 -10px 30px -22px rgba(30,60,140,.5)}
+.tabs div{width:66px;height:52px;border-radius:16px;display:grid;place-items:center;align-content:center;gap:3px;font-size:11px;font-weight:600;color:#9AA3B9}
+.tabs .on{background:var(--acc2);color:var(--acc)}
+.spark{position:absolute;color:#fff;filter:drop-shadow(0 2px 6px rgba(61,124,246,.4))}
+.floor{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0))}
+.shadow{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(40,70,150,.18),transparent)}
+/* screen specifics */
+.ob-top{display:flex;gap:14px;align-items:center}
+.center{text-align:center}
+.h1{font-size:27px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.sub{font-size:15px;color:var(--mut);line-height:1.45;margin:8px auto 0;max-width:270px}
+.mini{position:absolute;left:24px;right:24px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.ring{width:48px;height:48px;border-radius:50%;background:conic-gradient(var(--acc) 0 11%,#E6ECF8 0);display:grid;place-items:center}
+.ring span{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.fl{position:absolute;width:50px;height:50px;border-radius:16px;background:#fff;box-shadow:var(--sh);display:grid;place-items:center}
+.hrow{display:flex;justify-content:space-between;align-items:center}
+.pill{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:13px;background:#fff;box-shadow:var(--sh);font-weight:700;font-size:15px}
+.hero{border-radius:28px;padding:14px 12px 12px;background:linear-gradient(180deg,#C9D9FF 0%,#DCE7FF 60%,#EAF0FF 100%);box-shadow:0 1px 0 #fff inset,0 18px 36px -24px rgba(30,60,140,.6);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.5) 33%,transparent 41%),linear-gradient(100deg,transparent 55%,rgba(255,255,255,.35) 61%,transparent 67%)}
+.hero>*{position:relative}
+.bub{position:absolute;top:44px;left:50%;transform:translateX(-50%);background:#fff;border-radius:16px;padding:9px 13px;font-size:13px;font-weight:550;line-height:1.35;text-align:center;box-shadow:var(--sh);white-space:nowrap;z-index:2}
+.bub:after{content:"";position:absolute;bottom:-6px;left:50%;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats .card{padding:10px 12px;border-radius:16px}
+.stats .k{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.stats b{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:18px 2px 10px}
+.sec b{font-size:17px;font-weight:650}
+.sec span{font-size:13px;color:var(--acc);font-weight:600}
+.task{display:flex;gap:12px;align-items:center;padding:12px}
+.task .mid{flex:1}
+.task b{font-size:15px;font-weight:600}
+.area{display:flex;gap:12px;align-items:center;padding:14px 12px;margin-bottom:10px}
+.area .mid{flex:1}
+.area b{font-size:15px;font-weight:650}
+.area .pb{margin:8px 0 6px}
+.peek{position:absolute;left:50%;transform:translateX(-50%);overflow:hidden}
+.step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+.step:first-child{border-top:0}
+.dot{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--acc2);color:var(--acc)}
+.dot.ok{background:var(--acc);color:#fff}
+.say{display:flex;gap:10px;align-items:flex-end}
+.say .b{background:#fff;border-radius:16px 16px 16px 4px;padding:9px 12px;font-size:13px;font-weight:550;box-shadow:var(--sh);line-height:1.35}
+.medal{position:absolute}
+
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink);margin:0;background:#EEF2FA}
+.top{padding:40px 40px 24px;background:radial-gradient(40% 80% at 15% 0%,#5C95FF 0,transparent 70%),#3E7EF5;color:#fff}
+.top h1{font-size:38px;font-weight:750;letter-spacing:-.035em}
+.top p{max-width:760px;opacity:.88;line-height:1.5;margin-top:8px}
+.legend{display:flex;gap:18px;margin-top:16px;font-size:13px;opacity:.9;flex-wrap:wrap}
+.wrap{overflow-x:auto;padding:0 0 40px}
+.board{display:grid;grid-template-columns:150px 376px 376px 376px 736px 376px 376px 376px 736px 376px;min-width:max-content;position:relative}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6E7894;padding:18px 16px;background:#EEF2FA;border-bottom:1px solid #DDE3F0}
+.sticky{position:sticky;left:0;z-index:5;box-shadow:6px 0 12px -10px rgba(20,40,90,.3)}
+.c{padding:16px 18px;border-bottom:1px solid #DDE3F0;border-left:1px solid #DDE3F0}
+.stg{display:flex;gap:10px;align-items:center;background:#fff;position:sticky;top:0;z-index:4}
+.stg b{font-size:17px;letter-spacing:-.01em}
+.num{width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.goal{font-size:16px;font-weight:650;line-height:1.35;letter-spacing:-.01em}
+.acts{padding-left:18px;display:grid;gap:5px;font-size:14px;line-height:1.4;color:#2A3352}
+.see{background:linear-gradient(180deg,#3E7EF5,#5A92FF)}
+.scrs{display:flex;gap:20px}
+figure{margin:0}
+figcaption{color:#fff;font-size:13px;font-weight:600;margin:10px 4px 0;opacity:.9}
+.feel{position:relative;height:150px}
+.fz{position:relative;height:80px}
+.fdot{position:absolute;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:4px solid var(--acc);z-index:2}
+.flt{font-size:13px;color:#2A3352;text-align:center;line-height:1.35;font-weight:550}
+#curve{position:absolute;pointer-events:none;z-index:1}
+.pain{padding-left:18px;display:grid;gap:5px;font-size:14px;line-height:1.4;color:#B03A2E}
+.met{display:inline-block;background:#E4F6EE;color:#13805A;font-weight:650;font-size:13px;padding:6px 10px;border-radius:10px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></symbol>
+ <symbol id="i-bank" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/></symbol>
+ <symbol id="i-ins" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+ <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><path d="M6 19v2M18 19v2"/></symbol>
+ <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.2 3.8a6 6 0 0 0-8.5 0L5 10.5V19h8.5l6.7-6.7a6 6 0 0 0 0-8.5z"/><path d="M16 8 2 22M17.5 15H9"/></symbol>
+ <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5.5 1-8.5z"/></symbol>
+ <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+ <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+ <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-euro" viewBox="0 0 24 24"><path d="M17 6.5A7 7 0 1 0 17 17.5M4 10h9M4 14h9"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+<div class="top"><h1>HowToMove, customer journey</h1><p>A first-time mover going from Moscow to Amsterdam for a master's. Nine stages from the first visit to Premium: what they want, what they do, which screen they see, how they feel and what we measure. Scroll sideways to follow the journey.</p>
+<div class="legend"><span>Feeling curve: higher is better</span><span>Red: pain points to design around</span><span>Green: metric in the pilot</span></div></div>
+<div class="wrap"><div class="board" id="board">
+<div class="lab sticky">Stage</div><div class="c stg"><span class="num">1</span><b>Discover</b></div><div class="c stg"><span class="num">2</span><b>Tell about the move</b></div><div class="c stg"><span class="num">3</span><b>Get the plan</b></div><div class="c stg"><span class="num">4</span><b>Understand the plan</b></div><div class="c stg"><span class="num">5</span><b>Do a task</b></div><div class="c stg"><span class="num">6</span><b>Get help</b></div><div class="c stg"><span class="num">7</span><b>Prepare documents</b></div><div class="c stg"><span class="num">8</span><b>Celebrate</b></div><div class="c stg"><span class="num">9</span><b>Go Premium</b></div><div class="lab sticky">User goal</div><div class="c "><p class="goal">Understand what this app does for my move</p></div><div class="c "><p class="goal">Get a plan without filling long forms</p></div><div class="c "><p class="goal">See what to do first and how far along I am</p></div><div class="c "><p class="goal">Know the full scope and the cost</p></div><div class="c "><p class="goal">Finish one step correctly</p></div><div class="c "><p class="goal">Get an answer from a real person when stuck</p></div><div class="c "><p class="goal">Have every paper ready before appointments</p></div><div class="c "><p class="goal">Feel progress and come back tomorrow</p></div><div class="c "><p class="goal">Decide if paid help is worth it</p></div><div class="lab sticky">Actions</div><div class="c "><ol class="acts"><li>Opens the link from a friend or ad</li><li>Swipes three intro slides</li><li>Meets Orbi</li></ol></div><div class="c "><ol class="acts"><li>Writes 2 or 3 sentences about the move</li><li>Checks what Orbi understood</li><li>Taps Build my plan</li></ol></div><div class="c "><ol class="acts"><li>Reads Orbi&#x27;s line and next step</li><li>Checks progress and days to go</li><li>Taps Start next task</li></ol></div><div class="c "><ol class="acts"><li>Browses areas: documents, housing, bank</li><li>Opens the budget breakdown</li><li>Plans money for the first month</li></ol></div><div class="c "><ol class="acts"><li>Reads why, steps and documents</li><li>Follows the official link</li><li>Marks the task done</li></ol></div><div class="c "><ol class="acts"><li>Asks the free question</li><li>Gets an answer and a new task in the plan</li><li>Sees the paid follow-up</li></ol></div><div class="c "><ol class="acts"><li>Ticks documents already in hand</li><li>Sees what each one is for</li><li>Looks at the vault offer</li></ol></div><div class="c "><ol class="acts"><li>Sees Orbi grow a stage</li><li>Gets feathers</li><li>Decorates Orbi&#x27;s room</li></ol></div><div class="c "><ol class="acts"><li>Compares Free and Premium</li><li>Switches monthly vs whole move</li><li>Taps Choose Premium</li></ol></div><div class="lab sticky">What they see</div><div class="c see"><div class="scrs"><figure><div class="ph"><div class="scr">
+ <div class="isl"></div><div class="sb"><span>9:41</span><i>5G</i></div>
+ <div class="ob-top"><div class="circ"><svg class="i"><use href="#i-back"/></svg></div><div class="bar"><i style="width:33%"></i></div></div>
+ <div style="position:relative;height:340px">
+  <div class="fl" style="left:36px;top:26px;color:#3D7CF6;transform:rotate(-8deg)"><svg class="i" style="width:24px;height:24px"><use href="#i-doc"/></svg></div>
+  <div class="fl" style="left:120px;top:4px;color:#EF8A2B;transform:rotate(6deg)"><svg class="i" style="width:24px;height:24px"><use href="#i-home"/></svg></div>
+  <div class="fl" style="right:40px;top:24px;color:#1FA672;transform:rotate(10deg)"><svg class="i" style="width:24px;height:24px"><use href="#i-bank"/></svg></div>
+  <div class="card mini" style="top:96px"><div><div class="cap">Your move plan</div><div style="font-size:20px;font-weight:700;margin-top:2px">0 <span style="color:var(--mut);font-weight:500">/ 15 tasks</span></div></div><div class="ring"><span>0%</span></div></div>
+  <div class="shadow" style="bottom:12px;width:190px;height:30px"></div>
+  <div style="position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:170px"><img class="oi" src="orbi/1.webp" alt=""></div>
+ </div>
+ <div class="center"><div class="h1">Meet Orbi, your<br>moving pal</div><div class="sub">A personal plan for your move, gentle reminders and small wins along the way.</div></div>
+ <div class="btn" style="margin-top:24px">Continue <svg class="i" style="width:18px;height:18px"><use href="#i-chev"/></svg></div>
+ <div class="skip">Skip</div>
+ <div class="home-ind"></div>
+</div></div><figcaption>Onboarding</figcaption></figure></div></div><div class="c see"><div class="scrs"><figure><div class="ph"><div class="scr">
+ <div class="isl"></div><div class="sb"><span>9:41</span><i>5G</i></div>
+ <div class="ob-top"><div class="circ"><svg class="i"><use href="#i-back"/></svg></div><div class="bar"><i style="width:66%"></i></div></div>
+ <div class="say" style="margin-top:20px"><div style="width:62px;flex:none"><img class="oi" src="orbi/1.webp" alt=""></div><div class="b">Tell me about your move in a few sentences. Any language works.</div></div>
+ <div class="card" style="padding:16px;margin-top:14px;min-height:150px;font-size:15px;line-height:1.5">Moving to Amsterdam on 1 September for a master's. Russian passport, no flat yet.<span style="display:inline-block;width:2px;height:18px;background:var(--acc);vertical-align:-3px;margin-left:2px"></span></div>
+ <div class="cap" style="margin:16px 2px 8px;font-weight:600">Orbi picked up</div>
+ <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip blue">Netherlands</span><span class="chip blue">Amsterdam</span><span class="chip blue">Study</span><span class="chip blue">Non-EU passport</span><span class="chip blue">No housing yet</span><span class="chip blue">1 Sep</span></div>
+ <div class="btn" style="position:absolute;left:18px;right:18px;bottom:44px">Build my plan</div>
+ <div class="home-ind"></div>
+</div></div><figcaption>Brief to Orbi</figcaption></figure></div></div><div class="c see"><div class="scrs"><figure><div class="ph"><div class="scr">
+ <div class="isl"></div><div class="sb"><span>9:41</span><i>5G</i></div>
+ <div class="hrow"><div><div style="font-size:21px;font-weight:700;letter-spacing:-.025em">Good afternoon</div><div class="cap">Amsterdam, 37 days to go</div></div><div class="pill"><svg class="i" style="width:17px;height:17px;color:#EF8A2B"><use href="#i-feather"/></svg>40</div></div>
+ <div class="hero" style="margin-top:14px">
+  <div class="hrow" style="padding:0 6px"><div style="display:flex;align-items:center;gap:6px;font-size:19px;font-weight:700">Orbi <svg class="i" style="width:15px;height:15px;color:var(--mut)"><use href="#i-pen"/></svg></div><span class="chip blue" style="background:rgba(255,255,255,.7)">Stage 2, Prepare</span></div>
+  <div style="position:relative;height:196px">
+   <div class="bub" style="top:4px">I'm ready to pack!<br>Let's book your city hall slot.</div>
+   <svg class="spark" style="left:14px;top:70px" width="22" height="22"><use href="#i-star"/></svg>
+   <svg class="spark" style="right:22px;top:92px" width="16" height="16"><use href="#i-star"/></svg>
+   <svg class="spark" style="right:44px;top:150px" width="12" height="12"><use href="#i-star"/></svg>
+   <div class="floor" style="bottom:0;width:200px;height:34px"></div>
+   <div style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:118px"><img class="oi" src="orbi/2.webp" alt=""></div>
+  </div>
+  <div class="stats" style="margin-top:6px"><div class="card"><div class="k"><svg class="i" style="width:15px;height:15px;color:var(--acc)"><use href="#i-target"/></svg>Progress</div><b>40%</b></div><div class="card"><div class="k"><svg class="i" style="width:15px;height:15px;color:#EF6A2B"><use href="#i-flame"/></svg>Streak</div><b>3 days</b></div></div>
+ </div>
+ <div class="btn" style="margin-top:14px">Start next task</div>
+ <div class="cap center" style="margin-top:8px">Book a municipality slot, about 15 min</div>
+ <div class="sec"><b>Today</b><span>View all</span></div>
+ <div class="card task"><div class="tile t-doc"><svg class="i"><use href="#i-doc"/></svg></div><div class="mid"><b>Documents</b><div class="pb" style="margin:7px 0 5px"><i style="width:35%;background:#3D7CF6"></i></div><div class="cap">2 of 6 tasks</div></div><svg class="i" style="color:#B5BDD0"><use href="#i-chev"/></svg></div>
+ <div class="tabs"><div class="on"><svg class="i"><use href="#i-home"/></svg>Home</div><div><svg class="i"><use href="#i-list"/></svg>Plan</div><div><svg class="i"><use href="#i-user"/></svg>Experts</div><div><svg class="i"><use href="#i-sofa"/></svg>Room</div></div>
+ <div class="home-ind"></div>
+</div></div><figcaption>Home</figcaption></figure></div></div><div class="c see"><div class="scrs"><figure><div class="ph"><div class="scr">
+ <div class="isl"></div><div class="sb"><span>9:41</span><i>5G</i></div>
+ <div class="hrow"><div class="circ"><svg class="i"><use href="#i-back"/></svg></div><div style="font-weight:650;font-size:16px">Your plan</div><div style="width:38px"></div></div>
+ <div style="position:relative;height:150px">
+  <div class="peek" style="bottom:-6px;width:170px;height:124px"><img class="oi" src="orbi/3.webp" alt="" style="width:170px"></div>
+ </div>
+ <div class="card area"><div class="tile t-doc"><svg class="i"><use href="#i-doc"/></svg></div><div class="mid"><b>Documents</b><div class="pb"><i style="width:33%;background:#3D7CF6"></i></div><div class="cap">2 of 6 tasks, up to €570</div></div><svg class="i" style="color:#B5BDD0"><use href="#i-chev"/></svg></div>
+ <div class="card area"><div class="tile t-home"><svg class="i"><use href="#i-home"/></svg></div><div class="mid"><b>Housing</b><div class="pb"><i style="width:50%;background:#EF8A2B"></i></div><div class="cap">1 of 2 tasks, up to €3,500</div></div><svg class="i" style="color:#B5BDD0"><use href="#i-chev"/></svg></div>
+ <div class="card area"><div class="tile t-bank"><svg class="i"><use href="#i-bank"/></svg></div><div class="mid"><b>Bank</b><div class="pb"><i style="width:0%;background:#1FA672"></i></div><div class="cap">0 of 3 tasks</div></div><svg class="i" style="color:#B5BDD0"><use href="#i-chev"/></svg></div>
+ <div class="card area"><div class="tile t-ins"><svg class="i"><use href="#i-ins"/></svg></div><div class="mid"><b>Insurance</b><div class="pb"><i style="width:25%;background:#7C5CF0"></i></div><div class="cap">1 of 4 tasks, up to €245</div></div><svg class="i" style="color:#B5BDD0"><use href="#i-chev"/></svg></div>
+ <div class="tabs"><div><svg class="i"><use href="#i-home"/></svg>Home</div><div class="on"><svg class="i"><use href="#i-list"/></svg>Plan</div><div><svg class="i"><use href="#i-user"/></svg>Experts</div><div><svg class="i"><use href="#i-sofa"/></svg>Room</div></div>
+ <div class="home-ind"></div>
+</div></div><figcaption>Plan by area</figcaption></figure><figure><div class="ph"><div class="scr">
+ <div class="isl"></div><div class="sb"><span>9:41</span><i>5G</i></div>
+ <div class="hrow"><div class="circ"><svg class="i"><use href="#i-back"/></svg></div><div style="font-weight:650;font-size:16px">Moving budget</div><div style="width:38px"></div></div>
+ <div class="hero" style="margin-top:14px;padding:18px">
+  <div class="cap">For your whole plan</div>
+  <div style="font-size:30px;font-weight:750;letter-spacing:-.035em;margin:2px 0 12px">€1,650 to €4,330</div>
+  <div class="pb" style="background:rgba(255,255,255,.7);height:8px"><i style="width:22%;background:var(--acc)"></i></div>
+  <div class="hrow" style="margin-top:8px"><span class="cap">€950 already covered</span><span class="cap">€3,380 ahead</span></div>
+ </div>
+ <div class="card" style="padding:4px 14px;margin-top:12px">
+  <div class="task" style="padding:11px 0;border-bottom:1px solid var(--line)"><div class="tile t-home" style="width:38px;height:38px"><svg class="i"><use href="#i-home"/></svg></div><div class="mid"><b style="font-size:14px">First rent and deposit</b></div><b style="font-size:14px">€1,200+</b></div>
+  <div class="task" style="padding:11px 0;border-bottom:1px solid var(--line)"><div class="tile t-doc" style="width:38px;height:38px"><svg class="i"><use href="#i-doc"/></svg></div><div class="mid"><b style="font-size:14px">Residence permit</b></div><b style="font-size:14px">€230 to €390</b></div>
+  <div class="task" style="padding:11px 0;border-bottom:1px solid var(--line)"><div class="tile t-ins" style="width:38px;height:38px"><svg class="i"><use href="#i-ins"/></svg></div><div class="mid"><b style="font-size:14px">Health insurance</b></div><b style="font-size:14px">€140 a month</b></div>
+  <div class="task" style="padding:11px 0;border-bottom:1px solid var(--line)"><div class="tile t-doc" style="width:38px;height:38px"><svg class="i"><use href="#i-doc"/></svg></div><div class="mid"><b style="font-size:14px">Birth certificate</b></div><b style="font-size:14px">€50 to €180</b></div>
+  <div class="task" style="padding:11px 0"><div class="tile t-bank" style="width:38px;height:38px"><svg class="i"><use href="#i-bank"/></svg></div><div class="mid"><b style="font-size:14px">Bank account</b></div><b style="font-size:14px">€0 to €5</b></div>
+ </div>
+ <div class="cap center" style="margin-top:12px">Typical prices, check the official source before you pay</div>
+ <div class="home-ind"></div>
+</div></div><figcaption>Moving budget</figcaption></figure></div></div><div class="c see"><div class="scrs"><figure><div class="ph"><div class="scr">
+ <div class="isl"></div><div class="sb"><span>9:41</span><i>5G</i></div>
+ <div class="hrow"><div class="circ"><svg class="i"><use href="#i-back"/></svg></div><div style="font-weight:650;font-size:16px">Task</div><div class="circ"><svg class="i"><use href="#i-cal"/></svg></div></div>
+ <div class="card" style="padding:16px;margin-top:14px">
+  <div style="display:flex;gap:12px;align-items:center"><div class="tile t-doc"><svg class="i"><use href="#i-doc"/></svg></div><div><div class="cap">Documents</div><div style="font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.2">Book a municipality slot</div></div></div>
+  <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap"><span class="chip blue"><svg class="i" style="width:13px;height:13px"><use href="#i-clock"/></svg>Due in 3 days</span><span class="chip"><svg class="i" style="width:13px;height:13px"><use href="#i-euro"/></svg>Free</span><span class="chip">15 min</span></div>
+ </div>
+ <div class="card" style="padding:8px 16px;margin-top:10px">
+  <div class="step"><span class="dot ok"><svg class="i" style="width:13px;height:13px;stroke-width:2.6"><use href="#i-check"/></svg></span>Find your city's appointment page</div>
+  <div class="step"><span class="dot">2</span>Pick the first free slot after you arrive</div>
+  <div class="step"><span class="dot">3</span>Bring your passport and rental contract</div>
+ </div>
+ <div class="say" style="margin-top:14px"><div style="width:58px;flex:none"><img class="oi" src="orbi/2.webp" alt=""></div><div class="b">Slots fill up 2 to 3 weeks ahead, so better do it today.</div></div>
+ <div class="btn" style="margin-top:16px"><svg class="i" style="width:18px;height:18px;stroke-width:2.4"><use href="#i-check"/></svg>Mark as done</div>
+ <div class="btn ghost" style="margin-top:10px"><svg class="i" style="width:18px;height:18px"><use href="#i-chat"/></svg>Ask an expert</div>
+ <div class="home-ind"></div>
+</div></div><figcaption>Task</figcaption></figure></div></div><div class="c see"><div class="scrs"><figure><div class="ph"><div class="scr">
+ <div class="isl"></div><div class="sb"><span>9:41</span><i>5G</i></div>
+ <div class="hrow" style="justify-content:flex-start;gap:12px"><div class="circ"><svg class="i"><use href="#i-back"/></svg></div><div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#6EA0FF,#3D6FE0);color:#fff;display:grid;place-items:center;font-weight:700;position:relative">S<span style="position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#22C38E;border:2px solid #fff"></span></div><div><div style="font-weight:650">Sophie</div><div class="cap" style="font-size:12px">Housing and registration</div></div></div>
+ <div style="display:grid;gap:10px;margin-top:16px">
+  <div class="card" style="padding:10px 13px;font-size:14px;line-height:1.4;max-width:84%;border-radius:18px 18px 18px 6px">Hi! I help newcomers in Amsterdam. Your first question is free.</div>
+  <div style="justify-self:end;max-width:80%;background:var(--btn);color:#fff;padding:10px 13px;border-radius:18px 18px 6px 18px;font-size:14px;line-height:1.4">Is this room listing safe? They want a deposit first.</div>
+  <div class="card" style="padding:10px 13px;font-size:14px;line-height:1.4;max-width:88%;border-radius:18px 18px 18px 6px">Never pay before a viewing, and check you can register at the address. Send me the link and I'll check it.
+   <div style="margin-top:10px;background:var(--acc2);border-radius:14px;padding:10px 12px"><div style="font-size:12px;font-weight:700;color:var(--acc)">Added to your plan</div><div style="font-weight:650;margin-top:2px">Send a listing for a scam check</div><div class="cap" style="font-size:12px">Due 3 Sep</div></div>
+  </div>
+ </div>
+ <div style="position:absolute;left:18px;right:18px;bottom:40px">
+  <div class="card" style="padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;gap:10px;box-shadow:0 0 0 1.5px var(--acc),var(--sh)"><div style="flex:1;font-size:13px;line-height:1.35"><b>Free question used.</b><br><span class="cap">Continue with Sophie</span></div><div class="btn" style="height:40px;padding:0 14px;font-size:14px;border-radius:13px">€29, 30 min</div></div>
+  <div style="display:flex;gap:8px"><div class="card" style="flex:1;height:48px;border-radius:16px;display:flex;align-items:center;padding:0 16px;color:#A0A8BC;font-size:15px">Ask a follow-up</div><div class="btn" style="width:48px;height:48px;border-radius:50%;padding:0"><svg class="i" style="width:18px;height:18px"><use href="#i-chev"/></svg></div></div>
+ </div>
+ <div class="home-ind"></div>
+</div></div><figcaption>Expert chat</figcaption></figure></div></div><div class="c see"><div class="scrs"><figure><div class="ph"><div class="scr">
+ <div class="isl"></div><div class="sb"><span>9:41</span><i>5G</i></div>
+ <div class="hrow"><div><div style="font-size:21px;font-weight:700;letter-spacing:-.025em">Documents</div><div class="cap">Everything your tasks ask for</div></div><div class="ring" style="background:conic-gradient(var(--acc) 0 38%,#E6ECF8 0)"><span>8/21</span></div></div>
+ <div style="margin-top:14px;border-radius:22px;padding:16px;background:var(--btn);color:#fff;display:flex;gap:12px;align-items:center;box-shadow:0 18px 30px -18px rgba(10,18,38,.9)"><div class="tile" style="background:rgba(255,255,255,.12);color:#fff"><svg class="i"><use href="#i-ins"/></svg></div><div style="flex:1"><div style="font-weight:650">Document vault</div><div style="font-size:12px;opacity:.7;line-height:1.35">Safe scans and expiry reminders</div></div><span class="chip" style="background:rgba(255,255,255,.14);color:#fff">Premium</span></div>
+ <div class="sec"><b>Still needed</b><span>13</span></div>
+ <div class="card" style="padding:4px 14px">
+  <div class="task" style="padding:12px 0;border-bottom:1px solid var(--line)"><span class="dot ok" style="width:26px;height:26px"><svg class="i" style="width:14px;height:14px;stroke-width:2.6"><use href="#i-check"/></svg></span><div class="mid"><b style="font-size:14px;color:var(--mut);text-decoration:line-through">Valid passport</b></div></div>
+  <div class="task" style="padding:12px 0;border-bottom:1px solid var(--line)"><span style="width:26px;height:26px;border-radius:50%;border:2px solid #CDD6E8;flex:none"></span><div class="mid"><b style="font-size:14px">Passport photo</b><div class="cap" style="font-size:12px">For: residence permit</div></div></div>
+  <div class="task" style="padding:12px 0;border-bottom:1px solid var(--line)"><span style="width:26px;height:26px;border-radius:50%;border:2px solid #CDD6E8;flex:none"></span><div class="mid"><b style="font-size:14px">Admission letter</b><div class="cap" style="font-size:12px">For: residence permit, bank</div></div></div>
+  <div class="task" style="padding:12px 0;border-bottom:1px solid var(--line)"><span style="width:26px;height:26px;border-radius:50%;border:2px solid #CDD6E8;flex:none"></span><div class="mid"><b style="font-size:14px">Birth certificate with apostille</b><div class="cap" style="font-size:12px">For: registration</div></div></div>
+  <div class="task" style="padding:12px 0"><span style="width:26px;height:26px;border-radius:50%;border:2px solid #CDD6E8;flex:none"></span><div class="mid"><b style="font-size:14px">Rental contract</b><div class="cap" style="font-size:12px">For: registration</div></div></div>
+ </div>
+ <div class="tabs"><div><svg class="i"><use href="#i-home"/></svg>Home</div><div><svg class="i"><use href="#i-list"/></svg>Plan</div><div class="on"><svg class="i"><use href="#i-doc"/></svg>Docs</div><div><svg class="i"><use href="#i-user"/></svg>Experts</div></div>
+ <div class="home-ind"></div>
+</div></div><figcaption>Documents</figcaption></figure></div></div><div class="c see"><div class="scrs"><figure><div class="ph"><div class="scr">
+ <div class="isl"></div><div class="sb"><span>9:41</span><i>5G</i></div>
+ <div class="ob-top"><div class="circ"><svg class="i"><use href="#i-back"/></svg></div><div class="bar"><i style="width:100%"></i></div></div>
+ <div style="position:relative;height:350px">
+  <svg class="spark" style="left:40px;top:70px" width="30" height="30"><use href="#i-star"/></svg>
+  <svg class="spark" style="right:48px;top:150px" width="20" height="20"><use href="#i-star"/></svg>
+  <svg class="spark" style="left:70px;top:230px" width="14" height="14"><use href="#i-star"/></svg>
+  <div class="fl" style="right:46px;top:44px;color:#EF8A2B;transform:rotate(10deg)"><svg class="i" style="width:24px;height:24px"><use href="#i-feather"/></svg></div>
+  <div class="fl" style="left:44px;top:150px;color:#EF6A2B;transform:rotate(-8deg)"><svg class="i" style="width:24px;height:24px"><use href="#i-flame"/></svg></div>
+  <div class="card" style="position:absolute;top:22px;left:50%;transform:translateX(-50%);padding:8px 14px;font-weight:700;font-size:15px;display:flex;gap:6px;align-items:center;white-space:nowrap"><svg class="i" style="width:17px;height:17px;color:#EF8A2B"><use href="#i-feather"/></svg>+10 feathers</div>
+  <div class="shadow" style="bottom:14px;width:210px;height:32px"></div>
+  <div style="position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:196px"><img class="oi" src="orbi/3.webp" alt=""></div>
+ </div>
+ <div class="center"><div class="h1">Orbi is ready to fly!</div><div class="sub">Stage 3 of 5 reached. Six tasks behind you, nine to a new home.</div></div>
+ <div class="btn" style="margin-top:24px">Keep going</div>
+ <div class="skip">Decorate Orbi's room</div>
+ <div class="home-ind"></div>
+</div></div><figcaption>Small win</figcaption></figure><figure><div class="ph"><div class="scr">
+ <div class="isl"></div><div class="sb"><span>9:41</span><i>5G</i></div>
+ <div class="hrow"><div class="circ"><svg class="i"><use href="#i-back"/></svg></div><div style="font-weight:650;font-size:16px">Orbi's room</div><div class="pill"><svg class="i" style="width:17px;height:17px;color:#EF8A2B"><use href="#i-feather"/></svg>40</div></div>
+ <div style="margin-top:14px;border-radius:26px;overflow:hidden;box-shadow:var(--sh);position:relative;height:250px;background:linear-gradient(180deg,#DCE6FF 0 68%,#BFCDEE 68% 100%)">
+  <div style="position:absolute;left:26px;top:26px;width:92px;height:92px;border-radius:10px;background:linear-gradient(180deg,#9EC0FF,#CFE0FF);border:6px solid #fff"></div>
+  <div style="position:absolute;left:74px;top:26px;width:6px;height:92px;background:#fff"></div><div style="position:absolute;left:26px;top:70px;width:92px;height:6px;background:#fff"></div>
+  <div style="position:absolute;right:30px;top:40px;width:70px;height:6px;border-radius:3px;background:#fff"></div>
+  <div style="position:absolute;right:38px;top:16px;width:12px;height:24px;border-radius:3px;background:#3D7CF6"></div><div style="position:absolute;right:54px;top:20px;width:10px;height:20px;border-radius:3px;background:#7C5CF0"></div><div style="position:absolute;right:68px;top:14px;width:12px;height:26px;border-radius:3px;background:#1FA672"></div>
+  <div style="position:absolute;left:22px;bottom:30px;width:34px;height:38px;border-radius:4px 4px 10px 10px;background:#fff"></div>
+  <div style="position:absolute;left:14px;bottom:62px;width:50px;height:50px;border-radius:50% 50% 40% 40%;background:#5FBF8A"></div>
+  <div style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:200px;height:26px;border-radius:50%;background:#9FB4E6"></div>
+  <div style="position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:110px"><img class="oi" src="orbi/2.webp" alt=""></div>
+ </div>
+ <div class="sec"><b>Shop</b><span style="color:var(--mut)">Earn 10 per task</span></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+  <div class="card" style="padding:12px"><b style="font-size:14px">Floor lamp</b><div class="cap" style="display:flex;gap:4px;align-items:center;margin:2px 0 10px"><svg class="i" style="width:13px;height:13px;color:#EF8A2B"><use href="#i-feather"/></svg>30</div><div class="btn" style="height:38px;font-size:13px;border-radius:12px">Place it</div></div>
+  <div class="card" style="padding:12px"><b style="font-size:14px">Monstera</b><div class="cap" style="display:flex;gap:4px;align-items:center;margin:2px 0 10px"><svg class="i" style="width:13px;height:13px;color:#EF8A2B"><use href="#i-feather"/></svg>20</div><div class="btn ghost" style="height:38px;font-size:13px;border-radius:12px;color:var(--mut)">In the room</div></div>
+  <div class="card" style="padding:12px"><b style="font-size:14px">Orange rug</b><div class="cap" style="display:flex;gap:4px;align-items:center;margin:2px 0 10px"><svg class="i" style="width:13px;height:13px;color:#EF8A2B"><use href="#i-feather"/></svg>30</div><div class="btn" style="height:38px;font-size:13px;border-radius:12px">Place it</div></div>
+  <div class="card" style="padding:12px"><b style="font-size:14px">Bookshelf</b><div class="cap" style="display:flex;gap:4px;align-items:center;margin:2px 0 10px"><svg class="i" style="width:13px;height:13px;color:#EF8A2B"><use href="#i-feather"/></svg>50</div><div style="height:38px;font-size:13px;border-radius:12px;background:#EDF1F8;color:#9AA3B9;display:grid;place-items:center;font-weight:600">Need 10 more</div></div>
+ </div>
+ <div class="home-ind"></div>
+</div></div><figcaption>Orbi&#x27;s room</figcaption></figure></div></div><div class="c see"><div class="scrs"><figure><div class="ph"><div class="scr">
+ <div class="isl"></div><div class="sb"><span>9:41</span><i>5G</i></div>
+ <div class="hrow"><div class="circ"><svg class="i"><use href="#i-back"/></svg></div><div style="font-weight:650;font-size:16px">Choose your plan</div><div style="width:38px"></div></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;background:#DCE5F7;border-radius:14px;padding:4px;margin-top:14px"><div style="height:38px;border-radius:11px;background:#fff;box-shadow:var(--sh);display:grid;place-items:center;font-weight:650;font-size:14px">Monthly</div><div style="height:38px;display:grid;place-items:center;font-weight:600;font-size:14px;color:var(--mut)">Whole move</div></div>
+ <div class="card" style="padding:14px 16px;margin-top:12px;display:flex;justify-content:space-between;align-items:center"><div><b>Free</b><div class="cap" style="font-size:12px">Plan, budget, documents, 1 question</div></div><span class="chip">Current</span></div>
+ <div class="card" style="padding:16px;margin-top:10px;box-shadow:0 0 0 2px var(--acc),var(--sh)">
+  <div class="hrow"><b style="font-size:18px">Premium</b><span class="chip" style="background:var(--acc);color:#fff">Recommended</span></div>
+  <div style="font-size:30px;font-weight:750;letter-spacing:-.03em;margin:6px 0 10px">€7.99 <span style="font-size:14px;color:var(--mut);font-weight:550">a month</span></div>
+  <div style="display:grid;gap:8px;font-size:14px">
+   <div style="display:flex;gap:8px;align-items:center"><span class="dot ok" style="width:20px;height:20px"><svg class="i" style="width:12px;height:12px;stroke-width:2.8"><use href="#i-check"/></svg></span>Deadline alerts by email and push</div>
+   <div style="display:flex;gap:8px;align-items:center"><span class="dot ok" style="width:20px;height:20px"><svg class="i" style="width:12px;height:12px;stroke-width:2.8"><use href="#i-check"/></svg></span>Full country guides</div>
+   <div style="display:flex;gap:8px;align-items:center"><span class="dot ok" style="width:20px;height:20px"><svg class="i" style="width:12px;height:12px;stroke-width:2.8"><use href="#i-check"/></svg></span>Document vault with reminders</div>
+   <div style="display:flex;gap:8px;align-items:center"><span class="dot ok" style="width:20px;height:20px"><svg class="i" style="width:12px;height:12px;stroke-width:2.8"><use href="#i-check"/></svg></span>Calendar sync</div>
+  </div>
+  <div class="btn" style="margin-top:14px">Choose Premium</div>
+ </div>
+ <div class="card task" style="margin-top:10px"><div class="tile t-doc"><svg class="i"><use href="#i-chat"/></svg></div><div class="mid"><b>Expert services</b><div class="cap">From €19 per 30 min call</div></div><svg class="i" style="color:#B5BDD0"><use href="#i-chev"/></svg></div>
+ <div class="home-ind"></div>
+</div></div><figcaption>Plans</figcaption></figure></div></div><div class="lab sticky">Feeling</div><div class="c feel"><div class="fz" data-v="3"><span class="fdot"></span></div><p class="flt">Curious, a bit anxious about the move</p></div><div class="c feel"><div class="fz" data-v="4"><span class="fdot"></span></div><p class="flt">Heard, that was quick</p></div><div class="c feel"><div class="fz" data-v="5"><span class="fdot"></span></div><p class="flt">Relief, it is all in one place</p></div><div class="c feel"><div class="fz" data-v="3"><span class="fdot"></span></div><p class="flt">Oh, it costs that much</p></div><div class="c feel"><div class="fz" data-v="4"><span class="fdot"></span></div><p class="flt">Clear what to do, in control</p></div><div class="c feel"><div class="fz" data-v="4"><span class="fdot"></span></div><p class="flt">Someone has my back</p></div><div class="c feel"><div class="fz" data-v="3"><span class="fdot"></span></div><p class="flt">A lot of paperwork, but under control</p></div><div class="c feel"><div class="fz" data-v="5"><span class="fdot"></span></div><p class="flt">Proud, want to keep going</p></div><div class="c feel"><div class="fz" data-v="3"><span class="fdot"></span></div><p class="flt">Is it worth paying for?</p></div><div class="lab sticky">Pain points</div><div class="c "><ul class="pain"><li>Too many relocation sites already</li><li>Unclear if it fits my country</li></ul></div><div class="c "><ul class="pain"><li>Worry that the AI gets details wrong</li><li>Privacy of passport info</li></ul></div><div class="c "><ul class="pain"><li>Fear of missing a hidden deadline</li></ul></div><div class="c "><ul class="pain"><li>Prices differ by city</li><li>Sticker shock on housing</li></ul></div><div class="c "><ul class="pain"><li>Official sites only in Dutch or French</li><li>Steps change by municipality</li></ul></div><div class="c "><ul class="pain"><li>Paywall right after the first answer</li><li>Not sure the price is fair</li></ul></div><div class="c "><ul class="pain"><li>Apostilles take weeks</li><li>Originals vs copies confusion</li></ul></div><div class="c "><ul class="pain"><li>Game may feel childish to some</li></ul></div><div class="c "><ul class="pain"><li>Already spending a lot on the move</li></ul></div><div class="lab sticky">We measure</div><div class="c "><span class="met">Intro completion rate</span></div><div class="c "><span class="met">Brief started vs plan built</span></div><div class="c "><span class="met">Activation: first task opened</span></div><div class="c "><span class="met">Budget opens per user</span></div><div class="c "><span class="met">Tasks done per user</span></div><div class="c "><span class="met">Chat to paid tap, by price</span></div><div class="c "><span class="met">Documents marked ready</span></div><div class="c "><span class="met">Return visits, streaks</span></div><div class="c "><span class="met">Plan choice by price variant</span></div>
+<svg id="curve"></svg>
+</div></div>
+<script>
+function curve(){
+ const b=document.getElementById('board'),svg=document.getElementById('curve'),br=b.getBoundingClientRect();
+ const cells=[...b.querySelectorAll('.fz')];if(!cells.length)return;
+ const f=cells[0].getBoundingClientRect();
+ svg.setAttribute('style',`left:0;top:${f.top-br.top}px;width:${b.scrollWidth}px;height:${f.height}px`);
+ const pts=cells.map(c=>{const r=c.getBoundingClientRect(),v=+c.dataset.v,y=8+(5-v)/4*(r.height-16);c.firstElementChild.style.top=(y-8)+'px';return [r.left-br.left+r.width/2,y]});
+ let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],mx=(x0+x1)/2;d+=` C${mx} ${y0},${mx} ${y1},${x1} ${y1}`}
+ svg.innerHTML=`<path d="${d}" fill="none" stroke="#3D7CF6" stroke-width="3" stroke-linecap="round" opacity=".55"/>`;
+}
+addEventListener('load',curve);addEventListener('resize',curve);
+</script>
+</body>
+</html>

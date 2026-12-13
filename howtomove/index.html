@@ -15,12 +15,13 @@ posthog.init(window.PH_KEY,{api_host:window.PH_HOST,autocapture:false,capture_pa
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fbf3ea,#121829);--ink:light-dark(#1d2a4d,#f6eee4);--mut:light-dark(#76695e,#aeb0c4);
---navy:#1d2a4d;--navy2:light-dark(#2c3d6b,#9db0e0);--red:light-dark(#d9650a,#f59a3c);--red2:light-dark(#fde6cf,#3b2814);
---card:light-dark(#fffaf4,#1b2340);--line:light-dark(#efdfcc,#2e3758);--soft:light-dark(#fbeee0,#161d36);
---ok:light-dark(#2f7d55,#6fd3a0);
---btn:light-dark(#1d2a4d,#f59a3c);--btnink:light-dark(#fff,#1d2a4d);
---skyA:light-dark(#b9c6e4,#1d2a4d);--skyB:light-dark(#f8d2ac,#4a3446);--hink:light-dark(#1d2a4d,#fff)}
+/* Metro Signal: navy #172B40, coral #F07845, lime #B6C936, steel #6B879B, cream #F7F1E8, sand #EADBCB, graphite #4A5568 */
+--bg:light-dark(#F7F1E8,#11202F);--ink:light-dark(#172B40,#F7F1E8);--mut:light-dark(#4A5568,#B4C0CB);
+--navy:#172B40;--navy2:light-dark(#2B4560,#9DB5C6);--red:light-dark(#C4592B,#F07845);--red2:light-dark(#FCE6DA,#3A2A24);
+--card:light-dark(#FFFFFF,#172B40);--line:light-dark(#EADBCB,#2B4560);--soft:light-dark(#F3E9DC,#142536);
+--ok:light-dark(#6E8A1F,#B6C936);--lime:#B6C936;--warn:#E8AD45;--err:#D85B4A;
+--btn:light-dark(#E0652F,#F07845);--btnink:light-dark(#fff,#172B40);
+--skyA:light-dark(#EADBCB,#1F3650);--skyB:light-dark(#F9DCC8,#3A2A24);--hink:light-dark(#172B40,#fff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -70,7 +71,7 @@ h3{font-size:17px;margin:22px 0 8px;font-weight:800}
 .opt:hover{border-color:var(--navy2)}
 .opt[aria-pressed=true]{border-color:var(--red);background:var(--red2)}
 .prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 24px}
-.prog i{display:block;height:100%;background:var(--red);border-radius:6px;transition:width .3s}
+.prog i{display:block;height:100%;background:var(--lime);border-radius:6px;transition:width .3s}
 .back{border:0;background:none;color:var(--mut);padding:8px 0;min-height:44px;font-weight:600}
 input[type=date],input[type=email]{width:100%;font-size:16px;min-height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;background:var(--card);margin-bottom:14px}
 
@@ -80,8 +81,8 @@ input[type=date],input[type=email]{width:100%;font-size:16px;min-height:52px;bor
 @keyframes bob{50%{transform:translateY(-5px)}}
 .hero .row{display:flex;justify-content:space-between;align-items:end;gap:8px;margin-top:10px;flex-wrap:wrap}
 .hero .pct{font-size:40px;font-weight:800;line-height:1}
-.hero .bar{grid-column:1/-1;height:8px;background:#1d2a4d22;border-radius:8px;overflow:hidden;margin-top:8px}
-.hero .bar i{display:block;height:100%;background:#f28a1e;border-radius:8px}
+.hero .bar{grid-column:1/-1;height:8px;background:#172B4022;border-radius:8px;overflow:hidden;margin-top:8px}
+.hero .bar i{display:block;height:100%;background:var(--lime);border-radius:8px}
 .hero .pill{background:#ffffff55;border-radius:20px;padding:4px 10px;font-size:13px;white-space:nowrap;font-weight:600}
 .journey{margin-top:14px;border:1px solid var(--line);border-radius:18px;padding:12px 12px 10px;background:var(--card)}
 .journey .hd{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:6px}
@@ -90,7 +91,7 @@ input[type=date],input[type=email]{width:100%;font-size:16px;min-height:52px;bor
 .journey .off{opacity:.3;filter:grayscale(1)}
 .journey .cur b{color:var(--red);font-weight:800}
 .lvl{text-align:center}
-.vbox{width:190px;aspect-ratio:1;border-radius:32px;overflow:hidden;background:#fbf3ea;margin:0 auto;animation:pop .6s ease-out}
+.vbox{width:190px;aspect-ratio:1;border-radius:32px;overflow:hidden;background:#EADBCB;margin:0 auto;animation:pop .6s ease-out}
 .vbox video,.vbox .oi{width:100%;height:100%;object-fit:cover;display:block}
 .vbox .oi{object-fit:contain;padding:10px}
 @keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
@@ -103,14 +104,14 @@ input[type=date],input[type=email]{width:100%;font-size:16px;min-height:52px;bor
 
 .task{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
 .chk{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:none;flex:none;display:grid;place-items:center;padding:0;margin:8px}
-.chk[aria-checked=true]{background:var(--ok);border-color:var(--ok)}
+.chk[aria-checked=true]{background:#8EAD2D;border-color:#8EAD2D}
 .task .body{flex:1;border:0;background:none;text-align:left;padding:6px 0;min-height:44px}
 .task .t{font-weight:700;display:block}
 .task.done .t{text-decoration:line-through;color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
 .chip{font-size:13px;padding:2px 8px;border-radius:8px;background:var(--soft);border:1px solid var(--line);color:var(--mut);white-space:nowrap}
-.chip.late{background:#f28a1e;border-color:#f28a1e;color:#1d2a4d;font-weight:700}
-.chip.soon{background:var(--red2);border-color:var(--red);color:var(--red)}
+.chip.late{background:var(--err);border-color:var(--err);color:#fff;font-weight:700}
+.chip.soon{background:#FBEFD6;border-color:var(--warn);color:#8A5A0B}
 .chip.ok{color:var(--ok);border-color:var(--ok)}
 
 .cal{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
@@ -159,7 +160,7 @@ textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);b
 .lnk2{color:var(--red);font-weight:700}
 .budget .big{font-size:24px;font-weight:800;line-height:1.1}
 .bb{height:8px;background:var(--soft);border-radius:8px;overflow:hidden}
-.bb i{display:block;height:100%;background:#f28a1e}
+.bb i{display:block;height:100%;background:var(--lime)}
 .brow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .brow b{white-space:nowrap}.brow.done span{text-decoration:line-through;color:var(--mut)}
 .hero{position:relative}
@@ -207,9 +208,9 @@ textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);b
 .seg button{border:0;background:none;border-radius:10px;min-height:44px;font-weight:700;color:var(--mut)}
 .seg button[aria-checked=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px -4px #0004}
 .tier{border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;background:var(--card);display:grid;gap:8px}
-.tier.rec{border:2px solid #f28a1e;background:linear-gradient(180deg,var(--red2),var(--card) 60%)}
+.tier.rec{border:2px solid #F07845;background:linear-gradient(180deg,var(--red2),var(--card) 60%)}
 .th{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.th b{font-size:20px}
-.badge{margin-left:auto;background:#f28a1e;color:#1d2a4d;font-size:13px;font-weight:800;border-radius:10px;padding:2px 10px}
+.badge{margin-left:auto;background:#F07845;color:#172B40;font-size:13px;font-weight:800;border-radius:10px;padding:2px 10px}
 .price{font-size:32px;font-weight:800;line-height:1.1}.price small{font-size:15px;font-weight:600;color:var(--mut)}
 .feat{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:15px}
 .feat li{display:flex;gap:8px;align-items:flex-start}.feat svg{flex:none;margin-top:3px}
@@ -253,11 +254,11 @@ textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);b
 <header class="band">
  <div class="in">
   <div>
-   <div class="brand"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 25s9-8.6 9-14.5a9 9 0 0 0-18 0C2 16.4 11 25 11 25z" fill="#1d2a4d"/><circle cx="11" cy="10.5" r="3.6" fill="#f28a1e"/></svg>HowToMove</div>
-   <h1>Grow Orbi as you move</h1>
-   <p>A prototype for first-time movers. Answer six questions, get a plan with deadlines, and every task you finish helps Orbi grow from the nest to a new home.</p>
+   <div class="brand"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 25s9-8.6 9-14.5a9 9 0 0 0-18 0C2 16.4 11 25 11 25z" fill="#172B40"/><circle cx="11" cy="10.5" r="3.6" fill="#F07845"/></svg>HowToMove</div>
+   <h1>Grow Movo as you move</h1>
+   <p>A prototype for first-time movers. Answer six questions, get a plan with deadlines, and every task you finish helps Movo grow from the nest to a new home.</p>
   </div>
-  <div class="evo" id="evo" aria-label="Orbi grows in five stages"></div>
+  <div class="evo" id="evo" aria-label="Movo grows in five stages"></div>
  </div>
 </header>
 
@@ -273,8 +274,8 @@ textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);b
   <h2 id="th">Help us test HowToMove</h2>
   <p class="mut">Imagine you are moving to the Netherlands or France soon. Use the app on the left for a few minutes, then tell us what you think.</p>
   <ol class="steps">
-   <li>Describe your move to Orbi, or answer the six questions.</li>
-   <li>Open a task, mark one done and watch Orbi grow.</li>
+   <li>Describe your move to Movo, or answer the six questions.</li>
+   <li>Open a task, mark one done and watch Movo grow.</li>
    <li>Look around: budget, documents, experts, plans.</li>
    <li>Come back and tell us what you think.</li>
   </ol>
@@ -322,7 +323,7 @@ if(window.claude?.hot?.data?.ans)S=window.claude.hot.data;
 window.claude?.hot?.snapshot?.(()=>S);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
-const NAMES={onb_start:'Started questionnaire',plan_ready:'Got a plan',task_open:'Opened a task',task_done:'Marked a task done',task_undo:'Unmarked a task',expert_tap:'Tapped book expert',premium_tap:'Tapped Premium',community_tap:'Tapped join community',cal_sync:'Tapped calendar sync',email_left:'Left an email',visit:'Returned to the app',ask_task:'Asked expert about a task',level_up:'Orbi grew',brief_used:'Wrote a brief',doc_ready:'Marked a document ready',doc_unready:'Unmarked a document',vault_tap:'Tapped document vault',budget_open:'Opened the budget',feedback:'Sent feedback',onb_slide:'Swiped intro',chat_open:'Opened expert chat',chat_msg:'Sent a chat message',chat_paywall:'Hit the chat paywall',item_bought:'Placed a room item',plans_open:'Opened plans',plan_choose:'Chose a plan',billing_toggle:'Switched billing'};
+const NAMES={onb_start:'Started questionnaire',plan_ready:'Got a plan',task_open:'Opened a task',task_done:'Marked a task done',task_undo:'Unmarked a task',expert_tap:'Tapped book expert',premium_tap:'Tapped Premium',community_tap:'Tapped join community',cal_sync:'Tapped calendar sync',email_left:'Left an email',visit:'Returned to the app',ask_task:'Asked expert about a task',level_up:'Movo grew',brief_used:'Wrote a brief',doc_ready:'Marked a document ready',doc_unready:'Unmarked a document',vault_tap:'Tapped document vault',budget_open:'Opened the budget',feedback:'Sent feedback',onb_slide:'Swiped intro',chat_open:'Opened expert chat',chat_msg:'Sent a chat message',chat_paywall:'Hit the chat paywall',item_bought:'Placed a room item',plans_open:'Opened plans',plan_choose:'Chose a plan',billing_toggle:'Switched billing'};
 const PRIVATE=['chat_msg','feedback'];
 const ph=(type,props)=>{try{if(window.posthog&&window.PH_KEY)posthog.capture(type,{...props,price_expert:S.v.exp,price_premium:S.v.prem,country:S.ans.country||null,city:S.ans.city||null,purpose:S.ans.purpose||null})}catch(e){}};
 const log=(type,meta='')=>{S.ev.push({type,meta,t:Date.now()});save();panel();ph(type,PRIVATE.includes(type)?{}:{detail:String(meta)})};
@@ -489,15 +490,16 @@ function parse(txt){
 }
 const EXAMPLE="I'm moving to Amsterdam in February for a master's at the university. I'm from Brazil and still looking for a room.";
 
-/* ---------- Orbi ---------- */
+/* ---------- Movo ---------- */
 const STAGES=[['Meet','Your first companion'],['Prepare','Plan and pack'],['Move','Off to a new place'],['Settle in','Make it cosy'],['New home','New habits and plans']];
-const orbi=s=>`<img class="oi" src="orbi/${s}.webp" alt="Orbi, stage ${s}: ${STAGES[s-1][0]}" width="480" height="520" decoding="async">`;
+const POSE=['welcome','plan','travel','settle','celebrate'];
+const movo=(s,pose)=>`<img class="oi" src="movo/${pose||POSE[s-1]}.webp" alt="Movo, stage ${s}: ${STAGES[s-1][0]}" width="512" height="512" decoding="async">`;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const orbiVid=s=>RM?`<div class="vbox">${orbi(s)}</div>`:`<div class="vbox"><video src="orbi/v${s}.mp4" poster="orbi/${s}.webp" autoplay muted loop playsinline aria-label="Orbi celebrates, stage ${s}"></video></div>`;
+const movoBox=(s,pose)=>`<div class="vbox">${movo(s,pose)}</div>`;
 const stageOf=(done,total)=>{if(!done)return 1;const p=done/total;return p<.35?2:p<.65?3:p<1?4:5};
-const evo=(cur,mini)=>STAGES.map(([n,d],i)=>`<div class="${mini?(i+1<cur?'':i+1===cur?'cur':'off'):''}">${orbi(i+1)}<b>${n}</b>${mini?'':`<span>${d}</span>`}</div>`).join('');
+const evo=(cur,mini)=>STAGES.map(([n,d],i)=>`<div class="${mini?(i+1<cur?'':i+1===cur?'cur':'off'):''}">${movo(i+1)}<b>${n}</b>${mini?'':`<span>${d}</span>`}</div>`).join('');
 
-/* Orbi's home grows from a nest to a cosy room */
+/* Movo's home grows from a nest to a cosy room */
 function home(s){
  let g='';
  const leaf=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
@@ -511,28 +513,32 @@ function home(s){
   g+=s<5?`<rect x="22" y="20" width="58" height="62" rx="4" fill="#b9c6e4" stroke="#fff" stroke-width="5"/><path d="M51 20v62M22 51h58" stroke="#fff" stroke-width="4"/>`
    :`<path d="M22 90V50a30 30 0 0 1 60 0v40Z" fill="#f8c99a" stroke="#fff" stroke-width="5"/><path d="M52 20v70M22 58h60" stroke="#fff" stroke-width="3"/>`;
   if(s===3)g+=`<rect x="8" y="100" width="44" height="38" fill="#c99a62"/><rect x="26" y="100" width="8" height="38" fill="#e3c08e"/><rect x="16" y="76" width="30" height="24" fill="#d4a670"/>`;
-  if(s>=4)g+=`<rect x="110" y="38" width="80" height="5" fill="#8a5a35"/><rect x="116" y="18" width="8" height="20" fill="#2c3d6b"/><rect x="126" y="22" width="7" height="16" fill="#f28a1e"/><rect x="135" y="16" width="9" height="22" fill="#6b7391"/><rect x="170" y="24" width="12" height="14" rx="2" fill="#6f9a4a"/>`;
+  if(s>=4)g+=`<rect x="110" y="38" width="80" height="5" fill="#8a5a35"/><rect x="116" y="18" width="8" height="20" fill="#2B4560"/><rect x="126" y="22" width="7" height="16" fill="#F07845"/><rect x="135" y="16" width="9" height="22" fill="#6b7391"/><rect x="170" y="24" width="12" height="14" rx="2" fill="#6f9a4a"/>`;
   if(s===4)g+=`<path d="M10 118h24l-3 20h-18Z" fill="#c9773e"/><ellipse cx="22" cy="106" rx="8" ry="14" fill="#6f9a4a"/><rect x="40" y="110" width="30" height="26" fill="#c99a62"/>`;
-  if(s===5)g+=`<circle cx="34" cy="104" r="34" fill="#ffcf7a" opacity=".35"/><path d="M34 136V96" stroke="#5b4636" stroke-width="3"/><path d="M24 96h20l-4-14h-12Z" fill="#f2a33a"/><rect x="88" y="84" width="112" height="34" rx="14" fill="#e8741a"/><rect x="82" y="104" width="118" height="34" rx="14" fill="#f28a1e"/>`;
+  if(s===5)g+=`<circle cx="34" cy="104" r="34" fill="#ffcf7a" opacity=".35"/><path d="M34 136V96" stroke="#5b4636" stroke-width="3"/><path d="M24 96h20l-4-14h-12Z" fill="#f2a33a"/><rect x="88" y="84" width="112" height="34" rx="14" fill="#e8741a"/><rect x="82" y="104" width="118" height="34" rx="14" fill="#F07845"/>`;
  }
  return `<svg viewBox="0 0 200 160" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${g}</svg>`;
 }
 const streak=()=>{const set=new Set(S.days||[]);let d=today();if(!set.has(iso(d)))d=add(d,-1);let n=0;while(set.has(iso(d))){n++;d=add(d,-1)}return n};
 const flame='<svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 0C7 4 11 5 11 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3C5 5 4 3 6 0z" fill="#e8700f"/></svg>';
+/* Movo's mood: sad after 2+ days away (like Duolingo, never shaming), thinking when a task is overdue */
+const away=()=>{const d=(S.days||[]).slice().sort().pop();return d?diff(pd(d),today()):0};
+const mood=(L,done)=>done&&done<L.length?(away()>=2?'sad':L.some(t=>!S.done[t.id]&&t.due<today())?'thinking':null):null;
 function tip(L,st,done){
  const late=L.filter(t=>!S.done[t.id]&&t.due<today());
- if(!done)return "Hi, I'm Orbi! Finish your first task and I'll hop out of the nest.";
+ if(!done)return "Hi, I'm Movo! Finish your first task and I'll hop out of the nest.";
  if(done===L.length)return 'We made it. This place is home now.';
+ if(mood(L,done)==='sad')return `I missed you! ${away()} days without a task. Shall we do one small one?`;
  if(late.length)return `${late.length} ${late.length>1?'tasks are':'task is'} past the deadline. Let's start with "${late[0].t}".`;
  let k=0;while(stageOf(done+k,L.length)===st&&done+k<L.length)k++;
  const s=streak();
  return (s>=2?`${s} days in a row, nice! `:'')+`${k} more task${k>1?'s':''} and I'll reach "${STAGES[st][0]}".`;
 }
-const CHEER=['Nice one!','One step closer to home.','Orbi is proud of you.','Done and dusted.','That is off your list.'];
+const CHEER=['Nice one!','One step closer to home.','Movo is proud of you.','Done and dusted.','That is off your list.'];
 let toastT;
 function toast(msg){
  clearTimeout(toastT);
- $('toast').innerHTML=`<div class="toast" role="status"><div class="ti">${orbi(stageOf(tasks().filter(t=>S.done[t.id]).length,tasks().length))}</div><span>${msg}</span></div>`;
+ $('toast').innerHTML=`<div class="toast" role="status"><div class="ti">${movo(stageOf(tasks().filter(t=>S.done[t.id]).length,tasks().length))}</div><span>${msg}</span></div>`;
  toastT=setTimeout(()=>{$('toast').innerHTML=''},2600);
 }
 
@@ -569,7 +575,7 @@ const IC={
 const TABS=[['plan','Plan'],['cal','Calendar'],['docs','Docs'],['exp','Experts'],['com','Community']];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tick='<svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7.5l2.5 2.5L11 4.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const topbar=()=>`<div class="top"><div class="mini"><svg width="16" height="19" viewBox="0 0 22 26"><path d="M11 25s9-8.6 9-14.5a9 9 0 0 0-18 0C2 16.4 11 25 11 25z" fill="#fff"/><circle cx="11" cy="10.5" r="3.6" fill="#f28a1e"/></svg></div><b>HowToMove</b><span class="sp"></span><span class="mut small">${city()}</span><button class="av" type="button" data-tab="plans" aria-label="Plans and account" style="border:0">A</button></div>`;
+const topbar=()=>`<div class="top"><div class="mini"><svg width="16" height="19" viewBox="0 0 22 26"><path d="M11 25s9-8.6 9-14.5a9 9 0 0 0-18 0C2 16.4 11 25 11 25z" fill="#fff"/><circle cx="11" cy="10.5" r="3.6" fill="#F07845"/></svg></div><b>HowToMove</b><span class="sp"></span><span class="mut small">${city()}</span><button class="av" type="button" data-tab="plans" aria-label="Plans and account" style="border:0">A</button></div>`;
 
 function buildPlan(){S.step='load';S.queue=null;render();
  setTimeout(()=>{S.ready=true;S.tab='plan';log('plan_ready',`${city()}, ${S.ans.purpose}, ${S.ans.eu==='yes'?'EU':'non-EU'}`);render()},1200)}
@@ -583,14 +589,14 @@ function render(){
 }
 function onb(){
  if(S.step==='load')return `<div class="load"><div class="spin" aria-hidden="true"></div><h2>Building your plan</h2><p class="mut">Matching tasks to ${city()}, your status and arrival date</p></div>`;
- if(S.step==='intro')return `<div class="load" style="justify-items:center">${orbiVid(1)}<h2 style="font-size:30px">Meet Orbi, your moving companion</h2><p class="mut">Get a personal plan for moving to the Netherlands or France. Every task you finish helps Orbi grow, from the nest to a new home.</p><button class="btn" type="button" id="go-brief" style="margin-top:10px">Tell Orbi about your move</button><button class="btn sec" type="button" id="go">Answer 6 quick questions</button></div>`;
- if(S.step==='brief')return `<button class="back" type="button" id="bk">&larr; Back</button><div class="say-row"><div class="sm">${orbi(1)}</div><div class="sb">Tell me about your move in a few sentences: where, when, why, and where you are from. Any language is fine.</div></div>
+ if(S.step==='intro')return `<div class="load" style="justify-items:center">${movoBox(1)}<h2 style="font-size:30px">Meet Movo, your moving companion</h2><p class="mut">Get a personal plan for moving to the Netherlands or France. Every task you finish helps Movo grow, from the nest to a new home.</p><button class="btn" type="button" id="go-brief" style="margin-top:10px">Tell Movo about your move</button><button class="btn sec" type="button" id="go">Answer 6 quick questions</button></div>`;
+ if(S.step==='brief')return `<button class="back" type="button" id="bk">&larr; Back</button><div class="say-row"><div class="sm">${movo(1)}</div><div class="sb">Tell me about your move in a few sentences: where, when, why, and where you are from. Any language is fine.</div></div>
  <label class="small mut" for="brief">Your move</label><textarea id="brief" rows="6" placeholder="Where are you moving, when, for study or work, your passport, and whether you have housing">${esc(S.briefText||'')}</textarea>
  <button class="lnk" type="button" id="brief-ex">Use an example</button>
- <button class="btn" type="button" id="brief-go">Build my plan</button><p class="small mut">In this prototype Orbi reads keywords. The real app will use AI.</p>`;
+ <button class="btn" type="button" id="brief-go">Build my plan</button><p class="small mut">In this prototype Movo reads keywords. The real app will use AI.</p>`;
  if(S.step==='confirm'){
   const miss=Q.map((q,i)=>S.ans[q.k]?null:i).filter(x=>x!==null);
-  return `<button class="back" type="button" id="bk">&larr; Edit my text</button><div class="say-row"><div class="sm">${orbi(1)}</div><div class="sb">${miss.length?`Here is what I understood. I need ${miss.length} more answer${miss.length>1?'s':''}.`:'Here is what I understood. Does it look right?'}</div></div>
+  return `<button class="back" type="button" id="bk">&larr; Edit my text</button><div class="say-row"><div class="sm">${movo(1)}</div><div class="sb">${miss.length?`Here is what I understood. I need ${miss.length} more answer${miss.length>1?'s':''}.`:'Here is what I understood. Does it look right?'}</div></div>
   ${Q.map((q,i)=>{const v=ansLabel(q.k);return `<div class="cf"><div><span class="small mut">${LBL[q.k]}</span><b class="${v?'':'miss'}">${v||'Not sure yet'}</b></div><button class="lnk" type="button" data-fix="${i}">${v?'Change':'Answer'}</button></div>`}).join('')}
   ${miss.length?`<button class="btn" type="button" id="fill">Answer ${miss.length} missing question${miss.length>1?'s':''}</button>`:`<button class="btn" type="button" id="cbuild">Build my plan</button>`}`;
  }
@@ -614,8 +620,8 @@ function plan(){
  const nx=L.find(t=>!S.done[t.id]);
  const st=stageOf(done,L.length),sk=streak(),B=budget(L);
  let h=`<div class="hero"><div class="scene">${home(st)}</div><div><div class="small" style="opacity:.8">${S.ans.purpose==='study'?'Study':'Work'} move, arriving ${fmt(pd(S.ans.date))}</div><h2>Your move to ${city()}</h2>
- <div class="row"><div><div class="pct">${p}%</div><div class="small" style="opacity:.85">${done} of ${L.length} tasks done</div></div></div><div class="pills"><span class="pill">${when}</span>${sk?`<span class="pill">${flame} ${sk}-day streak</span>`:''}</div></div><div class="orb">${orbi(st)}</div><div class="bar"><i style="width:${p}%"></i></div></div>
- <div class="journey"><div class="hd"><b>Orbi's journey</b><span class="mut">Stage ${st} of 5: ${STAGES[st-1][0]}</span></div><div class="evo">${evo(st,true)}</div><div class="sb" style="margin-top:10px">${tip(L,st,done)}</div><button class="btn sec" type="button" data-tab="room" style="margin-top:10px">Decorate Orbi's room ${feather} ${purse()}</button></div>`;
+ <div class="row"><div><div class="pct">${p}%</div><div class="small" style="opacity:.85">${done} of ${L.length} tasks done</div></div></div><div class="pills"><span class="pill">${when}</span>${sk?`<span class="pill">${flame} ${sk}-day streak</span>`:''}</div></div><div class="orb">${movo(st,mood(L,done))}</div><div class="bar"><i style="width:${p}%"></i></div></div>
+ <div class="journey"><div class="hd"><b>Movo's journey</b><span class="mut">Stage ${st} of 5: ${STAGES[st-1][0]}</span></div><div class="evo">${evo(st,true)}</div><div class="sb" style="margin-top:10px">${tip(L,st,done)}</div><button class="btn sec" type="button" data-tab="room" style="margin-top:10px">Decorate Movo's room ${feather} ${purse()}</button></div>`;
  if(nx){const [s,c]=status(nx);h+=`<div class="next"><div class="lbl">Next up</div><div style="font-weight:800;margin:2px 0 6px">${nx.t}</div><div class="chips"><span class="chip ${c}">${s}</span><span class="chip">${nx.tag}</span><span class="chip">${costLabel(nx)}</span></div><button class="btn" type="button" data-open="${nx.id}" style="margin-top:12px">See how to do it</button></div>`}
  else h+=`<div class="next"><div class="lbl">All done</div><div style="font-weight:800">Every task is complete. Welcome home.</div></div>`;
  h+=`<button class="budget" type="button" id="bud"><span class="hd"><b>Moving budget</b><span class="small lnk2">See breakdown</span></span><span class="big">${eur(B.lo)} to ${eur(B.hi)}</span><span class="bb"><i style="width:${B.pct}%"></i></span><span class="small mut">About ${eur(B.dm)} covered by finished tasks, ${eur(B.left)} still ahead</span></button>`;
@@ -688,8 +694,8 @@ function com(){
  POSTS[S.ans.country].map(([i,n,p])=>`<div class="card post"><div class="who"><div class="av"${n==='Moderator'?' style="background:var(--navy)"':''}>${i}</div>${n}</div><p>${p}</p></div>`).join('');
 }
 
-/* ---------- feathers and Orbi's room ---------- */
-const feather='<svg class="fi" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M14 2C8 2 4 6 3 12l-1 2 1 .5L4 13c5 0 9-4 10-11z" fill="#f28a1e"/><path d="M3 13L10 6" stroke="#1d2a4d" stroke-width="1.2"/></svg>';
+/* ---------- feathers and Movo's room ---------- */
+const feather='<svg class="fi" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M14 2C8 2 4 6 3 12l-1 2 1 .5L4 13c5 0 9-4 10-11z" fill="#F07845"/><path d="M3 13L10 6" stroke="#172B40" stroke-width="1.2"/></svg>';
 const earned=()=>S.ready?tasks().filter(t=>S.done[t.id]).length*10+Object.keys(S.docs||{}).length*3:0;
 const purse=()=>Math.max(0,earned()-(S.spent||0));
 const ITEMS=[['mug','Cocoa mug',15],['plant','Monstera plant',20],['lamp','Floor lamp',30],['rug','Orange rug',30],['books','Bookshelf',40],['poster','City map poster',40],['cushion','Bean bag',50],['curtains','Curtains',50],['lights','String lights',60]];
@@ -697,21 +703,21 @@ function roomSvg(){
  const h=k=>(S.items||[]).includes(k);let g='';
  g+=`<rect width="320" height="172" fill="#f3dcc0"/><rect y="172" width="320" height="48" fill="#d9b48a"/><rect y="168" width="320" height="6" fill="#c99a62"/>`;
  g+=`<rect x="28" y="28" width="84" height="84" rx="4" fill="#b9c6e4" stroke="#fff" stroke-width="6"/><path d="M34 112v-22h10v-12h8v12h8v-20h10v20h10v-8h8v8h10v22Z" fill="#8e9cc4"/><path d="M70 28v84M28 70h84" stroke="#fff" stroke-width="4"/>`;
- if(h('curtains'))g+=`<path d="M16 22h22c-4 30-2 70 4 98H16Z" fill="#2c3d6b"/><path d="M124 22h-22c4 30 2 70-4 98h26Z" fill="#2c3d6b"/>`;
+ if(h('curtains'))g+=`<path d="M16 22h22c-4 30-2 70 4 98H16Z" fill="#2B4560"/><path d="M124 22h-22c4 30 2 70-4 98h26Z" fill="#2B4560"/>`;
  if(h('lights'))g+=`<path d="M0 14Q80 34 160 14T320 14" stroke="#5b4636" stroke-width="1.5" fill="none"/>`+[20,60,100,140,180,220,260,300].map((x,i)=>`<circle cx="${x}" cy="${i%2?26:20}" r="4" fill="#ffd27a"/><circle cx="${x}" cy="${i%2?26:20}" r="9" fill="#ffd27a" opacity=".3"/>`).join('');
- if(h('poster'))g+=`<rect x="142" y="30" width="54" height="66" rx="3" fill="#fffaf4" stroke="#8a5a35" stroke-width="4"/><path d="M150 50q14 8 22-4t20 6M152 72q16-8 26 4t12-2M166 36v56" stroke="#6b7391" stroke-width="2" fill="none"/><path d="M178 60s5-5 5-8.5a5 5 0 0 0-10 0c0 3.5 5 8.5 5 8.5z" fill="#e8700f"/>`;
- if(h('books'))g+=`<rect x="214" y="62" width="88" height="6" fill="#8a5a35"/><rect x="214" y="110" width="88" height="6" fill="#8a5a35"/>`+[[220,'#2c3d6b',22],[231,'#f28a1e',18],[241,'#6b7391',24],[253,'#6f9a4a',20],[264,'#e8741a',16]].map(([x,c,hh])=>`<rect x="${x}" y="${62-hh}" width="9" height="${hh}" fill="${c}"/>`).join('')+[[222,'#f6c9a0',20],[234,'#2c3d6b',24],[260,'#f28a1e',18],[272,'#6b7391',22]].map(([x,c,hh])=>`<rect x="${x}" y="${110-hh}" width="10" height="${hh}" fill="${c}"/>`).join('');
+ if(h('poster'))g+=`<rect x="142" y="30" width="54" height="66" rx="3" fill="#FFFFFF" stroke="#8a5a35" stroke-width="4"/><path d="M150 50q14 8 22-4t20 6M152 72q16-8 26 4t12-2M166 36v56" stroke="#6b7391" stroke-width="2" fill="none"/><path d="M178 60s5-5 5-8.5a5 5 0 0 0-10 0c0 3.5 5 8.5 5 8.5z" fill="#e8700f"/>`;
+ if(h('books'))g+=`<rect x="214" y="62" width="88" height="6" fill="#8a5a35"/><rect x="214" y="110" width="88" height="6" fill="#8a5a35"/>`+[[220,'#2B4560',22],[231,'#F07845',18],[241,'#6b7391',24],[253,'#6f9a4a',20],[264,'#e8741a',16]].map(([x,c,hh])=>`<rect x="${x}" y="${62-hh}" width="9" height="${hh}" fill="${c}"/>`).join('')+[[222,'#f6c9a0',20],[234,'#2B4560',24],[260,'#F07845',18],[272,'#6b7391',22]].map(([x,c,hh])=>`<rect x="${x}" y="${110-hh}" width="10" height="${hh}" fill="${c}"/>`).join('');
  if(h('lamp'))g+=`<circle cx="292" cy="112" r="34" fill="#ffcf7a" opacity=".35"/><path d="M292 120v64" stroke="#5b4636" stroke-width="4"/><path d="M278 120h28l-6-20h-16Z" fill="#f2a33a"/><ellipse cx="292" cy="186" rx="12" ry="3" fill="#5b4636"/>`;
- if(h('rug'))g+=`<ellipse cx="160" cy="198" rx="104" ry="16" fill="#f28a1e" opacity=".9"/><ellipse cx="160" cy="198" rx="80" ry="10" fill="#f6c9a0"/>`;
+ if(h('rug'))g+=`<ellipse cx="160" cy="198" rx="104" ry="16" fill="#F07845" opacity=".9"/><ellipse cx="160" cy="198" rx="80" ry="10" fill="#f6c9a0"/>`;
  if(h('cushion'))g+=`<ellipse cx="160" cy="186" rx="56" ry="24" fill="#e8741a"/><ellipse cx="150" cy="178" rx="30" ry="9" fill="#f59a3c"/>`;
  if(h('plant'))g+=`<path d="M22 162h30l-5 30h-20Z" fill="#c9773e"/><g fill="#6f9a4a"><ellipse cx="30" cy="140" rx="9" ry="20" transform="rotate(-25 30 140)"/><ellipse cx="46" cy="136" rx="9" ry="22" transform="rotate(20 46 136)"/><ellipse cx="38" cy="128" rx="8" ry="20"/></g>`;
  if(h('mug'))g+=`<rect x="226" y="180" width="18" height="18" rx="3" fill="#f2a33a"/><path d="M244 184a5 5 0 0 1 0 10" stroke="#f2a33a" stroke-width="3" fill="none"/><path d="M232 176q-3-5 0-10M238 176q-3-5 0-10" stroke="#c9b9a6" stroke-width="2" fill="none" stroke-linecap="round"/>`;
- return `<svg viewBox="0 0 320 220" aria-label="Orbi's room">${g}</svg>`;
+ return `<svg viewBox="0 0 320 220" aria-label="Movo's room">${g}</svg>`;
 }
 function room(){
  const L=tasks(),st=stageOf(L.filter(t=>S.done[t.id]).length,L.length),p=purse();
- return `<button class="back" type="button" data-tab="plan">&larr; Back to plan</button><h2>Orbi's room</h2><p class="mut" style="margin-top:0">Every task earns 10 feathers, every ready document 3. Spend them to make Orbi's new home cosy.</p>
- <div class="room">${roomSvg()}<div class="ro">${orbi(st)}</div></div>
+ return `<button class="back" type="button" data-tab="plan">&larr; Back to plan</button><h2>Movo's room</h2><p class="mut" style="margin-top:0">Every task earns 10 feathers, every ready document 3. Spend them to make Movo's new home cosy.</p>
+ <div class="room">${roomSvg()}<div class="ro">${movo(st)}</div></div>
  <div class="purse">${feather} <b>${p}</b> feathers to spend</div>
  <div class="shop">${ITEMS.map(([k,n,c])=>{const own=(S.items||[]).includes(k);return `<div class="item${own?' own':''}"><b>${n}</b><span class="small mut">${feather} ${c}</span><button class="btn${own?' sec':''}" type="button" data-buy="${k}" ${own||p<c?'disabled':''}>${own?'In the room':p<c?`Need ${c-p} more`:'Place it'}</button></div>`}).join('')}</div>`;
 }
@@ -773,12 +779,12 @@ const scrollChat=()=>{const s=$('scr');s.scrollTop=s.scrollHeight};
 
 /* ---------- plans and pricing ---------- */
 const PASS={'4.99':'12.99','7.99':'19.99','9.99':'24.99'};
-const check='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#f28a1e"/><path d="M4.5 8.2l2.2 2.2L11.5 5.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const check='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#F07845"/><path d="M4.5 8.2l2.2 2.2L11.5 5.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function plans(){
  const bill=S.bill||'month',pm=S.v.prem,pp=PASS[pm],L=tasks(),st=stageOf(L.filter(t=>S.done[t.id]).length,L.length);
  const li=a=>`<ul class="feat">${a.map(x=>`<li>${check}<span>${x}</span></li>`).join('')}</ul>`;
  return `<button class="back" type="button" data-tab="plan">&larr; Back to plan</button>
- <div class="say-row"><div class="sm">${orbi(st)}</div><div class="sb">Start free. Add more help only when your move gets tricky.</div></div>
+ <div class="say-row"><div class="sm">${movo(st)}</div><div class="sb">Start free. Add more help only when your move gets tricky.</div></div>
  <h2>Choose your plan</h2>
  <div class="seg" role="radiogroup" aria-label="Billing"><button type="button" role="radio" aria-checked="${bill==='month'}" data-bill="month">Monthly</button><button type="button" role="radio" aria-checked="${bill==='pass'}" data-bill="pass">Whole move</button></div>
  <div class="tier"><div class="th"><b>Free</b><span class="small mut">Explore</span></div><div class="price">&euro;0</div>
@@ -839,7 +845,7 @@ function panel(){
   [act?'Yes':'No','Activated: first task done',act],
   [S.ready?`${dn}/${L.length}`:'0','Tasks completed',false],
   [S.visits,'Return visits',S.visits>0],
-  [S.best||1,'Orbi stage reached, of 5',(S.best||1)>1],
+  [S.best||1,'Movo stage reached, of 5',(S.best||1)>1],
   [c('expert_tap')+c('ask_task'),`Expert interest at €${S.v.exp}`,c('expert_tap')>0],
   [c('premium_tap')+c('cal_sync')+c('vault_tap'),`Premium interest at €${S.v.prem}`,c('premium_tap')+c('cal_sync')+c('vault_tap')>0],
   [S.ev.find(e=>e.type==='onb_start')?.meta==='brief'?'Brief':S.ev.find(e=>e.type==='onb_start')?'Form':'None','How they started',c('brief_used')>0],
@@ -883,7 +889,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.bill){S.bill=b.dataset.bill;log('billing_toggle',S.bill);render();return}
  if(b.dataset.pick){pick(b.dataset.pick);return}
  if(b.dataset.sug){chatSend(b.dataset.sug);return}
- if(b.dataset.buy){const it=ITEMS.find(x=>x[0]===b.dataset.buy);if(!it||purse()<it[2])return;S.spent=(S.spent||0)+it[2];S.items=[...(S.items||[]),it[0]];log('item_bought',it[1]);render();toast(`${it[1]} placed in Orbi's room`);return}
+ if(b.dataset.buy){const it=ITEMS.find(x=>x[0]===b.dataset.buy);if(!it||purse()<it[2])return;S.spent=(S.spent||0)+it[2];S.items=[...(S.items||[]),it[0]];log('item_bought',it[1]);render();toast(`${it[1]} placed in Movo's room`);return}
  if(b.dataset.doc){const k=decodeURIComponent(b.dataset.doc);S.docs=S.docs||{};if(S.docs[k])delete S.docs[k];else S.docs[k]=true;log(S.docs[k]?'doc_ready':'doc_unready',k);render();return}
  if(b.dataset.tab==='plans')log('plans_open',b.dataset.src||'menu');
  if(b.dataset.tab){S.tab=b.dataset.tab;close();save();render();$('scr').scrollTop=0;return}
@@ -894,7 +900,7 @@ document.addEventListener('click',e=>{
   const s1=stageOf(cnt(),L.length);render();
   if(S.done[id]&&!(s1>s0&&s1>(S.best||1)))toast(CHEER[Math.floor(Math.random()*CHEER.length)]+' +10 feathers');
   if(s1>s0&&s1>(S.best||1)){S.best=s1;log('level_up',`Stage ${s1}, ${STAGES[s1-1][0]}`);
-   sheet(`<div class="lvl">${orbiVid(s1)}<p class="small mut" style="margin:6px 0 0">Stage ${s1} of 5</p><h2>Orbi reached: ${STAGES[s1-1][0]}</h2><p>${STAGES[s1-1][1]}. ${s1<5?'New feathers unlocked. Keep going to see what Orbi becomes next.':'Your move is complete. Welcome home.'}</p></div><button class="btn" type="button" data-close>Keep going</button>`);return}
+   sheet(`<div class="lvl">${movoBox(s1)}<p class="small mut" style="margin:6px 0 0">Stage ${s1} of 5</p><h2>Movo reached: ${STAGES[s1-1][0]}</h2><p>${STAGES[s1-1][1]}. ${s1<5?'New feathers unlocked. Keep going to see what Movo becomes next.':'Your move is complete. Welcome home.'}</p></div><button class="btn" type="button" data-close>Keep going</button>`);return}
  }
  if(b.dataset.open){openTask(b.dataset.open);return}
  if(b.dataset.ask){log('ask_task',b.dataset.ask);close();S.tab='exp';render();fake('expert');return}
