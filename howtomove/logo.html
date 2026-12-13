@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HowToMove: логотип, варианты</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;background:#EEE9E1;color:#172B40;-webkit-font-smoothing:antialiased;padding:28px 18px 60px}
+.w{max-width:1100px;margin:0 auto}
+h1{font-size:30px;letter-spacing:-.03em}
+.sub{color:#4A5568;margin-top:6px;max-width:660px;line-height:1.5}
+.top{display:grid;grid-template-columns:380px 1fr;gap:34px;align-items:start;margin-top:24px}
+.reel{width:360px;aspect-ratio:9/16;border-radius:28px;box-shadow:0 20px 50px rgba(23,43,64,.18);position:relative;overflow:hidden;background:#fff;transition:background-color .7s ease}
+.reel.color{background:#F7F1E8}
+.stage{position:absolute;inset:0;display:grid;place-items:center;padding:0 24px}
+.stage svg{width:100%;height:auto;overflow:visible}
+.cap{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:13px;color:#8A8F98}
+.count{position:absolute;top:18px;left:0;right:0;text-align:center;font-size:12px;color:#B0B4BB}
+.ctl{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+button{font:inherit;font-weight:650;border:0;border-radius:12px;padding:10px 14px;background:#172B40;color:#fff;cursor:pointer}
+button.g{background:#fff;color:#172B40;border:1px solid #EADBCB}
+button.on{background:#F07845;color:#172B40;border-color:#F07845}
+.notes{display:grid;gap:10px}
+.notes .cd{background:#fff;border-radius:18px;padding:14px 16px;line-height:1.5;font-size:15px}
+.notes b{display:block;margin-bottom:2px}
+.notes ol{margin:4px 0 0 18px;display:grid;gap:2px}
+h2{font-size:22px;margin:36px 0 14px;letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.tile{background:#fff;border-radius:20px;padding:16px;display:grid;gap:10px}
+.tile .art{aspect-ratio:16/8;display:grid;place-items:center;border-radius:14px;background:#fff;padding:10px 22px;border:1px solid #F1ECE4}
+.tile .art.c{background:#F7F1E8;border:0}.tile .art.d{background:#172B40;border:0}
+.tile svg{width:100%;height:auto;overflow:visible}
+.tile .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tile .hd b{font-size:15px}
+.tile button{padding:6px 10px;font-size:13px}
+.no{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#F07845;color:#172B40;font-size:12px;font-weight:800;margin-right:6px}
+svg.logo{--ink:#111;--acc:#111;--soft:#111}
+svg.logo.color{--ink:#172B40;--acc:#F07845;--soft:#172B40}
+svg.logo.dark{--ink:#F7F1E8;--acc:#F07845;--soft:#000}
+.ink{fill:var(--ink);transition:fill .7s ease}
+.acc{fill:var(--acc);transition:fill .7s ease .15s}
+.accs{stroke:var(--acc);transition:stroke .7s ease .15s}
+.shd{fill:var(--soft);transition:fill .7s ease}
+@media(max-width:760px){.top{grid-template-columns:1fr}.reel{margin:0 auto}.ctl{justify-content:center}}
+</style>
+</head>
+<body><div class="w">
+<h1>HowToMove: логотип</h1>
+<p class="sub">Дорабатываем варианты 1 и 3. Буквы выезжают по очереди, «o» превращается в метку, которая падает на карту с отскоком. В третьем варианте точка летит по маршруту из дома в новый дом. В конце логотип перекрашивается в Metro Signal.</p>
+
+<div class="top">
+ <div>
+  <div class="reel" id="reel"><div class="count" id="count"></div><div class="stage" id="stage"></div><div class="cap" id="cap"></div></div>
+  <div class="ctl">
+   <button class="g on" data-v="0" type="button">1. Метка</button>
+   <button class="g" data-v="1" type="button">3. Из дома в новый дом</button>
+  </div>
+  <div class="ctl">
+   <button id="again" type="button">Повторить</button>
+   <button class="g" id="slow" type="button">Медленно</button>
+   <button class="g on" id="auto" type="button">По кругу</button>
+  </div>
+ </div>
+ <div class="notes">
+  <div class="cd"><b>Вариант 1. Метка</b><ol><li>Буквы «move» выезжают снизу по одной.</li><li>«o» сплющивается и улетает вверх.</li><li>Сверху падает метка, отскакивает, под ней появляется тень и расходятся круги, как при отметке на карте.</li><li>Всё перекрашивается: тёмно-синий текст, коралловая метка, кремовый фон.</li></ol></div>
+  <div class="cd"><b>Вариант 3. Из дома в новый дом</b><ol><li>«how to move» выезжает по буквам.</li><li>Первая «o» становится домиком.</li><li>Из домика рисуется пунктир маршрута, по нему летит точка.</li><li>Точка долетает, последняя «o» превращается в метку с отскоком и кругами.</li><li>Перекраска в Metro Signal.</li></ol></div>
+  <div class="cd"><b>Как смотреть</b>Кнопка «Медленно» замедляет ролик вдвое, чтобы рассмотреть каждое движение. «По кругу» выключает автосмену вариантов.</div>
+ </div>
+</div>
+
+<h2>Статичные версии</h2>
+<div class="grid" id="grid"></div>
+</div>
+
+<script>
+const SANS='-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif';
+const FS=100,cv=document.createElement('canvas').getContext('2d');
+cv.font=`800 ${FS}px ${SANS}`;
+const W=t=>cv.measureText(t).width, H=cv.measureText('x').actualBoundingBoxAscent;
+const P=n=>+n.toFixed(1), FF=SANS.replace(/"/g,"'");
+let SPEED=1;
+
+function pin(x){
+ const r=.44*H,cx=x+r*1.02,cy=-.56*H,ty=cy+r*1.75,a=r*.87,hr=r*.42;
+ return {w:r*2.04,cx,cy,ty,r,d:`M${P(cx)},${P(ty)} L${P(cx-a)},${P(cy+r*.5)} A${P(r)},${P(r)} 0 1 1 ${P(cx+a)},${P(cy+r*.5)} Z M${P(cx+hr)},${P(cy)} A${P(hr)},${P(hr)} 0 1 0 ${P(cx-hr)},${P(cy)} A${P(hr)},${P(hr)} 0 1 0 ${P(cx+hr)},${P(cy)} Z`};
+}
+function house(x){
+ const w=H*1.12,dw=w*.3;
+ return {w,cx:x+w/2,top:-1.12*H,d:`M${P(x)},0 V${P(-.62*H)} L${P(x+w/2)},${P(-1.12*H)} L${P(x+w)},${P(-.62*H)} V0 Z M${P(x+w/2-dw/2)},0 V${P(-.42*H)} H${P(x+w/2+dw/2)} V0 Z`};
+}
+const T=(x,ch,cls='')=>`<text class="ink L ${cls}" x="${P(x)}" y="0" font-family="${FF}" font-weight="800" font-size="${FS}">${ch}</text>`;
+
+/* letters as separate <text>, shapes for the replaced "o" */
+function build(kind,id){
+ const gap=H*.07;let x=0,el='',pinS=null,houseS=null;
+ const word=kind===0?'move':'how to move';
+ [...word].forEach((ch,k)=>{
+  if(kind===1&&k===1){x+=gap;const h=house(x);houseS=h;el+=T(x+h.w/2-W('o')/2,'o','Lo1')+`<path class="ink house" d="${h.d}" fill-rule="evenodd" opacity="0"/>`;x+=h.w+gap;return}
+  if(k===word.lastIndexOf('o')){x+=gap;const p=pin(x);pinS=p;
+   const ring=`<ellipse class="ring accs" cx="${P(p.cx)}" cy="${P(p.ty+2)}" rx="${P(p.r*.9)}" ry="${P(p.r*.24)}" fill="none" stroke-width="3" opacity="0"/>`;
+   el+=`<ellipse class="shd shadow" cx="${P(p.cx)}" cy="${P(p.ty+2)}" rx="${P(p.r*.9)}" ry="${P(p.r*.2)}" opacity="0"/>`+ring+ring
+     +T(x+p.w/2-W('o')/2,'o','Lo2')+`<path class="acc pin" d="${p.d}" fill-rule="evenodd" opacity="0"/>`;x+=p.w+gap;return}
+  el+=T(x,ch);x+=W(ch);
+ });
+ let route='',top=-H*1.5,bot=H*.6;
+ if(kind===1){const a={x:houseS.cx,y:houseS.top-H*.2},b={x:pinS.cx,y:pinS.cy-pinS.r-H*.25},my=Math.min(a.y,b.y)-H*1.7,mx=(a.x+b.x)/2;
+  const d=`M${P(a.x)},${P(a.y)} Q${P(mx)},${P(my)} ${P(b.x)},${P(b.y)}`;
+  route=`<defs><mask id="m${id}" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><path class="rmask" d="${d}" fill="none" stroke="#fff" stroke-width="${P(H*.25)}" stroke-linecap="round"/></mask></defs>`
+   +`<path class="accs route" d="${d}" fill="none" stroke-width="${P(H*.09)}" stroke-linecap="round" stroke-dasharray="${P(H*.04)} ${P(H*.2)}" mask="url(#m${id})"/>`
+   +`<path class="rpath" d="${d}" fill="none" stroke="none"/><circle class="acc dot" r="${P(H*.13)}" cx="${P(a.x)}" cy="${P(a.y)}" opacity="0"/>`;
+  top=my-H*.3;}
+ const pad=14;
+ return `<svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="${P(-pad)} ${P(top-pad)} ${P(x+pad*2)} ${P(bot-top+pad*2)}" role="img" aria-label="HowToMove">${route}${el}</svg>`;
+}
+
+/* ---------- animation ---------- */
+const reel=document.getElementById('reel'),stage=document.getElementById('stage'),cap=document.getElementById('cap'),cnt=document.getElementById('count');
+let timers=[],raf=0,cur=0,auto=true;
+const at=(ms,fn)=>timers.push(setTimeout(fn,ms*SPEED));
+const anim=(el,kf,o)=>el&&el.animate(kf,{fill:'both',...o,duration:o.duration*SPEED,delay:(o.delay||0)*SPEED});
+const box=(el,o='50% 100%')=>{el.style.transformBox='fill-box';el.style.transformOrigin=o;return el};
+function clear(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);}
+
+function letters(svg){
+ [...svg.querySelectorAll('.L')].forEach((t,k)=>anim(t,[{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:420,delay:k*65,easing:'cubic-bezier(.2,.9,.3,1.2)'}));
+}
+function popOut(t,delay){box(t);anim(t,[{transform:'none',opacity:1},{transform:'scale(1.25,.55)',opacity:1,offset:.35},{transform:'translateY(-70px) scale(.6,1.3)',opacity:0}],{duration:420,delay,easing:'ease-in',fill:'forwards'});}
+function dropPin(svg,delay){
+ const p=box(svg.querySelector('.pin')),s=box(svg.querySelector('.shadow'),'50% 50%');
+ anim(p,[{opacity:0,transform:'translateY(-190px)'},{opacity:1,transform:'translateY(-190px)',offset:.05,easing:'ease-in'},{opacity:1,transform:'translateY(0) scale(1,1)',offset:.55,easing:'ease-out'},{opacity:1,transform:'scale(1.18,.78)',offset:.66},{opacity:1,transform:'translateY(-22px) scale(.95,1.06)',offset:.8},{opacity:1,transform:'translateY(0) scale(1.05,.95)',offset:.92},{opacity:1,transform:'none'}],{duration:900,delay});
+ anim(s,[{opacity:0,transform:'scale(.2)'},{opacity:.18,transform:'scale(1)',offset:.55},{opacity:.1,transform:'scale(.8)',offset:.8},{opacity:.16,transform:'scale(1)'}],{duration:900,delay});
+ [...svg.querySelectorAll('.ring')].forEach((r,k)=>{box(r,'50% 50%');
+  anim(r,[{opacity:.7,transform:'scale(.6)'},{opacity:0,transform:'scale(2.6)'}],{duration:1000,delay:delay+520+k*260,easing:'ease-out'});});
+}
+function colorize(svg,delay){at(delay,()=>{svg.classList.add('color');reel.classList.add('color')})}
+
+function play(v){
+ clear();cur=v;reel.classList.remove('color');
+ document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',+b.dataset.v===v));
+ stage.innerHTML=build(v,'reel');const svg=stage.querySelector('svg');
+ cnt.textContent=v===0?'вариант 1':'вариант 3';cap.textContent=v===0?'Метка вместо «o»':'Из дома в новый дом';
+ letters(svg);
+ let end;
+ if(v===0){
+  popOut(svg.querySelector('.Lo2'),900);
+  dropPin(svg,1150);
+  colorize(svg,2600);end=4600;
+ }else{
+  const h=box(svg.querySelector('.house'));
+  popOut(svg.querySelector('.Lo1'),1050);
+  anim(h,[{opacity:0,transform:'scale(0)'},{opacity:1,transform:'scale(1.15)',offset:.7},{opacity:1,transform:'none'}],{duration:480,delay:1250,easing:'cubic-bezier(.34,1.56,.64,1)'});
+  const rp=svg.querySelector('.rpath'),mk=svg.querySelector('.rmask'),dot=box(svg.querySelector('.dot'),'50% 50%'),len=rp.getTotalLength();
+  mk.style.strokeDasharray=len;mk.style.strokeDashoffset=len;
+  at(1800,()=>{const t0=performance.now(),D=1300*SPEED;dot.setAttribute('opacity',1);
+   const step=n=>{const k=Math.min(1,(n-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,pt=rp.getPointAtLength(e*len);
+    dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);mk.style.strokeDashoffset=len*(1-e);
+    if(k<1)raf=requestAnimationFrame(step);else anim(dot,[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.2)'}],{duration:250});};
+   raf=requestAnimationFrame(step);});
+  popOut(svg.querySelector('.Lo2'),2850);
+  dropPin(svg,3050);
+  colorize(svg,4300);end=6400;
+ }
+ if(auto)at(end,()=>play(cur===0?1:0));
+}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>play(+b.dataset.v));
+document.getElementById('again').onclick=()=>play(cur);
+document.getElementById('slow').onclick=e=>{SPEED=SPEED===1?2:1;e.target.classList.toggle('on',SPEED===2);play(cur)};
+document.getElementById('auto').onclick=e=>{auto=!auto;e.target.classList.toggle('on',auto);play(cur)};
+
+/* ---------- static tiles ---------- */
+let sid=0;
+function stat(kind,theme){
+ const d=document.createElement('div');d.innerHTML=build(kind,'s'+(sid++));const svg=d.firstChild;
+ svg.querySelectorAll('.Lo1,.Lo2,.ring,.dot,.rpath,defs').forEach(e=>e.remove());
+ svg.querySelectorAll('.pin,.house').forEach(e=>e.setAttribute('opacity',1));
+ svg.querySelectorAll('.shadow').forEach(e=>e.remove());
+ svg.querySelectorAll('.route').forEach(e=>e.removeAttribute('mask'));
+ if(theme)svg.classList.add(theme);return svg.outerHTML;
+}
+/* standalone SVG for download: resolve colours */
+function plainSvg(kind){
+ let s=stat(kind,'');const c={'ink':'#172B40','acc':'#F07845'};
+ return s.replace(/class="ink[^"]*"/g,`fill="${c.ink}"`).replace(/class="acc pin"/g,`fill="${c.acc}"`).replace(/class="accs route"/g,`stroke="${c.acc}"`).replace(/ class="logo"/,'');
+}
+function dl(svg,name){const b=new Blob([svg],{type:'image/svg+xml'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const grid=document.getElementById('grid');
+[[0,1,'Метка вместо «o»'],[1,3,'Из дома в новый дом']].forEach(([kind,no,name])=>{
+ const el=document.createElement('div');el.className='tile';
+ el.innerHTML=`<div class="hd"><b><span class="no">${no}</span>${name}</b><button class="g" type="button">SVG</button></div>
+ <div class="art">${stat(kind,'')}</div><div class="art c">${stat(kind,'color')}</div><div class="art d">${stat(kind,'dark')}</div>`;
+ const bt=el.querySelector('button');if(window!==window.top)bt.remove();else bt.onclick=()=>dl(plainSvg(kind),`howtomove-logo-${no}`);
+ grid.appendChild(el);
+});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){auto=false;document.getElementById('auto').classList.remove('on');}
+play(0);
+</script>
+</body>
+</html>
