@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HowToMove: путь клиента</title>
+<style>
+:root{--navy:#172B40;--coral:#F07845;--lime:#B6C936;--cream:#F7F1E8;--sand:#EADBCB;--gr:#4A5568;--mut:#6B7684;--line:#E3D6C6;--card:#fff}
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;background:var(--cream);color:var(--navy);-webkit-font-smoothing:antialiased;padding:28px 16px 60px}
+.w{max-width:1240px;margin:0 auto}
+a{color:inherit}
+.back{display:inline-block;font-size:14px;color:var(--gr);text-decoration:none;margin-bottom:14px}.back:hover{color:var(--coral)}
+.top{display:grid;grid-template-columns:1fr 150px;gap:20px;align-items:center}
+.top small{color:var(--mut);font-size:14px}
+h1{font-size:40px;letter-spacing:-.03em;line-height:1.05;margin-top:4px}h1 em{font-style:normal;color:var(--coral)}
+.lead{font-size:17px;line-height:1.5;color:var(--gr);margin-top:10px;max-width:720px}
+.top img{width:150px;height:150px;object-fit:contain}
+h2{font-size:26px;letter-spacing:-.02em;margin:40px 0 6px}
+.h2sub{color:var(--gr);font-size:15px;line-height:1.5;max-width:760px;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.box{background:var(--card);border-radius:20px;padding:16px 18px;font-size:15px;line-height:1.5}
+.box b.t{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.box ol,.box ul{margin:4px 0 0 18px;display:grid;gap:2px}
+.persona{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}
+.persona img{width:64px;height:64px;border-radius:16px;background:var(--sand);object-fit:contain}
+
+/* map */
+.scroll{overflow-x:auto;border-radius:22px;background:var(--card);-webkit-overflow-scrolling:touch}
+.hint{display:none;font-size:13px;color:var(--mut);margin-bottom:8px}
+.map{display:grid;grid-template-columns:140px repeat(10,206px);min-width:max-content}
+.map>div{padding:12px 12px;border-bottom:1px solid #F0E7DC;font-size:13.5px;line-height:1.45}
+.map .lab{position:sticky;left:0;z-index:2;background:#FBF7F1;font-weight:700;font-size:13px;color:var(--navy);border-right:1px solid #F0E7DC}
+.map .lab span{display:block;font-weight:500;color:var(--mut);font-size:12px;margin-top:2px}
+.ph{font-weight:750;font-size:12px;letter-spacing:.05em;text-transform:uppercase;padding:10px 12px!important;color:#fff;border-left:2px solid #fff}
+.st{font-weight:750;font-size:15px}
+.st i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;font-style:normal;font-size:12px;margin-right:6px;color:#fff;vertical-align:1px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:inline-block;background:var(--cream);border:1px solid var(--line);border-radius:9px;padding:3px 8px;font-size:12.5px;line-height:1.3}
+.chip.ext{background:#fff;border-style:dashed;color:var(--gr)}
+.think{font-style:italic;color:var(--gr)}
+.pain{color:#B4472A}
+.opp{color:#3F4B10}
+.met{color:var(--gr);font-size:12.5px!important}
+.emo{grid-column:2 / span 10;padding:0!important;position:relative}
+.emo svg{display:block}
+.emolab{display:flex;flex-direction:column;justify-content:space-between}
+.emolab em{font-style:normal;font-size:12px;font-weight:600}
+
+/* diagram */
+.dg{background:var(--card);border-radius:22px;padding:10px;overflow-x:auto}
+.dg svg{display:block;min-width:1000px;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--gr);margin:12px 4px 0}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend svg{flex:none}
+.foot{color:var(--mut);font-size:13px;margin-top:28px;line-height:1.5}
+@media(max-width:760px){
+ h1{font-size:30px}.top{grid-template-columns:1fr}.top img{width:110px;height:110px;order:-1}
+ .cards{grid-template-columns:1fr}.hint{display:block}
+ .map{grid-template-columns:104px repeat(10,190px)}
+}
+</style>
+</head>
+<body><div class="w">
+<a class="back" href="start.html">← Все материалы HowToMove</a>
+<div class="top"><div>
+<small>Customer Journey Map, декабрь 2026</small>
+<h1>Путь клиента: <em>от «куда я еду»</em> до нового дома</h1>
+<p class="lead">Карта показывает, через что проходит человек, который впервые переезжает, на каких экранах HowToMove это происходит и что он чувствует на каждом шаге. Ниже схема экранов: что куда ведёт.</p>
+</div><img src="movo/travel.webp" alt="Movo с чемоданом"></div>
+
+<div class="cards">
+<div class="box persona"><img src="movo/welcome.webp" alt=""><div><b class="t">Персона</b><b>Аня, 23 года.</b> Магистратура в Амстердаме с 1 сентября. Паспорт не ЕС, жилья нет, бюджет ограничен, голландского не знает, переезжает впервые.</div></div>
+<div class="box"><b class="t">Сценарий и ожидание</b>За 2–3 месяца до учёбы Аня хочет понять, что делать и в каком порядке, чтобы не пропустить сроки, не переплатить и не нарваться на мошенников с жильём.</div>
+<div class="box"><b class="t">Методология</b>Классическая CJM по Nielsen Norman Group: сверху персона и сценарий, по горизонтали этапы, по вертикали слои. Каждая боль получает решение в продукте, а каждый этап свою метрику пилота.</div>
+</div>
+
+<h2>Карта пути</h2>
+<p class="h2sub">10 этапов в 4 фазах. Строка «Экраны» это наши точки контакта, они же узлы схемы ниже. Номер этапа стоит и там, и там.</p>
+<p class="hint">Карту можно листать вбок →</p>
+<div class="scroll"><div class="map" id="map"></div></div>
+
+<h2>Схема экранов: что куда ведёт</h2>
+<p class="h2sub">Сверху онбординг, он заканчивается на главной. Дальше 4 вкладки нижнего меню и профиль, под каждой экраны внутри. Цифра в кружке это этап карты выше. Внизу то, что живёт вне экранов: пуши и формы.</p>
+<div class="dg"><svg id="dg" viewBox="0 0 1240 800" role="img" aria-label="Схема экранов HowToMove"></svg></div>
+<div class="legend">
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="#172B40" stroke-width="2"/><path d="M26 1l7 4-7 4z" fill="#172B40"/></svg>Переход по шагам</span>
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="#F07845" stroke-width="2" stroke-dasharray="5 4"/><path d="M26 1l7 4-7 4z" fill="#F07845"/></svg>Переход между разделами</span>
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="#C9B8A4" stroke-width="2"/></svg>Экран внутри вкладки</span>
+<span><svg width="16" height="16"><rect x="1" y="1" width="14" height="14" rx="4" fill="#fff" stroke="#9AA4AE" stroke-dasharray="3 2"/></svg>Вне приложения или заглушка пилота</span>
+</div>
+
+<p class="foot">Основано на описании продукта и библиотеке флоу (28 сценариев, 102 экрана). Подробные цепочки экранов в <a href="flows.html">библиотеке флоу</a>, сами экраны в <a href="index.html">живом прототипе</a>.</p>
+</div>
+
+<script>
+const PH=[{n:'До приложения',c:'#4A5568',s:1},{n:'Онбординг',c:'#8E9E22',s:3},{n:'Работа с планом',c:'#F07845',s:4},{n:'Удержание и деньги',c:'#172B40',s:2}];
+const phaseOf=i=>i<1?0:i<4?1:i<8?2:3;
+const S=[
+{t:'Узнаёт о сервисе',goal:'Понять, с чего вообще начать переезд',act:'Гуглит, читает чат поступивших, получает ссылку от однокурсника',scr:[['Ссылка в чате',1],['Стор или сайт',1]],th:'«Столько всего, и всё на голландском. Что делать первым?»',pain:'Информация разбросана, сроки зависят друг от друга',opp:'Одна фраза о пользе: план со сроками именно под тебя',met:'Сколько пришло по ссылке',e:-0.8,m:'thinking'},
+{t:'Знакомство',goal:'Понять, чем приложение поможет мне',act:'Открывает, видит Movo, жмёт «Начать»',scr:[['Приветствие Movo']],th:'«Ещё один сайт со списками?»',pain:'Недоверие: таких сервисов много',opp:'Сразу сказать отличие: персональный план с дедлайнами',met:'Доля нажавших «Начать»',e:0.2,m:'welcome'},
+{t:'Анкета',goal:'Получить план за минуту, без длинных форм',act:'Отвечает на 9 вопросов одним нажатием, проверяет сводку',scr:[['9 вопросов'],['Бриф своими словами'],['Сводка «Твой переезд»'],['Страны нет'],['Уже переехал'],['Сборка плана']],th:'«Быстро. И птичка милая»',pain:'9 вопросов кажутся длинными, моей страны нет в списке',opp:'Прогресс сверху, ответ в одно касание, форма «сообщить, когда появится»',met:'Где бросают анкету',e:0.5,m:'guide'},
+{t:'Получает план',goal:'Понять, что делать первым',act:'Смотрит главную, открывает первую срочную задачу',scr:[['Главная'],['Задачи на сегодня']],th:'«О, всё по порядку. Начну с записи в мэрию»',pain:'Страх объёма: 15 задач сразу',opp:'Одна главная кнопка «Следующая задача», «Сегодня» под выбранные минуты в день',met:'Активация: открыл первую задачу',e:1.1,m:'plan'},
+{t:'Разбирается в плане',goal:'Увидеть весь объём работы и сколько это стоит',act:'Листает разделы, смотрит календарь и бюджет',scr:[['План по разделам'],['План по времени'],['Календарь'],['Бюджет']],th:'«Сколько?! Почти €2 000 только на старт?»',pain:'Шок от цен, задачи зависят друг от друга',opp:'Показать, что уже покрыто, и источник цены. Замок «сначала регистрация»',met:'Переходы из бюджета в задачу',e:-0.6,m:'thinking'},
+{t:'Делает задачу',goal:'Правильно сделать один шаг',act:'Читает шаги, записывается в мэрию, жмёт «Сделано»',scr:[['Экран задачи'],['Меню задачи'],['Movo вырос'],['Новая награда'],['Комната Movo']],th:'«Готово! И Movo подрос»',pain:'Официальные сайты на местном языке, правила разные по городам',opp:'Официальная ссылка, совет Movo, «+10 перьев», выход из любой задачи',met:'Сколько задач отметили',e:1.5,m:'celebrate'},
+{t:'Застревает',goal:'Получить ответ от живого человека',act:'Жмёт «Спросить эксперта» прямо в задаче, пишет вопрос',scr:[['Эксперты'],['Профиль эксперта'],['Чат (Демо)'],['Сообщество города'],['Форма «Скоро запуск»',1]],th:'«Жильё не находится, а до учёбы месяц»',pain:'Поиск жилья, страх мошенников',opp:'Первый вопрос бесплатно, эксперт сам добавляет задачу в план',met:'Готовы ли платить за консультацию',e:-1.1,m:'support'},
+{t:'Собирает документы',goal:'Чтобы к любой записи все бумаги были на руках',act:'Отмечает готовые документы по чек-листу',scr:[['Чек-лист документов'],['Карточка документа'],['Хранилище (Premium)']],th:'«8 из 21. Апостиль надо делать заранее!»',pain:'Апостиль и переводы занимают недели',opp:'Срочные документы подсвечены, «+3 пера» за каждый',met:'Доля готовых документов',e:0.5,m:'progress'},
+{t:'Возвращается',goal:'Не потерять темп',act:'Получает пуш, заходит, закрывает задачу на день',scr:[['Пуш «Movo скучает»',1],['Грустный Movo'],['Включить напоминания'],['Анкета на 3-й день',1]],th:'«Ой, Movo грустит. Ладно, одну задачу сделаю»',pain:'Забывает про приложение, серия сгорела',opp:'Серия дней, перья никогда не сгорают, тихие часы',met:'Сколько открывали 2+ раза',e:-0.2,m:'reminder'},
+{t:'Решает про Premium',goal:'Понять, стоит ли платить',act:'Сравнивает тарифы, выбирает «за весь переезд»',scr:[['Профиль'],['Тарифы'],['Форма «Скоро запуск»',1]],th:'«Если это спасёт хоть от одной ошибки, уже окупится»',pain:'Непонятно, за что именно платить',opp:'Оплата за весь переезд вместо подписки, честная пометка «это тест»',met:'Какая цена приемлема',e:0.9,m:'settle'}
+];
+const COLW=window.matchMedia('(max-width:760px)').matches?190:206;
+const map=document.getElementById('map');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let h='<div class="lab">Фаза</div>';
+PH.forEach(p=>h+=`<div class="ph" style="grid-column:span ${p.s};background:${p.c}">${p.n}</div>`);
+const row=(lab,sub,f,cls='')=>{h+=`<div class="lab">${lab}${sub?`<span>${sub}</span>`:''}</div>`;S.forEach((s,i)=>h+=`<div class="${cls}">${f(s,i)}</div>`)};
+row('Этап','',(s,i)=>`<div class="st"><i style="background:${PH[phaseOf(i)].c}">${i}</i>${s.t}</div>`);
+row('Цель','чего хочет',s=>s.goal);
+row('Действия','что делает',s=>s.act);
+row('Экраны','точки контакта',s=>`<div class="chips">${s.scr.map(([n,x])=>`<span class="chip${x?' ext':''}">${n}</span>`).join('')}</div>`);
+row('Мысли','',s=>s.th,'think');
+h+=`<div class="lab emolab" style="min-height:190px"><span style="color:inherit;font-size:13px;font-weight:700;margin:0">Эмоции<em style="display:block;color:#5E6B12;margin-top:28px">хорошо</em></span><em style="color:#B4472A">тяжело</em></div><div class="emo" id="emo"></div>`;
+row('Боли','',s=>s.pain,'pain');
+row('Возможности','решение в продукте',s=>s.opp,'opp');
+row('Метрика','как проверяем в пилоте',s=>s.met,'met');
+map.innerHTML=h;
+// emotion curve
+(function(){const W=COLW*10,H=190,mid=95,k=52;
+const pts=S.map((s,i)=>[COLW*i+COLW/2,mid-s.e*k]);
+let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],cx=(x0+x1)/2;d+=` C${cx},${y0} ${cx},${y1} ${x1},${y1}`}
+let g=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B6C936"/><stop offset=".5" stop-color="#E9A23B"/><stop offset="1" stop-color="#E0603A"/></linearGradient></defs>`;
+g+=`<line x1="0" y1="${mid}" x2="${W}" y2="${mid}" stroke="#EADBCB" stroke-dasharray="4 5"/>`;
+g+=`<path d="${d}" fill="none" stroke="url(#eg)" stroke-width="4" stroke-linecap="round"/>`;
+pts.forEach(([x,y],i)=>{g+=`<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#172B40" stroke-width="2.5"/>`;
+const up=S[i].e<0.3;g+=`<image href="movo/${S[i].m}.webp" x="${x-24}" y="${up?y-58:y+10}" width="48" height="48"/>`});
+document.getElementById('emo').innerHTML=g+'</svg>'})();
+
+// diagram
+(function(){const svg=document.getElementById('dg');const N={};let out='';
+const C={0:'#4A5568',1:'#8E9E22',2:'#F07845',3:'#172B40'};
+const node=(id,x,y,w,label,st,o={})=>{N[id]={x,y,w,h:o.h||46};const hh=o.h||46;
+ const tab=o.tab, ext=o.ext;
+ out+=`<g><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="12" fill="${tab?'#172B40':ext?'#fff':'#FBF7F1'}" stroke="${tab?'#172B40':ext?'#9AA4AE':'#E3D6C6'}" ${ext?'stroke-dasharray="4 3"':''}/>`;
+ if(!tab&&!ext)out+=`<rect x="${x}" y="${y+8}" width="4" height="${hh-16}" rx="2" fill="${C[phaseOf(st)]}"/>`;
+ out+=`<text x="${x+14}" y="${y+hh/2+5}" font-size="${tab?16:13.5}" font-weight="${tab?750:600}" fill="${tab?'#fff':'#172B40'}">${esc(label)}</text>`;
+ if(st!=null){const cx=x+w-16,cy=y+hh/2;out+=`<circle cx="${cx}" cy="${cy}" r="10" fill="${tab?'#F07845':C[phaseOf(st)]}"/><text x="${cx}" y="${cy+4}" font-size="11" font-weight="750" fill="#fff" text-anchor="middle">${st}</text>`}
+ out+='</g>'};
+const arrow=(d,dash)=>{out+=`<path d="${d}" fill="none" stroke="${dash?'#F07845':'#172B40'}" stroke-width="2" ${dash?'stroke-dasharray="6 5"':''} stroke-linejoin="round" marker-end="url(#${dash?'ac':'an'})"/>`};
+const band=(x,y,w,h,t)=>{out+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="none" stroke="#EADBCB" stroke-width="1.5"/><text x="${x+16}" y="${y+22}" font-size="12" font-weight="750" fill="#8A7A66" letter-spacing=".06em">${t}</text>`};
+
+band(10,8,1220,196,'ОНБОРДИНГ');
+band(10,226,1220,440,'МЕНЮ И ПРОФИЛЬ');
+band(10,684,1220,108,'ВНЕ ЭКРАНОВ');
+
+// onboarding
+node('link',30,44,170,'Ссылка от друга',0,{ext:1});
+node('hi',240,44,180,'Приветствие Movo',1);
+node('q',460,44,190,'Анкета: 9 вопросов',2);
+node('sum',690,44,210,'Сводка «Твой переезд»',2);
+node('build',940,44,170,'Сборка плана',2);
+node('nocountry',240,136,220,'Страны нет: «сообщить»',2);
+node('brief',490,136,200,'Своими словами',2);
+node('moved',720,136,200,'Уже переехал: когда?',2);
+arrow('M200,67 H234');arrow('M420,67 H454');arrow('M650,67 H684');arrow('M900,67 H934');
+arrow('M520,90 V112 H350 V130');arrow('M590,90 V130');arrow('M630,90 V112 H820 V130');
+arrow('M690,150 H705 V96');arrow('M920,159 H1025 V96');
+// tabs
+const cols=[['home','Главная',40,3],['plan','План',280,4],['docs','Документы',520,7],['exp','Эксперты',760,6],['prof','Профиль',1000,9]];
+cols.forEach(([id,l,x,st])=>node(id,x,262,200,l,st,{tab:1,h:50}));
+// onboarding -> home
+arrow('M1110,67 H1150 V215 H220 V256');
+const kids={home:[['task','Экран задачи',5],['grow','Movo вырос',5],['room','Комната Movo',5],['ach','Все награды',5],['menu','Меню задачи',5]],
+plan:[['sec','Раздел плана',4],['time','Календарь',4],['budget','Бюджет',4]],
+docs:[['doc','Документ',7],['vault','Хранилище',7]],
+exp:[['expp','Эксперт',6],['chat','Чат с экспертом',6],['comm','Сообщество',6]],
+prof:[['tariff','Тарифы',9],['mymove','Мой переезд',9],['notif','Уведомления',8],['save','Сохранить план',9],['lang','Язык и отзыв',9]]};
+cols.forEach(([id,,x])=>{const k=kids[id];let lastY=0;k.forEach(([cid,l,st],j)=>{const y=340+j*62;lastY=y+23;node(cid,x+26,y,174,l,st);out+=`<path d="M${x+12},${y+23} H${x+26}" stroke="#C9B8A4" stroke-width="2"/>`});out=`<path d="M${x+12},312 V${lastY}" stroke="#C9B8A4" stroke-width="2"/>`+out});
+// flow inside home
+arrow('M153,386 V396');arrow('M153,448 V458');
+// cross links
+arrow('M240,363 H262 V326 H745 V425 H780',1); // task -> chat
+arrow('M306,487 H262 V372 H246',1); // budget -> task
+// outside
+node('push',30,716,200,'Пуш «Movo скучает»',8,{ext:1});
+node('askn',260,716,230,'Включить напоминания',8);
+node('survey',520,716,200,'Анкета на 3-й день',8,{ext:1});
+node('soon',900,716,300,'«Скоро запуск» вместо оплаты',9,{ext:1});
+arrow('M30,739 H22 V287 H34',1); // push -> home
+arrow('M1200,363 H1218 V700 H1100 V710',1); // tariff -> soon
+arrow('M633,448 V672 H980 V710',1); // vault -> soon
+arrow('M960,425 H975 V690 H1040 V710',1); // chat -> soon (paid)
+arrow('M153,634 V700 H254',1); // after first task -> ask notifications
+svg.innerHTML=`<defs><marker id="an" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#172B40"/></marker><marker id="ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F07845"/></marker></defs>`+out;
+svg.setAttribute('font-family','-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif')})();
+</script>
+</body>
+</html>
