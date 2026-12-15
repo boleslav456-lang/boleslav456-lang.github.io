@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HowToMove: бенчмарк главной</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#172B40;--coral:#F07845;--ct:#C4592B;--lime:#B6C936;--ok:#8EAD2D;--steel:#6B879B;--cream:#F7F1E8;--sand:#EADBCB;--gr:#4A5568;--mute:#8A93A0;--warn:#E8AD45}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,-apple-system,system-ui,sans-serif;background:#F4EEE6;color:var(--navy);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:var(--ct);font-weight:700;text-decoration:none}a:hover{text-decoration:underline}
+.w{max-width:1120px;margin:0 auto;padding:28px 20px 70px}
+.back{display:inline-block;font-size:14px;margin-bottom:14px}
+.hero{display:grid;grid-template-columns:1fr 220px;gap:24px;align-items:center;background:var(--navy);color:#fff;border-radius:32px;padding:34px 36px}
+.hero h1{font-size:40px;line-height:1.06;letter-spacing:-.03em;font-weight:800}.hero h1 em{font-style:normal;color:var(--coral)}
+.hero p{color:#C6D2DC;font-size:17px;margin-top:12px}
+.hero img{width:220px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.toc a{background:#fff;border-radius:14px;padding:8px 14px;font-size:14px;color:var(--navy)}
+h2{font-size:30px;letter-spacing:-.02em;font-weight:800;margin:48px 0 6px;scroll-margin-top:16px}
+.sub{color:var(--gr);font-size:16px;max-width:760px;margin-bottom:18px}
+.key{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.key div{background:#fff;border-radius:22px;padding:18px 18px}
+.key b{display:block;font-size:17px;margin-bottom:4px}.key span{color:var(--gr);font-size:15px}
+.key i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#FCE6DA;color:var(--ct);font-weight:800;margin-bottom:8px}
+/* patterns */
+.pats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.pat{background:#fff;border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.pat h3{font-size:19px;font-weight:800}
+.pat p{font-size:14px;color:var(--gr)}
+.pat .who{font-size:13px;font-weight:700;color:var(--steel)}
+.pat .pm{font-size:13.5px;line-height:1.45}.pat .pm b{color:var(--ok)}.pat .pm u{text-decoration:none;color:#D85B4A;font-weight:700}
+.wf{width:150px;height:300px;border-radius:26px;border:6px solid #1E2C3A;background:var(--cream);margin:2px auto 6px;position:relative;overflow:hidden}
+.wf .sc{position:absolute;left:0;right:0;background:linear-gradient(#F2E2CC 70%,#D9B48C 70%)}
+.wf .bird{position:absolute;width:44px;height:44px;border-radius:50%;background:var(--coral);box-shadow:inset -6px -6px 0 rgba(0,0,0,.12)}
+.wf .bx{position:absolute;left:10px;right:10px;background:#fff;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.wf .ln{position:absolute;left:16px;height:6px;border-radius:3px;background:#E3D8CB}
+.wf .cta{position:absolute;left:14px;right:14px;height:18px;border-radius:9px;background:var(--coral)}
+.wf .tab{position:absolute;left:8px;right:8px;bottom:8px;height:20px;border-radius:10px;background:rgba(255,255,255,.85);box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.wf .node{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--lime);border:3px solid #fff}
+.wf .node.off{background:#DDD3C7}
+.wf .tile{position:absolute;background:#fff;border-radius:10px}
+.wf .item{position:absolute;width:12px;height:12px;border-radius:4px}
+/* apps */
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.app{background:#fff;border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.app .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.app h3{font-size:22px;font-weight:800}
+.app .cat{font-size:12px;font-weight:800;border-radius:9px;padding:4px 9px;white-space:nowrap}
+.app .lbl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--steel);margin-top:4px}
+.app p{font-size:15px;color:var(--gr)}
+.app .take{background:#F3F6E6;border-radius:16px;padding:12px 14px;font-size:14.5px;color:#3E4F1A}
+.app .take b{color:#5E7A1E}
+.app .warn{background:#FBEDEA;border-radius:16px;padding:10px 14px;font-size:14px;color:#7A2E22}
+.app .src{font-size:13px;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:auto;padding-top:6px}
+/* practices */
+.pr{display:grid;gap:10px}
+.pr div{background:#fff;border-radius:20px;padding:16px 20px;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.pr div>span{width:44px;height:44px;border-radius:14px;background:var(--navy);color:var(--lime);display:grid;place-items:center;font-weight:800;font-size:17px}
+.pr b{display:block;font-size:17px}.pr p{font-size:15px;color:var(--gr)}.pr small{font-size:13px}
+/* icons */
+.icons{background:#fff;border-radius:28px;padding:24px}
+.irow{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;margin-top:14px}
+.irow figure{background:var(--cream);border-radius:20px;padding:12px 8px 10px;text-align:center}
+.irow img{width:56px;height:56px;display:block;margin:0 auto 6px}
+.irow figcaption{font-size:12px;font-weight:700;line-height:1.3}
+.irow figcaption i{display:block;font-style:normal;color:var(--mute);font-weight:600}
+.libs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:18px}
+.libs div{border:2px solid #EFE6DB;border-radius:20px;padding:14px 16px;font-size:14px;color:var(--gr)}
+.libs b{display:block;color:var(--navy);font-size:16px}
+.libs .lic{display:inline-block;font-size:12px;font-weight:800;background:#E7EDCC;color:#5E7A1E;border-radius:8px;padding:2px 8px;margin:4px 0}
+/* recs */
+.rec{background:var(--navy);color:#E9EEF2;border-radius:30px;padding:28px 30px}
+.rec ol{display:grid;gap:12px;margin:14px 0 0 0;list-style:none;counter-reset:r}
+.rec li{counter-increment:r;display:grid;grid-template-columns:36px 1fr;gap:12px;font-size:16px}
+.rec li:before{content:counter(r);width:32px;height:32px;border-radius:10px;background:var(--coral);color:var(--navy);display:grid;place-items:center;font-weight:800}
+.rec b{color:#fff}.rec em{font-style:normal;color:var(--lime);font-weight:700}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:24px}.hero img{width:150px;order:-1}.hero h1{font-size:30px}h2{font-size:25px}}
+</style>
+</head>
+<body><div class="w">
+<a class="back" href="start.html">← Все материалы</a>
+<div class="hero"><div>
+<h1>Бенчмарк <em>главной</em>: как другие делят экран, показывают героя и «сегодня»</h1>
+<p>11 приложений и игр с персонажем, домом или делами на день, 4 схемы раскладки, исследования Google и Apple и бесплатные 3D-иконки для вещей в доме Movo. В конце выводы для HowToMove.</p>
+<div class="toc"><a href="#key">Коротко</a><a href="#pat">Схемы экрана</a><a href="#apps">Приложения</a><a href="#pr">Практики</a><a href="#ic">Иконки и вещи</a><a href="#rec">Что берём</a></div>
+</div><img src="movo/thinking.webp" alt="Movo думает"></div>
+
+<h2 id="key">Коротко</h2>
+<p class="sub">Что повторяется у всех, кто делает главную с персонажем хорошо.</p>
+<div class="key">
+<div><i>1</i><b>Персонаж живёт в месте</b><span>Не стикер в углу, а комната, остров или двор. Место само показывает прогресс: чище, ярче, больше вещей.</span></div>
+<div><i>2</i><b>Одно главное действие</b><span>Под героем одна понятная кнопка или 1–3 дела. Главная это маршрутизатор, а не склад всего.</span></div>
+<div><i>3</i><b>Эмоция вместо цифры</b><span>Статус читается по герою: радуется, ждёт, переживает. Цифры вторичны и мелкие.</span></div>
+<div><i>4</i><b>Вещи-награды в сцене</b><span>Награды не в отдельном списке, а стоят в доме. Их хочется рассматривать и возвращаться.</span></div>
+<div><i>5</i><b>Отклик на каждое действие</b><span>Закрыл дело, и в сцене что-то меняется сразу. Без этого механика ломается.</span></div>
+<div><i>6</i><b>Герой выходит за пределы приложения</b><span>Виджет на экране телефона с героем и статусом дня.</span></div>
+</div>
+
+<h2 id="pat">4 схемы, как делят экран</h2>
+<p class="sub">Схемы нарисованы условно, чтобы сравнить структуру. Живые скриншоты смотрите по ссылкам в карточках приложений.</p>
+<div class="pats">
+<div class="pat"><div class="wf"><div class="sc" style="top:0;height:150px"></div><div class="bird" style="left:52px;top:84px"></div><div class="item" style="left:14px;top:50px;background:#E8AD45"></div><div class="item" style="left:30px;top:50px;background:#5E86A8"></div><div class="bx" style="top:160px;height:30px"></div><div class="bx" style="top:198px;height:56px"></div><div class="ln" style="top:206px;width:80px"></div><div class="ln" style="top:224px;width:60px"></div><div class="ln" style="top:240px;width:70px"></div><div class="tab"></div></div>
+<h3>А. Сцена + карточка «Сегодня»</h3><p>Верхняя половина: дом героя. Ниже короткий статус и 1–3 дела. Всё помещается без прокрутки.</p><div class="who">Finch, Habit Rabbit</div><div class="pm"><b>+</b> баланс эмоции и пользы. <u>−</u> сцена маленькая, вещи надо делать крупными.</div></div>
+<div class="pat"><div class="wf"><div class="sc" style="top:0;bottom:0;background:linear-gradient(#F2E2CC 62%,#D9B48C 62%)"></div><div class="bird" style="left:50px;top:110px;width:54px;height:54px"></div><div class="item" style="left:16px;top:70px;background:#E8AD45"></div><div class="item" style="left:118px;top:150px;background:#8EAD2D"></div><div class="bx" style="top:226px;bottom:0;left:0;right:0;border-radius:14px 14px 0 0"></div><div class="ln" style="top:240px;width:70px"></div><div class="cta" style="top:258px"></div></div>
+<h3>Б. Сцена на весь экран + шторка</h3><p>Экран и есть мир героя. Дела в выдвижной шторке снизу, в свёрнутом виде одна строка.</p><div class="who">Pokémon Sleep, Neko Atsume, Tsuki's Odyssey</div><div class="pm"><b>+</b> максимум атмосферы, минимум текста. <u>−</u> дела на шаг дальше, нужен яркий вход в шторку.</div></div>
+<div class="pat"><div class="wf"><div class="bx" style="top:10px;height:22px"></div><div class="node" style="left:60px;top:52px"></div><div class="node" style="left:36px;top:94px"></div><div class="node" style="left:62px;top:136px;width:34px;height:34px;background:var(--coral)"></div><div class="bird" style="left:98px;top:130px;width:34px;height:34px"></div><div class="node off" style="left:86px;top:186px"></div><div class="node off" style="left:56px;top:226px"></div><div class="tab"></div></div>
+<h3>В. Путь + одна кнопка</h3><p>Вертикальный путь шагов, герой стоит у текущего. Нажал на шаг, сразу начал.</p><div class="who">Duolingo (с 2022)</div><div class="pm"><b>+</b> всегда понятно, что дальше. <u>−</u> похоже на учебник, дому места нет.</div></div>
+<div class="pat"><div class="wf"><div class="bx" style="top:10px;height:46px"></div><div class="tile" style="left:10px;top:64px;width:58px;height:58px"></div><div class="tile" style="left:76px;top:64px;width:58px;height:58px"></div><div class="tile" style="left:10px;top:130px;width:124px;height:40px"></div><div class="tile" style="left:10px;top:178px;width:58px;height:58px"></div><div class="tile" style="left:76px;top:178px;width:58px;height:58px"></div><div class="tab"></div></div>
+<h3>Г. Плитки-виджеты</h3><p>Сетка карточек разного размера: баланс, цели, ярлыки. Пользователь сам настраивает.</p><div class="who">Revolut 10, приложения здоровья</div><div class="pm"><b>+</b> гибко. <u>−</u> легко перегрузить: у Revolut жаловались на 23 кнопки на главной.</div></div>
+</div>
+
+<h2 id="apps">Приложения</h2>
+<p class="sub">Что у них на главной, что можно взять и где посмотреть. Скриншоты удобно смотреть на Mobbin (нужен вход) и на screensdesign.com.</p>
+<div class="apps">
+
+<div class="app"><div class="top"><h3>Finch</h3><span class="cat" style="background:#FCE6DA;color:#C4592B">питомец и забота</span></div>
+<div class="lbl">На главной</div><p>Птичка в своей комнате, полоса «приключения» дня и список целей с кнопками выполнения. Сделанные цели заряжают птичку энергией.</p>
+<div class="take"><b>Берём:</b> комнату как награду, режим паузы без потери серии и без чувства вины, виджет с птицей на экране телефона.</div>
+<div class="warn">Разбор Pratt Institute: не каждое действие даёт заметный отклик, обратную связь стоит сделать единой.</div>
+<div class="src"><a href="https://screensdesign.com/showcase/finch-self-care-pet" target="_blank">Экраны</a><a href="https://ixd.prattsi.org/2025/09/design-critique-finch-ios-app-2/" target="_blank">Разбор Pratt</a><a href="https://www.deconstructoroffun.com/blog/x0hd2ssr80y5n7gv0w967pg7hwd7tl" target="_blank">Виджеты и удержание</a></div></div>
+
+<div class="app"><div class="top"><h3>Habit Rabbit</h3><span class="cat" style="background:#FCE6DA;color:#C4592B">питомец и дом</span></div>
+<div class="lbl">На главной</div><p>Комната кролика становится чище и ярче, когда выполняешь привычки. За дела дают морковки, на них покупают декор. Кролик спрашивает настроение и подсказывает.</p>
+<div class="take"><b>Берём:</b> прямую связь «сделал дело, дом стал лучше». Это ровно наша идея с домом Movo.</div>
+<div class="warn">В отзывах жалуются на дорогой магазин и навязчивые напоминания про «здоровье» кролика.</div>
+<div class="src"><a href="https://apps.apple.com/us/app/id1522121879" target="_blank">App Store</a></div></div>
+
+<div class="app"><div class="top"><h3>Duolingo</h3><span class="cat" style="background:#EEF3D6;color:#5E7A1E">путь и эмоции</span></div>
+<div class="lbl">На главной</div><p>С 2022 года главная это линейный путь уроков. Переделали, потому что люди не понимали, правильно ли они занимаются. Виджет: Duo в 25 настроениях, он всё сильнее переживает, если серия ещё не продлена.</p>
+<div class="take"><b>Берём:</b> эмоции Movo по статусу дня и виджет с ним. Путь как идея для раздела «План», а не главной.</div>
+<div class="src"><a href="https://blog.duolingo.com/new-duolingo-home-screen-design/" target="_blank">Новая главная</a><a href="https://blog.duolingo.com/widget-feature" target="_blank">Виджет и эмоции</a><a href="https://blog.duolingo.com/streak-milestone-design-animation/" target="_blank">Анимации серии</a></div></div>
+
+<div class="app"><div class="top"><h3>Pokémon Sleep</h3><span class="cat" style="background:#E1E8ED;color:#3E5A70">сцена и гости</span></div>
+<div class="lbl">На главной</div><p>Снорлакс в центре острова. Его вид меняется от острова к острову, у каждого острова своя музыка в трёх вариантах: утро, день, ночь. По итогам сна вокруг собираются покемоны. На главной кнопка прогресса к следующей цели.</p>
+<div class="take"><b>Берём:</b> смену локации (дом, аэропорт, Амстердам) и времени суток в сцене. «Гости» могут приходить как награды.</div>
+<div class="src"><a href="https://pokemongohub.net/post/sleep/pokemon-sleep-the-islands-and-snorlax/" target="_blank">Острова и Снорлакс</a><a href="https://corporate.pokemon.co.jp/en/topics/detail/t-9/" target="_blank">Блог Pokémon</a></div></div>
+
+<div class="app"><div class="top"><h3>Neko Atsume</h3><span class="cat" style="background:#E1E8ED;color:#3E5A70">вещи и ожидание</span></div>
+<div class="lbl">На главной</div><p>Двор, где ты расставляешь игрушки и еду. Коты приходят, пока приложение закрыто, и возвращаться интересно: кто пришёл?</p>
+<div class="take"><b>Берём:</b> вещи в доме должны что-то делать. Поставил велосипед, Movo на нём катается. Сюрприз при возвращении.</div>
+<div class="src"><a href="https://en.wikipedia.org/wiki/Neko_Atsume" target="_blank">Описание</a><a href="https://apps.apple.com/us/app/id923917775" target="_blank">App Store</a></div></div>
+
+<div class="app"><div class="top"><h3>Tsuki's Odyssey</h3><span class="cat" style="background:#E1E8ED;color:#3E5A70">спокойная игра</span></div>
+<div class="lbl">На главной</div><p>Кролик живёт своей жизнью в деревне, его дом можно обставлять. Игроки называют декор дома хобби.</p>
+<div class="take"><b>Берём:</b> тон без давления. Movo занят своими делами, даже когда ты ничего не делаешь.</div>
+<div class="src"><a href="https://apps.apple.com/us/app/tsukis-odyssey/id1564146071" target="_blank">App Store</a></div></div>
+
+<div class="app"><div class="top"><h3>Updater</h3><span class="cat" style="background:#FAEBCB;color:#8A5A00">переезд</span></div>
+<div class="lbl">На главной</div><p>Вкладка Today: алгоритм поднимает самые срочные дела переезда (коммуналка, страховка). Отдельная вкладка Moving для всего про вещи. В кабинете умная временная шкала с группами задач.</p>
+<div class="take"><b>Берём:</b> «Сегодня» собирается по срочности, а не по порядку списка. Полная шкала живёт в «Плане».</div>
+<div class="src"><a href="https://updater.com/blog/introducing-a-refreshed-more-intuitive-updater" target="_blank">Редизайн</a><a href="https://updater.com/product-news/introducing-updaters-updated-user-dashboard" target="_blank">Дашборд</a></div></div>
+
+<div class="app"><div class="top"><h3>Move Planner и Move Prep</h3><span class="cat" style="background:#FAEBCB;color:#8A5A00">переезд</span></div>
+<div class="lbl">Структура</div><p>Чеклисты по времени: за 8 недель, за 4, неделя переезда, день переезда, после. Move Prep ведёт обратный отсчёт до дня после переезда.</p>
+<div class="take"><b>Берём:</b> группировку «Плана» по неделям до переезда. На главной только счётчик дней.</div>
+<div class="src"><a href="https://play.google.com/store/apps/details?id=com.MovePlanner" target="_blank">Move Planner</a><a href="https://apps.apple.com/az/app/move-prep/id6774272555" target="_blank">Move Prep</a></div></div>
+
+<div class="app"><div class="top"><h3>Headspace</h3><span class="cat" style="background:#EFE6DB;color:#6B6B6B">«Сегодня»</span></div>
+<div class="lbl">На главной</div><p>Вкладка Today: практика дня, дневная и вечерняя сессии, избранное. Обзорщики жалуются, что главная длинная и требует много прокрутки. В июне 2026 вкладку обновили по отзывам, появился блок «Your Essentials».</p>
+<div class="take"><b>Берём:</b> урок, чего не делать. Главная короткая, без бесконечной ленты.</div>
+<div class="src"><a href="https://help.headspace.com/hc/en-us/articles/51443842967195-Refreshed-Today-Tab-Experience-June-2026" target="_blank">Обновление Today</a><a href="https://screensdesign.com/showcase/headspace-meditation-sleep" target="_blank">Экраны</a></div></div>
+
+<div class="app"><div class="top"><h3>Revolut 10</h3><span class="cat" style="background:#EFE6DB;color:#6B6B6B">виджеты</span></div>
+<div class="lbl">На главной</div><p>Все деньги на одном экране, виджеты для частых функций, темы и фоны для каждого счёта.</p>
+<div class="take"><b>Берём:</b> на будущее, настройку пары виджетов. Не на старте.</div>
+<div class="warn">В сообществе Revolut жаловались на перегруженную главную: «23 кнопки и ссылки».</div>
+<div class="src"><a href="https://www.revolut.com/blog/post/revolut-10/" target="_blank">Revolut 10</a><a href="https://community.revolut.com/t/ui-overhaul/147896?page=8" target="_blank">Отзывы</a></div></div>
+
+<div class="app"><div class="top"><h3>Airbnb 2025</h3><span class="cat" style="background:#EEF3D6;color:#5E7A1E">3D-иконки</span></div>
+<div class="lbl">Визуальный язык</div><p>Объёмный анимированный интерфейс и новые 3D-иконки, которые команда делала пару лет. Цель: вызывать чувства, а не только проводить сделку. Bloomberg называет это поворотом индустрии от плоского дизайна.</p>
+<div class="take"><b>Берём:</b> объёмные иконки и вещи в одном стиле с 3D-Movo.</div>
+<div class="src"><a href="https://www.itsnicethat.com/articles/airbnb-app-redesign-140525" target="_blank">It's Nice That</a><a href="https://www.bloomberg.com/news/articles/2025-06-13/apple-airbnb-ditch-flat-app-icons-for-new-3d-ui-design" target="_blank">Bloomberg</a></div></div>
+</div>
+
+<h2 id="pr">Лучшие практики</h2>
+<p class="sub">Что говорят исследования и гайды платформ.</p>
+<div class="pr">
+<div><span>1</span><div><b>Главная это развилка, а не склад</b><p>Покажите текущее состояние человека и поднимите самое полезное действие. Остальное доступно, но не спорит за внимание. Объясните, почему это дело важнее других.</p><small><a href="https://www.lazarev.agency/articles/app-home-page" target="_blank">Lazarev</a></small></div></div>
+<div><span>2</span><div><b>4–8 вариантов на главной максимум</b><p>Больше вызывает усталость от выбора. Если на мобильном дашборде много визуалов, скорее всего у него нет фокуса.</p><small><a href="https://screensdesign.com/articles/mobile-app-home-screen-design/" target="_blank">Screensdesign</a>, <a href="https://enterprise.arcgis.com/en/dashboards/11.1/reference/dashboards-on-your-smartphone.htm" target="_blank">ArcGIS</a></small></div></div>
+<div><span>3</span><div><b>Выразительный дизайн работает быстрее</b><p>Исследование Google по Material 3 Expressive: 48 человек, 10 приложений. Нужный элемент находят на 33% быстрее, задачи выполняют на 20% быстрее. Крупные формы, цвет и контраст помогают, а не мешают.</p><small><a href="https://research.google/pubs/usability-hasnt-peaked-exploring-how-expressive-design-overcomes-the-usability-plateau/" target="_blank">Google Research</a></small></div></div>
+<div><span>4</span><div><b>Стеклянное меню по правилам Apple</b><p>В iOS 26 меню плавает над контентом на Liquid Glass и сжимается при прокрутке. Apple советует меньше кастомных фонов у навигации.</p><small><a href="https://developer.apple.com/design/human-interface-guidelines/tab-bars" target="_blank">Apple HIG</a></small></div></div>
+<div><span>5</span><div><b>Эмоции героя управляют поведением</b><p>Duolingo намеренно показывает весь спектр эмоций Duo, а виджет сделан, чтобы звать к действию, а не просто показывать цифры.</p><small><a href="https://blog.duolingo.com/widget-feature" target="_blank">Duolingo</a></small></div></div>
+<div><span>6</span><div><b>Пауза без чувства вины</b><p>Finch даёт поставить паузу, не теряя серию. Для переезда это важно: бывают недели, когда просто ждёшь документы.</p><small><a href="https://screensdesign.com/showcase/finch-self-care-pet" target="_blank">Finch</a></small></div></div>
+<div><span>7</span><div><b>Срочное наверх автоматически</b><p>Updater строит Today по срочности. Человек не выбирает из 40 задач, ему показывают 1–3 нужных сейчас.</p><small><a href="https://updater.com/blog/introducing-a-refreshed-more-intuitive-updater" target="_blank">Updater</a></small></div></div>
+</div>
+
+<h2 id="ic">Иконки и вещи для дома Movo</h2>
+<p class="sub">Чтобы вещи-награды выглядели в одном объёмном стиле с Movo, не нужно рисовать с нуля. Ниже настоящие 3D-эмодзи Microsoft Fluent (лицензия MIT, можно в продукте) под наши ачивки.</p>
+<div class="icons">
+<b style="font-size:18px">Вещи-награды в доме</b>
+<div class="irow" id="ach"></div>
+<b style="font-size:18px;display:block;margin-top:22px">Иконки для блоков главной</b>
+<div class="irow" id="ui"></div>
+<div class="libs">
+<div><b>Microsoft Fluent Emoji 3D</b><span class="lic">MIT</span><br>Больше 1500 объёмных предметов. Всё, что выше, отсюда. <a href="https://github.com/microsoft/fluentui-emoji" target="_blank">GitHub</a></div>
+<div><b>3dicons</b><span class="lic">CC0</span><br>Открытая библиотека 3D-иконок из Blender, можно перекрасить в наши цвета. <a href="https://3dicons.co" target="_blank">3dicons.co</a></div>
+<div><b>Phosphor Icons</b><span class="lic">MIT</span><br>Для нижнего меню и мелких иконок: стиль duotone хорошо сочетается с 3D. <a href="https://phosphoricons.com" target="_blank">phosphoricons.com</a></div>
+<div><b>Своя 3D-серия</b><span class="lic">позже</span><br>Как у Airbnb: заказать или сгенерировать вещи в стиле Movo, когда концепт утвердим.</div>
+</div></div>
+
+<h2 id="rec">Что берём в HowToMove</h2>
+<div class="rec">
+<span style="font-size:17px;color:#C6D2DC">Предлагаю собрать главную из лучшего, что нашли. Выбираем вместе, это не окончательно.</span>
+<ol>
+<li><span><b>Раскладка А как основа:</b> сверху дом Movo примерно на половину экрана, снизу короткий статус и до 3 дел. Из схемы Б берём жест: потянул вниз, и дом раскрывается на весь экран.</span></li>
+<li><span><b>Место меняется со стадией</b> (как острова в Pokémon Sleep): дом в родном городе, аэропорт, новая квартира. Плюс <em>время суток</em>: утром светло, вечером горит лампа.</span></li>
+<li><span><b>Награды это 3D-вещи в доме</b> (Habit Rabbit, Neko Atsume), в стиле Fluent 3D. Новые светятся, на нажатие история. Некоторые вещи «живые»: Movo катается на велосипеде, поливает цветок.</span></li>
+<li><span><b>Статус показывает Movo:</b> радуется, ждёт, переживает (Duolingo). Цифры мелко: процент и дни до переезда.</span></li>
+<li><span><b>«Сегодня» по срочности</b> (Updater): максимум 3 дела, остальное в «Плане», который сгруппирован <em>по неделям до переезда</em> (Move Planner).</span></li>
+<li><span><b>Отклик на каждое дело:</b> отметил, и в доме сразу что-то меняется. Это главный урок из разбора Finch.</span></li>
+<li><span><b>Пауза без потери серии</b> и <b>виджет с Movo</b> на экране телефона (Finch, Duolingo).</span></li>
+<li><span><b>Стеклянное меню по правилам iOS 26</b> и объёмные иконки вместо тонких линейных.</span></li>
+</ol></div>
+<p class="note">Источники в карточках. Часть данных из обзоров и блогов, а не из официальных исследований: цифры Google по Material 3 Expressive взяты из их собственной публикации, жалобы на Revolut и Habit Rabbit из отзывов пользователей. Скриншоты чужих приложений на эту страницу не копировали, смотрите их по ссылкам.</p>
+</div>
+<script>
+const F=n=>`https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/${encodeURIComponent(n)}/3D/${n.toLowerCase().replace(/ /g,'_')}_3d.png`;
+const A=[['Hot beverage','Первый шаг','кружка'],['World map','Анкета пройдена','карта'],['Passport control','Документы готовы','паспорт'],['Key','Жильё найдено','ключи'],['Potted plant','Серия 7 дней','растение'],['Ticket','Билеты куплены','билет'],['Luggage','Чемодан собран','чемодан'],['Framed picture','BSN получен','рамка'],['Credit card','Свой счёт','карта банка'],['Bicycle','Как местный','велосипед'],['Tulip','Месяц дома','тюльпаны'],['Couch and lamp','Новый дом','диван и лампа']];
+const U=[['Spiral calendar','Сегодня'],['Card index dividers','Документы'],['Speech balloon','Эксперты'],['Airplane','Дни до вылета'],['Fire','Серия'],['Trophy','Награды'],['Package','Сборы'],['House with garden','Новый дом']];
+document.getElementById('ach').innerHTML=A.map(a=>`<figure><img src="${F(a[0])}" alt="${a[2]}" loading="lazy"><figcaption>${a[1]}<i>${a[2]}</i></figcaption></figure>`).join('');
+document.getElementById('ui').innerHTML=U.map(a=>`<figure><img src="${F(a[0])}" alt="" loading="lazy"><figcaption>${a[1]}</figcaption></figure>`).join('');
+</script>
+</body>
+</html>
