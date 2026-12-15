@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HowToMove: варианты главной</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#172B40;--coral:#F07845;--btn:#E0652F;--ct:#C4592B;--lime:#B6C936;--ok:#8EAD2D;--steel:#6B879B;--cream:#F7F1E8;--sand:#EADBCB;--gr:#4A5568;--mute:#8A93A0;--warn:#E8AD45}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,-apple-system,system-ui,sans-serif;background:#ECE6DE;color:var(--navy);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.page{max-width:1180px;margin:0 auto;padding:28px 20px 60px;display:grid;grid-template-columns:1fr 410px;gap:40px;align-items:start}
+.side h1{font-size:34px;line-height:1.08;letter-spacing:-.03em;font-weight:800}
+.side h1 em{font-style:normal;color:var(--ct)}
+.lead{font-size:16px;line-height:1.55;color:var(--gr);margin-top:10px}
+.back{display:inline-block;font-size:14px;font-weight:700;color:var(--ct);text-decoration:none;margin-bottom:14px}
+.h{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--steel);margin:26px 0 10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{background:#fff;border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px;border:2px solid transparent;transition:.15s}
+.seg button.on{border-color:var(--coral);background:#FCE6DA}
+.seg.st button{font-size:14px;padding:8px 12px}
+.vdesc{background:#fff;border-radius:20px;padding:18px 20px;margin-top:12px;font-size:15px;line-height:1.55;color:var(--gr)}
+.vdesc b{color:var(--navy);display:block;font-size:18px;margin-bottom:4px}
+.map{display:grid;gap:8px}
+.map div{background:#fff;border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:110px 1fr;gap:10px;font-size:14px;line-height:1.45;color:var(--gr)}
+.map div b{color:var(--navy);font-size:15px}
+.rule{background:var(--navy);color:#E9EEF2;border-radius:18px;padding:14px 16px;font-size:14px;line-height:1.55;margin-top:10px}
+.rule b{color:var(--lime)}
+.hint{font-size:13px;color:var(--mute);margin-top:12px;line-height:1.5}
+/* phone */
+.pw{position:sticky;top:20px;display:flex;justify-content:center}
+.ph{width:390px;height:844px;border-radius:56px;background:var(--cream);overflow:hidden;position:relative;box-shadow:0 0 0 11px #14202C,0 30px 80px rgba(23,43,64,.35);transform-origin:top center}
+.sb{position:absolute;top:0;left:0;right:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:6px 34px 0;font-weight:800;font-size:16px;z-index:30;pointer-events:none}
+.sb.w{color:#fff}
+.scr{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+/* scene */
+.scene{position:relative;overflow:hidden}
+.stage{position:absolute}
+.stage svg{width:100%;height:100%;display:block}
+.ach{cursor:pointer;transition:transform .2s}
+.ach:hover{filter:drop-shadow(0 0 6px rgba(255,214,120,.95))}
+.ach.new{animation:pop 1.6s ease-in-out infinite}
+@keyframes pop{0%,100%{filter:drop-shadow(0 0 0 rgba(255,214,120,0))}50%{filter:drop-shadow(0 0 9px rgba(255,200,90,1))}}
+.movo{animation:bob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.bub{position:absolute;background:rgba(255,255,255,.94);border-radius:18px;padding:10px 14px;font-weight:700;font-size:15px;line-height:1.3;box-shadow:0 6px 20px rgba(23,43,64,.12);z-index:5;max-width:210px}
+.bub:after{content:"";position:absolute;bottom:-7px;left:22px;width:14px;height:14px;background:inherit;transform:rotate(45deg);border-radius:3px}
+.chipg{position:absolute;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);border-radius:16px;padding:7px 12px;font-weight:800;font-size:13px;z-index:6}
+/* common blocks */
+.pad{padding:0 20px}
+.card{background:#fff;border-radius:26px;box-shadow:0 8px 30px rgba(23,43,64,.06)}
+.ttl{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 8px}
+.ttl b{font-size:21px;font-weight:800}.ttl span{font-size:14px;font-weight:700;color:var(--mute)}
+.task{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid #F0E8DF;cursor:pointer}
+.task:first-child{border-top:0}
+.cb{width:28px;height:28px;border-radius:50%;border:2.5px solid #D8CEC3;flex:none;display:grid;place-items:center;transition:.2s}
+.task.d .cb{background:var(--ok);border-color:var(--ok)}
+.task.d .cb:after{content:"";width:10px;height:6px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-1px) rotate(-45deg)}
+.task .tx{flex:1}.task .tx b{display:block;font-size:17px;font-weight:700}.task .tx i{font-style:normal;font-size:14px;color:var(--mute);font-weight:600}
+.task.d .tx b{color:#9AA3AD;text-decoration:line-through}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:54px;border-radius:27px;background:var(--btn);color:#fff;font-weight:800;font-size:17px;box-shadow:0 8px 20px rgba(224,101,47,.28)}
+.btn.gh{background:#fff;color:var(--navy);box-shadow:none;border:2px solid #EADFD2}
+.bar{height:8px;border-radius:4px;background:#EFE5D9;overflow:hidden}.bar i{display:block;height:100%;background:var(--lime);border-radius:4px;transition:width .5s}
+/* tab bar */
+.tb{position:absolute;left:14px;right:14px;bottom:26px;height:68px;border-radius:34px;background:rgba(255,255,255,.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(23,43,64,.14);display:flex;justify-content:space-around;align-items:center;z-index:40}
+.tb button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#8796A5;padding:6px 10px;border-radius:18px}
+.tb button.on{color:var(--ct)}
+.tb svg{width:23px;height:23px}
+/* sheet v2 */
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:30px 30px 0 0;box-shadow:0 -10px 30px rgba(23,43,64,.1);transition:height .35s cubic-bezier(.2,.8,.2,1);z-index:20;overflow:hidden}
+.grab{width:44px;height:5px;border-radius:3px;background:#DCD3C8;margin:10px auto 0;cursor:pointer}
+/* loading */
+.load{position:absolute;inset:0;background:var(--cream);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:fin .2s}
+.load img{width:190px;animation:bob 1s ease-in-out infinite}
+.load b{font-size:22px;font-weight:800}.load span{color:var(--mute);font-weight:600}
+.load .bar{width:200px}.load .bar i{animation:fill 1s linear forwards;width:0}
+@keyframes fill{to{width:100%}}@keyframes fin{from{opacity:0}}
+/* modal */
+.md{position:absolute;inset:0;background:rgba(23,43,64,.42);z-index:70;display:flex;align-items:flex-end;animation:fin .2s}
+.md .in{background:var(--cream);width:100%;border-radius:30px 30px 0 0;padding:14px 24px 40px;text-align:center}
+.md .ico{width:96px;height:96px;margin:14px auto 6px;background:#fff;border-radius:28px;display:grid;place-items:center}
+.md h3{font-size:24px;font-weight:800;margin-bottom:6px}.md p{color:var(--gr);font-size:15px;line-height:1.5;margin-bottom:18px}
+.locked{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:4px 0 18px}
+.locked div{aspect-ratio:1;border-radius:14px;background:#fff;display:grid;place-items:center;opacity:.95}
+.locked div.no{background:#EFE6DB;opacity:.6}
+.locked svg{width:80%;height:80%}
+/* other tabs */
+.top{padding:62px 20px 10px}
+.top h2{font-size:32px;font-weight:800;letter-spacing:-.02em}.top p{color:var(--mute);font-weight:600;margin-top:2px}
+.line{display:flex;align-items:center;margin:18px 0 6px}
+.line .s{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;font-size:11px;font-weight:700;color:var(--mute);position:relative}
+.line .s i{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #CFC5B9;z-index:1}
+.line .s.d i{background:var(--ok);border-color:var(--ok)}.line .s.c i{background:var(--coral);border-color:#fff;box-shadow:0 0 0 3px var(--coral);width:18px;height:18px}
+.line .s.c{color:var(--navy)}
+.line .s:not(:first-child):before{content:"";position:absolute;top:7px;right:50%;width:100%;height:3px;background:#DDD3C7}
+.line .s.d:before,.line .s.c:before{background:var(--ok)}
+.grp{margin:18px 0 0}.grp h4{font-size:14px;font-weight:800;color:var(--steel);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.tag{font-size:11px;font-weight:800;border-radius:8px;padding:3px 8px;background:#FCE6DA;color:var(--ct);margin-left:6px;vertical-align:2px}
+.later{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;margin-top:8px}
+.later b{font-size:16px}.later span{color:var(--mute);font-weight:700;font-size:14px}
+.doc{display:flex;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid #F0E8DF}.doc:first-child{border:0}
+.doc .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
+.doc b{display:block;font-size:16px}.doc span{font-size:13px;color:var(--mute);font-weight:600}
+.st0{font-size:12px;font-weight:800;border-radius:9px;padding:4px 9px;margin-left:auto;white-space:nowrap}
+.ex{display:flex;gap:14px;align-items:center;padding:16px 18px;margin-top:10px}
+.ex .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;flex:none}
+.ex b{display:block;font-size:16px}.ex span{font-size:13px;color:var(--mute);font-weight:600;line-height:1.4}
+.ex button{margin-left:auto;background:#FCE6DA;color:var(--ct);font-weight:800;font-size:13px;padding:8px 12px;border-radius:12px}
+@media(max-width:900px){.page{grid-template-columns:minmax(0,1fr);padding-top:20px}.pw{position:static;order:-1;min-width:0}.ph{flex:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="side">
+<a class="back" href="start.html">← Все материалы</a>
+<h1>Главная: <em>дом Movo</em> и дела на сегодня</h1>
+<p class="lead">Сверху живёт Movo. Его дом меняется вместе с переездом: сначала он у себя дома и собирается, потом летит, потом обживается в Амстердаме. Ачивки появляются в доме вещами, на них можно нажать. Снизу короткий статус и только дела на сегодня.</p>
+
+<div class="h">Вариант главной</div>
+<div class="seg" id="vs"></div>
+<div class="vdesc" id="vd"></div>
+
+<div class="h">Стадия переезда</div>
+<div class="seg st" id="ss"></div>
+<p class="hint">Переключайте стадии: меняются дом, поза и место Movo, вещи-ачивки и дела. На телефоне можно отмечать дела, открывать вещи в доме и переходить в «План», «Документы», «Эксперты».</p>
+
+<div class="h">Что где живёт</div>
+<div class="map">
+<div><b>Главная</b>Дом Movo, статус переезда одной строкой, до 3 дел на сегодня. Ачивки только тут, вещами в доме.</div>
+<div><b>План</b>Все задачи по стадиям и неделям. Без сцены с Movo и без наград.</div>
+<div><b>Документы</b>Какие бумаги есть, каких не хватает, файлы.</div>
+<div><b>Эксперты</b>Люди, которым можно задать вопрос.</div>
+</div>
+<div class="rule"><b>Правило без дублей.</b> Прогресс и Movo только на главной. Полный список задач только в плане. Файлы только в документах. Если информация уже есть в одном разделе, в другом стоит ссылка, а не копия.</div>
+</div>
+<div class="pw" id="pw"><div class="ph" id="ph"></div></div>
+</div>
+
+<script>
+const STAGES=[
+ {n:'Знакомство',pose:'welcome',room:'ru',pct:5,days:'120 дней до переезда',bub:'Привет! Я дома, в Москве. Давай разберёмся, что нас ждёт',done:'Отлично начали! Завтра продолжим',
+  today:[['Пройти анкету','5 минут',1],['Выбрать город','2 минуты'],['Посмотреть, что ждёт впереди','3 минуты']],
+  week:[['Проверить срок паспорта','2 минуты'],['Узнать, нужна ли виза','10 минут']]},
+ {n:'Сборы',pose:'plan',room:'ru2',pct:40,days:'37 дней до переезда',bub:'Ещё 9 задач, и я пакую чемодан!',done:'Всё на сегодня! Можно отдыхать',
+  today:[['Записаться в мэрию','15 минут, бесплатно'],['Апостиль свидетельства','30 минут, делается неделями'],['Ответить по 3 квартирам','10 минут']],
+  week:[['Купить билеты','20 минут'],['Сделать копии документов','15 минут']]},
+ {n:'Переезд',pose:'travel',room:'air',pct:65,days:'Вылет сегодня в 14:20',bub:'Летим! Документы в ручной клади?',done:'Всё готово к полёту!',
+  today:[['Онлайн-регистрация на рейс','5 минут',1],['Документы в ручную кладь','2 минуты'],['Скачать офлайн-карту','3 минуты']],
+  week:[['Написать хозяину квартиры','2 минуты'],['Купить сим-карту в аэропорту','10 минут']]},
+ {n:'Обустройство',pose:'settle',room:'ams',pct:82,days:'5 дней в Амстердаме',bub:'Разбираем коробки. Сначала мэрия!',done:'Ещё шаг к своему дому!',
+  today:[['Получить BSN в мэрии','1 час, по записи'],['Открыть счёт в банке','20 минут'],['Оформить страховку','15 минут']],
+  week:[['Записаться к врачу','10 минут'],['Купить проездной','5 минут']]},
+ {n:'Новый дом',pose:'celebrate',room:'home',pct:100,days:'Месяц в Амстердаме',bub:'Мы дома! Смотри, сколько всего собрали',done:'Ты справился. Мы дома!',
+  today:[['Отметить месяц в новом доме','1 минута']],week:[]}];
+const ACH=[
+ {n:'Первый шаг',d:'Первая задача сделана',s:0,k:'mug'},{n:'Анкета пройдена',d:'Movo знает, куда мы едем',s:0,k:'map'},
+ {n:'Документы в порядке',d:'Все бумаги собраны и переведены',s:1,k:'passport'},{n:'Жильё найдено',d:'Ключи от квартиры в Амстердаме',s:1,k:'key'},{n:'Серия 7 дней',d:'Неделя без пропусков',s:1,k:'plant'},
+ {n:'Билеты куплены',d:'Рейс в Амстердам',s:2,k:'ticket'},{n:'Чемодан собран',d:'Всё нужное с собой',s:2,k:'suitcase'},
+ {n:'BSN получен',d:'Теперь ты житель Амстердама',s:3,k:'frame'},{n:'Свой счёт',d:'Голландская банковская карта',s:3,k:'card'},
+ {n:'Велосипед',d:'Как настоящий местный',s:4,k:'bike'},{n:'Тюльпаны',d:'Первый месяц дома',s:4,k:'tulips'},{n:'Свет дома',d:'Все стадии пройдены',s:4,k:'lamp'}];
+const VAR=[
+ {n:'1. Окно в дом',d:'Дом Movo занимает верх экрана, под ним одна карточка статуса и до 3 дел на сегодня. Всё видно без прокрутки, удобно каждый день.'},
+ {n:'2. Дом на весь экран',d:'Экран и есть дом Movo. Дела спрятаны в шторку: видно одну строку, сколько дел и минут. Потяните шторку, чтобы раскрыть. Минимум информации, максимум атмосферы.'},
+ {n:'3. Карточка дня',d:'Дом в карточке, статус тремя цифрами и одно главное дело. Остальные дела открываются в «Плане» через экран загрузки.'}];
+let S={v:0,s:1,tab:'home',done:{},sheet:false,modal:null,load:false};
+const $=id=>document.getElementById(id);
+const key=(i)=>S.s+':'+i;
+const today=()=>STAGES[S.s].today.map((t,i)=>({t:t[0],m:t[1],d:t[2]||S.done[key(i)],i}));
+
+/* ---------- SVG items (bottom-centre origin) ---------- */
+const IT={
+mug:'<rect x="-10" y="-22" width="20" height="22" rx="3" fill="#F07845"/><path d="M10 -17 q9 0 9 6 q0 6 -9 6" fill="none" stroke="#F07845" stroke-width="3.5"/><path d="M-4 -30 q3 -4 0 -8 M3 -30 q3 -4 0 -8" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>',
+map:'<path d="M-18 0 L-18 -24 L-6 -28 L6 -24 L18 -28 L18 -4 L6 0 L-6 -4 Z" fill="#F1E3C2" stroke="#D9C49A" stroke-width="1.5"/><path d="M-6 -28 V-4 M6 -24 V0" stroke="#D9C49A" stroke-width="1.5"/><circle cx="4" cy="-16" r="4" fill="#D85B4A"/>',
+passport:'<rect x="-12" y="-32" width="24" height="32" rx="3" fill="#2E4A63"/><circle cx="0" cy="-18" r="6" fill="none" stroke="#E8AD45" stroke-width="2"/><rect x="-7" y="-8" width="14" height="2" fill="#E8AD45"/>',
+key:'<circle cx="-9" cy="-10" r="8" fill="none" stroke="#E8AD45" stroke-width="4"/><rect x="-1" y="-12" width="20" height="4" rx="2" fill="#E8AD45"/><rect x="12" y="-10" width="3" height="7" fill="#E8AD45"/><rect x="17" y="-10" width="3" height="5" fill="#E8AD45"/>',
+plant:'<path d="M-11 -16 H11 L8 0 H-8 Z" fill="#C4592B"/><ellipse cx="-7" cy="-26" rx="6" ry="11" fill="#8EAD2D" transform="rotate(-25 -7 -26)"/><ellipse cx="7" cy="-26" rx="6" ry="11" fill="#A7C23A" transform="rotate(25 7 -26)"/><ellipse cx="0" cy="-32" rx="5" ry="12" fill="#8EAD2D"/>',
+ticket:'<rect x="-20" y="-26" width="40" height="24" rx="4" fill="#fff" stroke="#E5D9CB"/><rect x="-20" y="-26" width="9" height="24" rx="3" fill="#F07845"/><rect x="-6" y="-20" width="20" height="3" rx="1.5" fill="#172B40"/><rect x="-6" y="-13" width="13" height="3" rx="1.5" fill="#6B879B"/><circle cx="0" cy="-29" r="3" fill="#D85B4A"/>',
+suitcase:'<rect x="-20" y="-36" width="40" height="36" rx="6" fill="#F07845"/><path d="M-7 -36 V-43 H7 V-36" fill="none" stroke="#172B40" stroke-width="3"/><rect x="-11" y="-34" width="3" height="32" fill="#C4592B"/><rect x="8" y="-34" width="3" height="32" fill="#C4592B"/><rect x="-14" y="-26" width="14" height="9" rx="2" fill="#fff" opacity=".9"/>',
+frame:'<rect x="-18" y="-30" width="36" height="28" rx="2" fill="#fff" stroke="#172B40" stroke-width="3"/><rect x="-12" y="-24" width="24" height="16" fill="#B6C936"/><text x="0" y="-12" font-size="9" font-weight="800" text-anchor="middle" fill="#172B40" font-family="Manrope,sans-serif">BSN</text>',
+card:'<rect x="-17" y="-22" width="34" height="22" rx="4" fill="#5E86A8"/><rect x="-17" y="-17" width="34" height="5" fill="#172B40"/><rect x="-12" y="-8" width="10" height="4" rx="1" fill="#E8AD45"/>',
+bike:'<circle cx="-20" cy="-13" r="12" fill="none" stroke="#172B40" stroke-width="3.5"/><circle cx="20" cy="-13" r="12" fill="none" stroke="#172B40" stroke-width="3.5"/><path d="M-20 -13 L-6 -32 L14 -32 L20 -13 M-6 -32 L2 -13 L-20 -13 M14 -32 L12 -40 M-10 -36 H0" fill="none" stroke="#F07845" stroke-width="3.5" stroke-linejoin="round"/><path d="M8 -42 h10" stroke="#172B40" stroke-width="3.5" stroke-linecap="round"/>',
+tulips:'<path d="M-8 -18 H8 L6 0 H-6 Z" fill="#6B879B"/><path d="M-5 -18 Q-9 -32 -10 -40 M0 -18 V-44 M5 -18 Q9 -32 10 -38" stroke="#8EAD2D" stroke-width="2.5" fill="none"/><ellipse cx="-10" cy="-44" rx="5" ry="7" fill="#D85B4A"/><ellipse cx="0" cy="-48" rx="5" ry="7" fill="#F07845"/><ellipse cx="10" cy="-42" rx="5" ry="7" fill="#E8AD45"/>',
+lamp:'<circle cx="0" cy="-70" r="32" fill="#FFE2A8" opacity=".45"/><path d="M-14 -62 H14 L9 -80 H-9 Z" fill="#E8AD45"/><rect x="-1.5" y="-62" width="3" height="60" fill="#172B40"/><ellipse cx="0" cy="-1" rx="12" ry="3" fill="#172B40"/>'};
+const ROOMSLOT={mug:[45,200],map:[86,200],passport:[126,200],key:[164,198],plant:[350,270],ticket:[64,142],suitcase:[205,392],frame:[126,142],card:[262,268],bike:[318,392],tulips:[304,270],lamp:[386,392]};
+const CARTSLOT={mug:[56,346],map:[94,346],passport:[132,346],key:[70,316],plant:[300,270],ticket:[112,316],suitcase:[150,388]};
+const MOVO=[[26,222,150],[150,236,150],[216,190,170],[48,236,150],[118,214,170]];
+
+function roomSVG(r){
+ const floorC=r==='air'?'#C9D3DB':(r==='ams'||r==='home')?'#E3C49E':'#D9B48C';
+ const wall=r==='air'?'#E9EFF3':(r==='ams'||r==='home')?'#F7EBDD':'#F2E2CC';
+ let s=`<rect width="400" height="500" fill="${wall}"/>`;
+ if(r!=='air'){for(let x=12;x<400;x+=28)s+=`<rect x="${x}" y="0" width="2" height="390" fill="#000" opacity=".025"/>`}
+ if(r==='ru'||r==='ru2'){
+  s+=`<rect x="226" y="86" width="148" height="188" rx="6" fill="#FFF8EE"/><defs><linearGradient id="nt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C4A6B"/><stop offset="1" stop-color="#6B8DB0"/></linearGradient></defs><rect x="236" y="96" width="128" height="168" fill="url(#nt)"/>`;
+  [[250,120],[300,108],[340,140],[270,170],[322,190],[262,230],[350,220],[290,150]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="2.4" fill="#fff" opacity=".9"/>`);
+  s+=`<rect x="236" y="236" width="128" height="28" fill="#EEF3F8"/><rect x="262" y="150" width="7" height="90" fill="#F4F1EA"/><rect x="262" y="170" width="7" height="3" fill="#2C2C2C"/><rect x="262" y="200" width="7" height="3" fill="#2C2C2C"/><rect x="332" y="130" width="6" height="110" fill="#F4F1EA"/><rect x="332" y="160" width="6" height="3" fill="#2C2C2C"/><rect x="298" y="96" width="4" height="168" fill="#FFF8EE"/><rect x="236" y="176" width="128" height="4" fill="#FFF8EE"/>`;
+  s+=`<path d="M214 78 h30 q-8 100 4 200 h-34 z" fill="#F07845"/><path d="M386 78 h-30 q8 100 -4 200 h34 z" fill="#F07845"/><rect x="208" y="72" width="184" height="8" rx="4" fill="#C4592B"/><rect x="220" y="270" width="160" height="10" rx="3" fill="#FFF8EE"/><rect x="246" y="300" width="108" height="56" rx="6" fill="#fff" opacity=".7"/>`;
+  for(let x=254;x<350;x+=12)s+=`<rect x="${x}" y="306" width="6" height="44" rx="3" fill="#E7DCCF"/>`;
+ } else if(r==='ams'||r==='home'){
+  s+=`<rect x="226" y="70" width="148" height="206" rx="70" ry="70" fill="#FFFFFF"/><clipPath id="wc"><rect x="236" y="80" width="128" height="186" rx="62"/></clipPath><g clip-path="url(#wc)"><rect x="236" y="80" width="128" height="186" fill="#CFE6F5"/>`;
+  const hc=['#C4592B','#172B40','#E8AD45','#6B879B','#8E4A2E'];let x=232;hc.forEach((c,i)=>{const h=70+((i*23)%30);s+=`<rect x="${x}" y="${236-h}" width="26" height="${h}" fill="${c}"/><path d="M${x} ${236-h} l13 -14 l13 14z" fill="${c}"/><rect x="${x+5}" y="${236-h+12}" width="6" height="9" fill="#FBEBD7"/><rect x="${x+15}" y="${236-h+12}" width="6" height="9" fill="#FBEBD7"/><rect x="${x+5}" y="${236-h+32}" width="6" height="9" fill="#FBEBD7"/><rect x="${x+15}" y="${236-h+32}" width="6" height="9" fill="#FBEBD7"/>`;x+=28});
+  s+=`<rect x="236" y="236" width="128" height="30" fill="#8FAFC6"/><path d="M244 248 h20 M284 256 h24 M320 246 h18" stroke="#fff" stroke-width="2" opacity=".7"/></g><rect x="298" y="80" width="4" height="186" fill="#fff"/><rect x="220" y="270" width="160" height="10" rx="3" fill="#fff"/>`;
+ } else {
+  s+=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D4F0"/><stop offset="1" stop-color="#EAF6FD"/></linearGradient></defs><rect x="14" y="70" width="372" height="230" rx="10" fill="#CFD9E2"/><rect x="22" y="78" width="356" height="214" fill="url(#sk)"/><rect x="22" y="262" width="356" height="30" fill="#9AA9B5"/><path d="M40 276 H360" stroke="#fff" stroke-width="3" stroke-dasharray="18 14"/>`;
+  s+=`<g transform="translate(120 170) rotate(-8)"><path d="M0 0 L150 -6 Q170 -6 172 2 Q170 9 150 9 L0 8 Z" fill="#fff"/><path d="M70 2 L40 -34 L58 -34 L104 2 Z M72 8 L46 40 L62 40 L102 8 Z M8 2 L-4 -20 L8 -20 L22 2Z" fill="#F07845"/><g fill="#6B879B">${[0,1,2,3,4,5,6].map(i=>`<circle cx="${110+i*-10}" cy="0" r="2.4"/>`).join('')}</g></g><circle cx="320" cy="120" r="20" fill="#FFF6DA"/>`;
+  for(let x=93;x<380;x+=89)s+=`<rect x="${x}" y="78" width="6" height="214" fill="#CFD9E2"/>`;
+  s+=`<rect x="22" y="22" width="150" height="38" rx="8" fill="#172B40"/><text x="34" y="47" font-family="Manrope,sans-serif" font-weight="800" font-size="15" fill="#E8AD45">AMS 14:20</text><text x="118" y="47" font-family="Manrope,sans-serif" font-weight="800" font-size="10" fill="#B6C936">ПОСАДКА</text>`;
+ }
+ if(r==='ru'||r==='ru2'||r==='ams'||r==='home'){
+  s+=`<rect x="22" y="200" width="168" height="8" rx="2" fill="#B8865A"/><path d="M40 208 v12 h8 M170 208 v12 h-8" stroke="#8E6A47" stroke-width="3" fill="none"/>`;
+ }
+ s+=`<rect x="0" y="390" width="400" height="110" fill="${floorC}"/>`;
+ for(let y=410;y<500;y+=22)s+=`<rect x="0" y="${y}" width="400" height="2" fill="#000" opacity=".05"/>`;
+ if(r==='ru'||r==='ru2'){s+=`<ellipse cx="190" cy="440" rx="150" ry="30" fill="#E8AD45" opacity=".45"/><rect x="18" y="296" width="184" height="62" rx="20" fill="#6B879B"/><rect x="10" y="340" width="200" height="44" rx="14" fill="#5A7488"/><rect x="4" y="320" width="26" height="66" rx="12" fill="#6B879B"/><rect x="190" y="320" width="26" height="66" rx="12" fill="#6B879B"/><rect x="20" y="384" width="8" height="10" fill="#3E4F5E"/><rect x="192" y="384" width="8" height="10" fill="#3E4F5E"/>`}
+ if(r==='ru2'||r==='ams'){const bx=r==='ams'?[[250,334,74,58],[300,356,82,36],[270,300,54,36],[150,352,60,40]]:[[256,332,70,60],[306,352,78,40],[276,296,52,38]];bx.forEach(([x,y,w,h])=>s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#C99A64"/><rect x="${x+w/2-5}" y="${y}" width="10" height="${h}" fill="#E8D2A8"/><rect x="${x}" y="${y}" width="${w}" height="5" fill="#B5875A"/>`)}
+ if(r==='ru2'){s+=`<g transform="translate(116 392)"><rect x="-6" y="-36" width="96" height="36" rx="8" fill="#F07845"/><path d="M-6 -36 L4 -70 L94 -70 L90 -36 Z" fill="#C4592B"/><rect x="8" y="-30" width="30" height="14" rx="3" fill="#fff" opacity=".85"/><rect x="44" y="-32" width="36" height="20" rx="3" fill="#6B879B"/></g>`}
+ if(r==='ams'){s+=`<rect x="12" y="356" width="120" height="34" rx="10" fill="#EEE6DA"/><rect x="18" y="346" width="108" height="16" rx="8" fill="#fff"/>`}
+ if(r==='home'){s+=`<ellipse cx="190" cy="444" rx="160" ry="32" fill="#B6C936" opacity=".45"/><rect x="18" y="296" width="184" height="62" rx="20" fill="#F07845"/><rect x="10" y="340" width="200" height="44" rx="14" fill="#E0652F"/><rect x="4" y="320" width="26" height="66" rx="12" fill="#F07845"/><rect x="190" y="320" width="26" height="66" rx="12" fill="#F07845"/><rect x="40" y="318" width="40" height="30" rx="10" fill="#FBEBD7"/><rect x="140" y="318" width="40" height="30" rx="10" fill="#E8AD45"/>`}
+ if(r==='air'){[230,280,330].forEach(x=>s+=`<rect x="${x}" y="320" width="44" height="40" rx="10" fill="#2E4A63"/><rect x="${x-2}" y="350" width="48" height="16" rx="6" fill="#172B40"/><rect x="${x+20}" y="366" width="5" height="24" fill="#4A5568"/>`);s+=`<rect x="34" y="388" width="150" height="6" rx="3" fill="#4A5568"/><circle cx="50" cy="398" r="7" fill="#172B40"/><circle cx="168" cy="398" r="7" fill="#172B40"/><path d="M34 388 L24 300" stroke="#4A5568" stroke-width="5" stroke-linecap="round"/>`}
+ // achievements
+ const slots=r==='air'?CARTSLOT:ROOMSLOT;
+ ACH.forEach((a,i)=>{if(a.s>S.s)return;const p=slots[a.k];if(!p)return;if(r==='ru2'&&a.k==='suitcase')return;const nw=a.s===S.s?' new':'';s+=`<g class="ach${nw}" data-a="${i}" transform="translate(${p[0]} ${p[1]})">${IT[a.k]}<rect x="-24" y="-${a.k==='lamp'?90:48}" width="48" height="${a.k==='lamp'?92:50}" fill="transparent"/></g>`});
+ // movo
+ const m=MOVO[S.s];const allDone=today().every(t=>t.d);const pose=allDone&&S.s<4?'success':STAGES[S.s].pose;
+ s+=`<ellipse cx="${m[0]+m[2]/2}" cy="${m[1]+m[2]*0.97}" rx="${m[2]*0.3}" ry="7" fill="#000" opacity=".12"/><image class="movo" href="movo/${pose}.webp" x="${m[0]}" y="${m[1]}" width="${m[2]}" height="${m[2]}"/>`;
+ return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
+function bubText(){const st=STAGES[S.s];return today().every(t=>t.d)?st.done:st.bub}
+function achCount(){return ACH.filter(a=>a.s<=S.s).length}
+const TROPHY='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C4592B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>';
+function tasksHTML(list){return list.map(t=>`<div class="task${t.d?' d':''}" data-t="${t.i}"><div class="cb"></div><div class="tx"><b>${t.t}</b><i>${t.m}</i></div></div>`).join('')}
+function stat(){const st=STAGES[S.s];const T=today(),dn=T.filter(t=>t.d).length;return {st,T,dn}}
+
+/* ---------- variants ---------- */
+function v1(){const {st,T,dn}=stat();
+ return `<div class="scr"><div class="scene" style="height:470px;background:#F2E2CC">
+ <div class="stage" style="left:0;right:0;bottom:0;height:487px">${roomSVG(st.room)}</div>
+ <div class="bub" style="left:20px;top:56px;max-width:186px;font-size:14px">${bubText()}</div>
+ <button class="chipg" data-act="ach" style="right:18px;top:56px">${TROPHY}${achCount()} из 12</button></div>
+ <div class="pad" style="margin-top:-34px;position:relative;z-index:3">
+ <div class="card" style="padding:18px 20px;display:flex;gap:16px;align-items:center">${ring(st.pct)}<div style="flex:1"><div style="font-size:13px;font-weight:800;color:var(--ct)">Стадия ${S.s+1} из 5</div><div style="font-size:22px;font-weight:800">${st.n}</div><div style="font-size:14px;font-weight:600;color:var(--mute)">${st.days}</div></div></div>
+ <div class="ttl"><b>Сегодня</b><span>${dn} из ${T.length}</span></div>
+ <div class="card" style="padding:2px 18px">${tasksHTML(T)}</div>
+ <button class="btn gh" data-act="plan" style="margin:16px 0 120px">Весь план</button></div></div>`}
+function ring(p){const c=2*Math.PI*26;return `<svg width="68" height="68" viewBox="0 0 68 68" style="flex:none"><circle cx="34" cy="34" r="26" fill="none" stroke="#EFE5D9" stroke-width="8"/><circle cx="34" cy="34" r="26" fill="none" stroke="#B6C936" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 34 34)"/><text x="34" y="39" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="15" fill="#172B40">${p}%</text></svg>`}
+function v2(){const {st,T,dn}=stat();const left=T.filter(t=>!t.d);const min=left.length?left.length*12:0;const h=S.sheet?470:214;
+ return `<div class="scene" style="position:absolute;inset:0;background:linear-gradient(#F2E2CC 0,#F2E2CC 72%,#D9B48C 72%)">
+ <div class="stage" style="${S.sheet?'left:50%;transform:translateX(-50%);width:230px;height:288px;bottom:452px;border-radius:26px;overflow:hidden;box-shadow:0 10px 30px rgba(23,43,64,.15)':`left:0;right:0;bottom:${h-24}px;height:487px`}">${roomSVG(st.room)}</div>
+ <div style="position:absolute;left:24px;top:62px;z-index:4"><div style="font-size:14px;font-weight:800;color:var(--ct)">Стадия ${S.s+1} из 5</div><div style="font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.05">${st.n}</div><div style="font-size:15px;font-weight:600;color:var(--gr);margin-top:2px">${st.days}</div></div>
+ <button class="chipg" data-act="ach" style="right:20px;top:66px">${TROPHY}${achCount()} из 12</button>
+ ${S.sheet?'':`<div class="bub" style="left:24px;top:196px;max-width:190px">${bubText()}</div>`}</div>
+ <div class="sheet" style="height:${h}px"><div class="grab" data-act="sheet"></div>
+ <div style="padding:12px 22px 0"><div data-act="sheet" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer"><div><div style="font-size:21px;font-weight:800">${left.length?`Сегодня ${left.length} ${left.length===1?'дело':'дела'}`:'На сегодня всё'}</div><div style="font-size:14px;font-weight:600;color:var(--mute)">${left.length?`примерно ${min} минут`:'Movo доволен'}</div></div><div style="font-size:13px;font-weight:800;color:var(--ct)">${S.sheet?'Свернуть':'Показать'}</div></div>
+ <div class="bar" style="margin:12px 0 4px"><i style="width:${st.pct}%"></i></div><div style="font-size:12px;font-weight:700;color:var(--mute)">Переезд готов на ${st.pct}%</div>
+ ${S.sheet?`<div style="margin-top:10px">${tasksHTML(T)}</div><button class="btn gh" data-act="plan" style="margin-top:8px">Весь план</button>`:''}</div></div>`}
+function v3(){const {st,T,dn}=stat();const main=T.find(t=>!t.d);const rest=T.filter(t=>!t.d).length-(main?1:0);
+ return `<div class="scr"><div style="padding:60px 20px 0">
+ <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:15px;font-weight:700;color:var(--mute)">Понедельник, 15 декабря</div><div style="font-size:28px;font-weight:800;letter-spacing:-.02em">Привет, Аня</div></div><button class="chipg" data-act="ach" style="position:static;background:#fff">${TROPHY}${achCount()}</button></div>
+ <div class="scene" style="height:300px;border-radius:30px;margin-top:14px;background:linear-gradient(#F2E2CC 0,#F2E2CC 78%,#D9B48C 78%)"><div class="stage" style="left:50%;transform:translateX(-50%);bottom:0;height:375px;width:300px">${roomSVG(st.room)}</div>
+ <div class="bub" style="left:14px;top:14px;font-size:14px;max-width:170px">${bubText()}</div></div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px">${[['Стадия',st.n],['Готово',st.pct+'%'],['Срок',st.days.replace(' до переезда','').replace('Вылет сегодня в ','Вылет ')]].map(([a,b])=>`<div class="card" style="padding:12px 12px;border-radius:20px"><div style="font-size:12px;font-weight:700;color:var(--mute)">${a}</div><div style="font-size:15px;font-weight:800;margin-top:2px">${b}</div></div>`).join('')}</div>
+ <div class="card" style="padding:20px;margin-top:12px">${main?`<div style="font-size:13px;font-weight:800;color:var(--ct)">Главное сегодня</div><div style="font-size:23px;font-weight:800;margin:4px 0 2px">${main.t}</div><div style="font-size:15px;font-weight:600;color:var(--mute);margin-bottom:16px">${main.m}</div><button class="btn" data-t="${main.i}">Сделано</button>`:`<div style="font-size:22px;font-weight:800">На сегодня всё</div><div style="font-size:15px;font-weight:600;color:var(--mute)">Movo доволен. Завтра продолжим</div>`}</div>
+ ${rest>0?`<button data-act="plan" style="display:block;width:100%;text-align:center;font-weight:800;color:var(--ct);margin:16px 0 120px">Ещё ${rest} ${rest===1?'дело':'дела'} на сегодня в плане</button>`:'<div style="height:120px"></div>'}
+ </div></div>`}
+
+/* ---------- other tabs ---------- */
+function plan(){const st=STAGES[S.s];const T=today();
+ const line=STAGES.map((x,i)=>`<div class="s${i<S.s?' d':i===S.s?' c':''}"><i></i>${x.n}</div>`).join('');
+ const wk=st.week.map((w,j)=>`<div class="task"><div class="cb"></div><div class="tx"><b>${w[0]}</b><i>${w[1]}</i></div></div>`).join('');
+ const later=STAGES.slice(S.s+1).map((x,i)=>`<div class="card later"><b>${x.n}</b><span>${4+i*2} задач</span></div>`).join('');
+ return `<div class="scr"><div class="top"><h2>План</h2><p>Все задачи переезда по стадиям</p><div class="line">${line}</div></div><div class="pad">
+ <div class="grp"><h4>${st.n}: эта неделя</h4><div class="card" style="padding:2px 18px">${T.map(t=>`<div class="task${t.d?' d':''}" data-t="${t.i}"><div class="cb"></div><div class="tx"><b>${t.t}<span class="tag">сегодня</span></b><i>${t.m}</i></div></div>`).join('')}${wk}</div></div>
+ ${later?`<div class="grp"><h4>Дальше</h4>${later}</div>`:''}<div style="height:120px"></div></div></div>`}
+function docs(){const D=[['Паспорт','Действует до 2031','Есть','#E7EDCC','#5E7A1E','#2E4A63'],['Свидетельство о рождении','Нужен апостиль и перевод','Нужно','#FAEBCB','#8A5A00','#E8AD45'],['Договор аренды','Ждём от хозяина','Ждём','#E1E8ED','#3E5A70','#6B879B'],['Диплом','Перевод для вуза','Есть','#E7EDCC','#5E7A1E','#8EAD2D'],['Страховка','Оформить после BSN','Позже','#EFE6DB','#6B6B6B','#C4592B']];
+ return `<div class="scr"><div class="top"><h2>Документы</h2><p>3 из 5 готовы</p></div><div class="pad"><div class="card" style="margin-top:8px">${D.map(d=>`<div class="doc"><div class="ic" style="background:${d[5]}22"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${d[5]}" stroke-width="2.2" stroke-linecap="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><div><b>${d[0]}</b><span>${d[1]}</span></div><span class="st0" style="background:${d[3]};color:${d[4]}">${d[2]}</span></div>`).join('')}</div>
+ <button class="btn gh" style="margin-top:16px">Добавить файл</button><div style="height:120px"></div></div></div>`}
+function experts(){const E=[['Е','Елена','Юрист по визам и ВНЖ','#5E86A8'],['Й','Йерун','Риэлтор в Амстердаме','#F07845'],['М','Маша','Переехала в 2024, отвечает в чате','#8EAD2D']];
+ return `<div class="scr"><div class="top"><h2>Эксперты</h2><p>Спросите, если застряли</p></div><div class="pad">${E.map(e=>`<div class="card ex"><div class="av" style="background:${e[3]}">${e[0]}</div><div><b>${e[1]}</b><span>${e[2]}</span></div><button>Написать</button></div>`).join('')}<div style="height:120px"></div></div></div>`}
+
+const TABS=[['home','Сегодня','<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],['plan','План','<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'],['docs','Документы','<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'],['exp','Эксперты','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>']];
+function modal(){if(S.modal===null)return '';
+ if(S.modal==='all'){return `<div class="md" data-act="close"><div class="in" onclick="event.stopPropagation()"><div class="grab" data-act="close"></div><h3 style="margin-top:14px">Вещи в доме Movo</h3><p>${achCount()} из 12. Каждая сделанная стадия приносит в дом новые вещи</p><div class="locked">${ACH.map(a=>`<div class="${a.s<=S.s?'':'no'}" title="${a.n}"><svg viewBox="-26 -54 52 58">${a.s<=S.s?IT[a.k]:'<circle cx="0" cy="-24" r="10" fill="#D8CEC3"/>'}</svg></div>`).join('')}</div><button class="btn" data-act="close">Понятно</button></div></div>`}
+ const a=ACH[S.modal];return `<div class="md" data-act="close"><div class="in" onclick="event.stopPropagation()"><div class="grab" data-act="close"></div><div class="ico"><svg width="72" height="80" viewBox="-30 ${a.k==='lamp'?-104:-56} 60 ${a.k==='lamp'?108:60}">${IT[a.k]}</svg></div><h3>${a.n}</h3><p>${a.d}. Получено на стадии «${STAGES[a.s].n}»</p><button class="btn" data-act="close">Поставить в дом</button></div></div>`}
+function render(){
+ $('vs').innerHTML=VAR.map((v,i)=>`<button class="${i===S.v?'on':''}" data-v="${i}">${v.n}</button>`).join('');
+ $('vd').innerHTML=`<b>${VAR[S.v].n}</b>${VAR[S.v].d}`;
+ $('ss').innerHTML=STAGES.map((s,i)=>`<button class="${i===S.s?'on':''}" data-s="${i}">${i+1}. ${s.n}</button>`).join('');
+ let body=S.tab==='home'?[v1,v2,v3][S.v]():S.tab==='plan'?plan():S.tab==='docs'?docs():experts();
+ const white=false;
+ $('ph').innerHTML=`<div class="sb${white?' w':''}"><span>9:41</span><span>5G</span></div>${body}<nav class="tb">${TABS.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-tab="${t[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${t[2]}</svg>${t[1]}</button>`).join('')}</nav>${S.load?`<div class="load"><img src="movo/thinking.webp" alt=""><b>Movo раскладывает план</b><span>Собираю задачи на сегодня</span><div class="bar"><i></i></div></div>`:''}${modal()}`;
+ fit();
+}
+function goPlan(){S.load=true;render();setTimeout(()=>{S.load=false;S.tab='plan';render()},1000)}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-v],[data-s],[data-tab],[data-t],[data-act],.ach');if(!el)return;
+ if(el.dataset.v){S.v=+el.dataset.v;S.tab='home';S.sheet=false}
+ else if(el.dataset.s){S.s=+el.dataset.s;S.tab='home'}
+ else if(el.dataset.tab){S.tab=el.dataset.tab}
+ else if(el.dataset.t!==undefined&&el.dataset.t!==''){const i=+el.dataset.t;const fixed=STAGES[S.s].today[i][2];if(!fixed)S.done[key(i)]=!S.done[key(i)]}
+ else if(el.classList.contains('ach')){S.modal=+el.dataset.a}
+ else {const a=el.dataset.act;if(a==='plan')return goPlan();if(a==='sheet')S.sheet=!S.sheet;if(a==='ach')S.modal='all';if(a==='close')S.modal=null}
+ render()});
+function fit(){const ph=$('ph'),w=Math.min(1,(window.innerWidth-40)/412);ph.style.transform=w<1?`scale(${w})`:'';ph.parentElement.style.height=w<1?(844*w+24)+'px':''}
+window.addEventListener('resize',fit);
+render();
+</script>
+</body>
+</html>
