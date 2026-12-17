@@ -7,55 +7,140 @@
 <style>
 *{box-sizing:border-box;margin:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;background:#0F1E2D;color:#EEF1F4;-webkit-font-smoothing:antialiased;padding:32px 20px 60px}
-.w{max-width:760px;margin:0 auto}
+.w{max-width:780px;margin:0 auto}
+a{color:#F4A27E}
 a.back{color:#93A6B6;font-size:14px;text-decoration:none}a.back:hover{color:#F07845}
 .hero{display:grid;grid-template-columns:1fr 130px;gap:16px;align-items:center;background:linear-gradient(160deg,#1F3650,#172B40);border:1px solid #2B4560;border-radius:28px;padding:26px 28px;margin-top:14px}
 .hero small{color:#93A6B6;font-size:14px}
 h1{font-size:34px;letter-spacing:-.03em;line-height:1.1;margin-top:6px}h1 em{font-style:normal;color:#F07845}
+.hero p{color:#C6D2DC;font-size:16px;line-height:1.5;margin-top:10px}
 .hero img{width:130px;height:130px;object-fit:contain}
-h2{font-size:20px;margin:28px 0 12px;letter-spacing:-.02em}
-.item{display:grid;grid-template-columns:34px 1fr;gap:14px;background:#172B40;border:1px solid #2B4560;border-radius:18px;padding:16px 18px;margin-bottom:10px}
-.item .n{width:34px;height:34px;border-radius:50%;background:#F07845;color:#172B40;font-weight:800;display:grid;place-items:center}
-.item b{display:block;font-size:17px}
-.item p{color:#C6D2DC;font-size:15px;line-height:1.5;margin-top:4px}
-.item ul{color:#B4C2CE;font-size:14px;line-height:1.5;margin:6px 0 0 18px}
-label.todo{display:flex;gap:10px;align-items:center;font-size:15px;padding:8px 0;border-bottom:1px solid #22384F;color:#C6D2DC}
-label.todo input{accent-color:#B6C936;width:18px;height:18px}
-.foot{color:#7F93A5;font-size:13px;margin-top:26px}
-@media(max-width:640px){.hero{grid-template-columns:1fr;padding:20px}.hero img{width:100px;height:100px;order:-1}h1{font-size:28px}}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta span{background:#0F1E2D;border:1px solid #2B4560;border-radius:10px;padding:4px 10px;font-size:13px;color:#C6D2DC}
+h2{font-size:20px;margin:30px 0 12px;letter-spacing:-.02em}
+.principle{background:#2A2A1E;border:1px solid #4A4728;border-radius:20px;padding:18px 20px;color:#EFE8C8;font-size:15px;line-height:1.55}
+.principle b{color:#fff;font-size:17px;display:block;margin-bottom:6px}
+.principle ul{margin:8px 0 0 18px;display:grid;gap:4px}
+.item{background:#172B40;border:1px solid #2B4560;border-radius:20px;padding:18px 20px;margin-bottom:12px}
+.ih{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center}
+.n{width:34px;height:34px;border-radius:50%;background:#F07845;color:#172B40;font-weight:800;display:grid;place-items:center}
+.ih b{font-size:18px}
+.time{font-size:13px;color:#93A6B6;white-space:nowrap}
+.item p{color:#C6D2DC;font-size:15px;line-height:1.5;margin-top:10px}
+.item h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#93A6B6;margin-top:14px}
+.item ul{color:#D5DEE6;font-size:15px;line-height:1.5;margin:6px 0 0 18px;display:grid;gap:3px}
+.dec{margin-top:14px;border:1px dashed #4A6580;border-radius:12px;padding:10px 12px;color:#93A6B6;font-size:14px;min-height:44px}
+.dec b{color:#B6C936}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #22384F;vertical-align:top}
+th{color:#93A6B6;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+td.s{white-space:nowrap}
+.y{color:#B6C936}.l{color:#F4A27E}.q{color:#9FB3C6}
+.recap ol{margin-left:20px;padding-left:0;display:grid;gap:8px;color:#C6D2DC;font-size:15px;line-height:1.5}.recap b{color:#EEF1F4}
+.foot{color:#7F93A5;font-size:13px;margin-top:26px;line-height:1.5}
+@media(max-width:640px){.hero{grid-template-columns:1fr;padding:20px}.hero img{width:100px;height:100px;order:-1}h1{font-size:28px}.ih{grid-template-columns:34px 1fr}.time{grid-column:2}}
+@media print{body{background:#fff;color:#111}.hero,.item,.principle{background:#fff;border-color:#ccc;color:#111}.item p,.item ul,.hero p,.principle{color:#222}.dec{border-color:#999}}
 </style>
 </head>
 <body><div class="w">
 <a class="back" href="start.html">← Все материалы</a>
-<div class="hero"><div><small>Заметки со встречи, 16 декабря 2026</small>
-<h1>Встреча с <em>Денисом</em></h1></div>
-<img src="movo/thinking.webp" alt="Movo думает"></div>
+<div class="hero"><div>
+<small>16 декабря обсудили, 17 декабря решаем</small>
+<h1>Встреча с <em>Денисом</em></h1>
+<p>Вчера с Денисом наметили пять тем. Сегодня берём их в работу вместе с Настей и Дашей и выходим с решениями: какой у нас характер, как проверяем спрос и что входит в первое приложение.</p>
+<div class="meta"><span>17 декабря: Денис, Настя, Даша</span><span>около 60 минут</span><span>Итог: решения и кто что делает</span></div>
+</div><img src="movo/thinking.webp" alt="Movo думает"></div>
 
-<h2>Что обсудили</h2>
+<h2>16 декабря: о чём договорились с Денисом</h2>
+<div class="item recap"><ol>
+<li><b>Напоминания в удобное время.</b> Не слать каждый раз, человек сам выбирает время и частоту. Тон мягкий: Movo зовёт, а не давит.</li>
+<li><b>Попробовать продать через Google-опрос.</b> Проверить спрос до разработки.</li>
+<li><b>Собрать фидбек.</b> Что понятно, что мешает и чего не хватает.</li>
+<li><b>Подумать, нужны ли чаты.</b> С экспертом, с другими переезжающими или с Movo.</li>
+<li><b>Что показать в первом приложении.</b> Что видим в первой версии и что показываем людям первым.</li>
+</ol></div>
 
-<div class="item"><span class="n">1</span><div><b>Напоминания по удобному времени</b>
-<p>Не присылать напоминание каждый раз. Человек сам выбирает, когда ему удобно их получать.</p>
-<ul><li>В анкете или настройках спросить удобное время и частоту</li><li>Тон напоминаний мягкий: Movo зовёт, а не давит</li></ul></div></div>
+<h2>17 декабря: принцип, который фиксируем первым</h2>
+<div class="principle"><b>Мы не Duolingo.</b>
+У Duolingo очень сильная геймификация, но она давит: стрики, пуши каждый день, чувство вины. Переезд и так стресс. Мы хотим, чтобы заходить в приложение было приятно, а не обязанностью. Игра помогает делу, а не становится главной.
+<ul>
+<li>Напоминаем только в то время и так часто, как выбрал сам человек.</li>
+<li>Movo зовёт и поддерживает, но не давит, не стыдит и не пугает.</li>
+<li>Главное в приложении план переезда. Movo, перья и комната это приятный бонус, а не цель.</li>
+</ul></div>
 
-<div class="item"><span class="n">2</span><div><b>Попробовать продать через Google-опрос</b>
-<p>Проверить спрос до разработки: описать продукт в опросе и посмотреть, готовы ли люди за него заплатить.</p></div></div>
+<h2>17 декабря: повестка</h2>
 
-<div class="item"><span class="n">3</span><div><b>Собрать фидбек</b>
-<p>Показать прототип будущим пользователям и записать, что понятно, что мешает и чего не хватает.</p></div></div>
+<div class="item"><div class="ih"><span class="n">1</span><b>Напоминания в удобное время</b><span class="time">15 мин</span></div>
+<p>Не слать напоминание каждый раз. Человек сам выбирает, когда ему удобно и как часто.</p>
+<h3>Что решаем</h3>
+<ul>
+<li>Где спрашиваем время и частоту: в анкете, после первой задачи или в настройках?</li>
+<li>Какие варианты частоты: каждый день, пару раз в неделю, только перед дедлайном?</li>
+<li>Сейчас в описании продукта стоит «грустный Movo, как в Duolingo»: пуш «Movo скучает» через 2 дня и сгорающая серия дней. Оставляем, смягчаем или убираем?</li>
+<li>Какие игровые элементы оставляем в первой версии: рост Movo, перья, комната, награды, серия?</li>
+</ul>
+<div class="dec"><b>Решение:</b></div></div>
 
-<div class="item"><span class="n">4</span><div><b>Подумать, нужны ли чаты</b>
-<p>Решить, нужен ли в первом приложении чат: с экспертом, с другими переезжающими или с Movo. Или пока можно без него.</p></div></div>
+<div class="item"><div class="ih"><span class="n">2</span><b>Первый прототип через Google-опрос</b><span class="time">15 мин</span></div>
+<p>Проверить спрос до разработки: описать продукт в опросе, показать ключевые экраны и спросить, готовы ли люди за это заплатить.</p>
+<h3>Что решаем</h3>
+<ul>
+<li>Что показываем в опросе: текст, картинки экранов или ссылку на живой прототип?</li>
+<li>Кому рассылаем: чаты поступивших, знакомые, которые переезжают, соцсети?</li>
+<li>Сколько ответов нам достаточно и к какой дате?</li>
+<li>Какие цены проверяем: €5, €8, €10 в месяц или разовая оплата за весь переезд?</li>
+</ul>
+<div class="dec"><b>Решение:</b></div></div>
 
-<div class="item"><span class="n">5</span><div><b>Что показать в первом приложении</b>
-<p>Определить, что хотим видеть в первой версии и что показываем пользователям в первую очередь.</p></div></div>
+<div class="item"><div class="ih"><span class="n">3</span><b>Собрать фидбек</b><span class="time">10 мин</span></div>
+<p>Из того же опроса и из коротких разговоров понять, что людям понятно, что мешает и чего не хватает.</p>
+<h3>Что решаем</h3>
+<ul>
+<li>Какие 5–7 вопросов задаём после показа прототипа?</li>
+<li>Делаем ли ещё 3–5 живых разговоров и кто их проводит?</li>
+<li>Где собираем ответы и кто подводит итог?</li>
+</ul>
+<div class="dec"><b>Решение:</b></div></div>
 
-<h2>Следующие шаги</h2>
-<label class="todo"><input type="checkbox"> Описать настройку напоминаний по удобному времени</label>
-<label class="todo"><input type="checkbox"> Собрать Google-опрос с предложением купить продукт</label>
-<label class="todo"><input type="checkbox"> Собрать фидбек на прототип</label>
-<label class="todo"><input type="checkbox"> Решить, нужны ли чаты в первой версии</label>
-<label class="todo"><input type="checkbox"> Зафиксировать состав первого приложения</label>
+<div class="item"><div class="ih"><span class="n">4</span><b>Нужны ли чаты</b><span class="time">10 мин</span></div>
+<p>Сейчас в прототипе есть чат с экспертом (заготовленные ответы) и лента сообщества города.</p>
+<h3>Варианты</h3>
+<ul>
+<li>Без чатов в первой версии, только план и задачи.</li>
+<li>Только кнопка «Спросить эксперта», которая ведёт на форму с email.</li>
+<li>Оставить чат с экспертом и сообщество, как в прототипе.</li>
+</ul>
+<div class="dec"><b>Решение:</b></div></div>
 
-<p class="foot">Отметки в списке шагов не сохраняются, это просто чек-лист на экране.</p>
+<div class="item"><div class="ih"><span class="n">5</span><b>Что входит в первое приложение</b><span class="time">10 мин</span></div>
+<p>Пройтись по списку и для каждой функции решить: берём, позже или не делаем. Ниже текущее предложение из описания продукта, его и обсуждаем.</p>
+<table>
+<tr><th>Функция</th><th>Сейчас предлагается</th></tr>
+<tr><td>Приветствие и анкета из 9 вопросов</td><td class="s y">Берём</td></tr>
+<tr><td>Главная, план по разделам, экран задачи</td><td class="s y">Берём</td></tr>
+<tr><td>Бюджет переезда</td><td class="s y">Берём</td></tr>
+<tr><td>Чек-лист документов</td><td class="s y">Берём</td></tr>
+<tr><td>Напоминания в выбранное время</td><td class="s q">Новое, решаем в п. 1</td></tr>
+<tr><td>Рост Movo и поздравление</td><td class="s y">Берём</td></tr>
+<tr><td>Комната Movo, перья, награды</td><td class="s q">Решаем в п. 1</td></tr>
+<tr><td>Чат с экспертом, сообщество</td><td class="s q">Решаем в п. 4</td></tr>
+<tr><td>Тарифы (без реальной оплаты)</td><td class="s y">Берём</td></tr>
+<tr><td>Календарь, хранилище, вход через Apple и Google</td><td class="s l">Позже</td></tr>
+</table>
+<div class="dec"><b>Решение:</b></div></div>
+
+<h2>Итог встречи</h2>
+<div class="item">
+<table>
+<tr><th>Что делаем</th><th>Кто</th><th>Когда</th></tr>
+<tr><td>Описать настройку напоминаний</td><td></td><td></td></tr>
+<tr><td>Собрать Google-опрос</td><td></td><td></td></tr>
+<tr><td>Разослать опрос и собрать фидбек</td><td></td><td></td></tr>
+<tr><td>Зафиксировать состав первой версии</td><td></td><td></td></tr>
+<tr><td>Обновить описание продукта под решения</td><td></td><td></td></tr>
+</table></div>
+
+<p class="foot">Перед встречей можно открыть: <a href="journey.html">путь клиента</a>, <a href="index.html">живой прототип</a>. Пустые поля «Решение» удобно заполнить на встрече, а потом перенести в описание продукта.</p>
 </div></body>
 </html>
