@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HowToMove, главная</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#102D69; --navy-2:#32538F; --deep:#0C2557; --sky:#B6C9E7;
+  --burgundy:#9B2D4E; --blush:#F8E6EC; --bg:#F0F4F9; --line:#DDE4EF; --muted:#51617F;
+  --movo:154px; --stage:244px; --rise:34px; --tabs:82px; --top:54px; --pad:24px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%}body{min-height:100%;padding:24px 0}
+body{font-family:Manrope,system-ui,sans-serif;font-weight:500;color:var(--navy);background:#E3EAF4;
+  display:grid;place-items:center;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--navy-2);outline-offset:3px;border-radius:12px}
+.hero :focus-visible,.toast :focus-visible{outline-color:#fff}
+
+.phone{position:relative;width:390px;height:844px;border-radius:54px;overflow:hidden;overflow:clip;background:var(--bg);
+  box-shadow:0 0 0 9px #0B1730,0 0 0 10px #2A3B5E,0 40px 80px -24px rgba(16,45,105,.38)}
+.screen{position:absolute;inset:0 0 var(--tabs);overflow-y:auto;overscroll-behavior:none;scrollbar-width:none;
+  background:linear-gradient(var(--navy) 50%,var(--bg) 50%)}
+.screen::-webkit-scrollbar{display:none}
+
+/* статус-бар */
+.status{position:absolute;inset:0 0 auto;height:54px;z-index:6;color:#fff;pointer-events:none;background:var(--navy)}
+.status b{position:absolute;left:50px;top:18px;font-size:16px;font-weight:700;line-height:22px}
+.status i{position:absolute;left:50%;top:12px;width:120px;height:34px;margin-left:-60px;border-radius:20px;background:#050B1A}
+.status svg{position:absolute;right:30px;top:22px}
+
+/* герой */
+.hero{position:relative;background:var(--navy);color:#fff;padding-top:var(--top)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:50px;padding:0 var(--pad)}
+.place{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#fff}
+.avatar{width:44px;height:44px;margin-right:-4px;display:grid;place-items:center;border-radius:50%}
+.avatar span{width:36px;height:36px;border-radius:50%;background:var(--burgundy);display:grid;place-items:center;font-weight:700;font-size:15px}
+h1{font-size:40px;line-height:44px;font-weight:800;letter-spacing:-.035em;position:relative;z-index:1;padding:2px var(--pad) 0;margin-left:-2px}
+h1 span{display:block;margin-top:2px;font-size:23px;line-height:30px;font-weight:600;letter-spacing:-.02em;color:var(--sky)}
+.late-s h1 span{color:#F2BCCB}
+.stage{position:relative;height:var(--stage)}
+.stage svg.route{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.movo{position:absolute;width:var(--movo);height:var(--movo);transform-origin:46% 97%}
+.lab{position:absolute;font-size:13px;line-height:17px;font-weight:500;color:var(--sky);white-space:nowrap}
+.movo.sit{clip-path:polygon(0 0,76.300% 0,76.300% 65%,79% 68%,80.500% 74%,82% 79%,83.200% 88%,83% 100%,0 100%)}
+.lab.miss{color:#F2BCCB}
+.lab.c{transform:translateX(-50%);text-align:center}
+.lab b{display:block;font-weight:700;color:#fff}
+
+/* лист */
+.sheet{position:relative;background:#fff;border-radius:28px 28px 0 0;margin-top:-28px;padding:14px var(--pad) 16px}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;line-height:20px;font-weight:600;color:var(--muted);min-height:44px}
+.meta b{color:var(--burgundy);font-weight:700;font-size:15px}
+.stuck{flex:none;height:44px;display:grid;place-items:center}
+.stuck span{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 9px;border-radius:16px;background:#EEF3FA;color:var(--navy-2);font-weight:700;font-size:14px;transition:background .2s}
+.stuck:hover span{background:#D5E0F1}
+h2{font-size:25px;line-height:30px;font-weight:800;letter-spacing:-.03em;text-wrap:balance;margin-top:2px}
+.why{font-size:16px;line-height:23px;color:var(--muted);margin-top:6px;text-wrap:pretty}
+.acts{display:flex;gap:8px;margin-top:16px}
+.acts button{height:52px;border-radius:16px;font-weight:700;font-size:16px;transition:background .2s,transform .1s}
+.acts button:active{transform:scale(.985)}
+.main{flex:1;background:var(--navy);color:#fff;text-align:center}
+.main:hover{background:#1A3B80}
+.ready{display:flex;align-items:center;gap:8px;padding:0 20px 0 16px;background:#fff;box-shadow:inset 0 0 0 1.500px #7C93BD;color:var(--navy)}
+.ready:hover{box-shadow:inset 0 0 0 2px var(--navy)}
+.ready.on{background:var(--navy);color:#fff;box-shadow:none}
+.steps{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease);visibility:hidden}
+.steps.open{grid-template-rows:1fr;visibility:visible}
+.steps>div{overflow:hidden;min-height:0}
+.steps ol{padding-top:20px;counter-reset:s}
+.steps li{position:relative;counter-increment:s;padding:0 0 16px 40px;font-size:16px;line-height:24px;color:var(--navy)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:#E4EBF6;font-size:13px;font-weight:700;text-align:center}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:11px;top:28px;bottom:4px;width:2px;background:#E4EBF6}
+.soft{width:100%;height:48px;border-radius:14px;background:#E4EBF6;font-weight:700;font-size:15px;text-align:center}
+
+.next{background:var(--bg);padding:13px var(--pad) 28px}
+.next h3 span{font-weight:600}
+.next h3{display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:20px;font-weight:700;color:var(--muted)}
+.next ul+h3{margin-top:20px}
+.row,.row button{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;width:100%;min-height:44px;font-size:16px;line-height:22px;font-weight:600}
+.row:has(button){display:block}.row button:hover span{color:var(--navy-2)}
+.row time svg{margin-left:4px;vertical-align:-3px}
+.row+.row{border-top:1px solid var(--line)}
+.row time{font-size:14px;color:var(--muted);font-weight:600;white-space:nowrap}
+
+/* меню */
+.tabs{position:absolute;inset:auto 0 0;height:var(--tabs);background:#fff;border-top:1px solid var(--line);display:flex;padding:7px 10px 0;z-index:4}
+.tabs button{flex:1;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;line-height:14px;font-weight:600;color:var(--muted)}
+.tabs [aria-current]{color:var(--navy);font-weight:800}
+.homebar{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#0B1730;z-index:9;pointer-events:none}
+
+/* отмена */
+.toast{position:absolute;left:16px;right:16px;bottom:calc(var(--tabs) + 12px);z-index:5;background:var(--deep);color:#fff;border-radius:16px;
+  min-height:52px;padding:4px 8px 4px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;font-weight:600;
+  box-shadow:0 12px 28px -8px rgba(12,37,87,.5);opacity:0;visibility:hidden;transform:translateY(12px);transition:.25s var(--ease)}
+.toast.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s var(--ease),visibility 0s}
+.toast button{height:44px;padding:0 12px;font-weight:700;color:var(--sky)}
+
+/* помощь */
+.veil{position:absolute;inset:0;z-index:7;background:rgba(9,22,54,.55);opacity:0;visibility:hidden;transition:.25s}
+.help{position:absolute;inset:auto 0 0;z-index:8;background:#fff;border-radius:28px 28px 0 0;padding:24px var(--pad) 36px;transform:translateY(150%);visibility:hidden;transition:.34s var(--ease)}
+.on>.veil{opacity:1;visibility:visible}.on>.help{transform:none;visibility:visible;transition:transform .34s var(--ease),visibility 0s}
+@media(max-height:660px){.help img{display:none}}
+.movo{transition:opacity .2s}.phone:has(#helpWrap.on) :is(.movo,.shade,.lab,.late,.glow){opacity:0}
+#help:focus-visible{outline:none}
+.help h2{margin:0}
+.help>p{font-size:16px;line-height:23px;color:var(--muted);margin-top:6px}
+.help img{position:absolute;right:20px;top:-118px;width:122px}
+.help ul{margin-top:10px}
+.help li+li{border-top:1px solid var(--line)}
+.help li button{width:100%;min-height:56px;display:flex;align-items:center;justify-content:space-between;font-size:16px;line-height:22px;font-weight:700}
+.help li svg{transition:transform .2s;color:var(--muted)}.help [aria-expanded=true] svg{transform:rotate(180deg)}
+.help li p{font-size:15px;line-height:22px;color:var(--muted);padding:0 24px 16px 0;margin-top:-4px}
+.help .soft{margin-top:8px;background:none}
+
+@media (prefers-reduced-motion:no-preference){
+  .intro .ahead{animation:draw 1s .1s var(--ease) backwards}
+  .intro .movo{animation:arrive .8s var(--ease) backwards}
+  .intro .late{animation:show .4s .7s backwards}
+  .movo.hop{animation:hop .5s var(--ease)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes arrive{from{transform:translateX(-56px);opacity:0}}
+@keyframes show{from{opacity:0}}
+@keyframes hop{40%{transform:translateY(-12px)}}
+
+@media (max-width:440px){
+  :root{--top:env(safe-area-inset-top,0px);--tabs:calc(62px + env(safe-area-inset-bottom,0px))}
+  body{display:block;padding:0;background:var(--navy)}
+  .phone{width:100%;height:100dvh;border-radius:0;box-shadow:none}
+  .status,.homebar{display:none}
+  .bar{height:60px;padding-top:6px}
+}
+@media (max-width:440px) and (max-height:700px){
+  :root{--movo:128px;--stage:210px;--rise:28px}
+  h1{padding-top:0;font-size:36px;line-height:40px}h1 span{font-size:21px;line-height:27px}
+  .sheet{padding-top:10px}.acts{margin-top:12px}
+}
+@media (max-width:440px) and (max-height:600px){
+  :root{--movo:104px;--stage:184px;--rise:22px}
+  .bar{height:52px;padding-top:4px}h1{font-size:32px;line-height:35px}h1 span{font-size:19px;line-height:24px}
+}
+@media (max-width:350px){:root{--pad:20px}.lab{font-size:12px}h2{font-size:21px;line-height:26px}.ready{padding:0 14px 0 12px}}
+.states{display:flex;gap:6px;margin-top:28px;padding:5px;border-radius:16px;background:#D5E0F0}
+.states button{height:44px;padding:0 16px;border-radius:12px;font-weight:700;font-size:14px;color:var(--muted)}
+.states [aria-pressed=true]{background:#fff;color:var(--navy)}
+@media(max-width:440px){.states{display:none}}
+</style>
+</head>
+<body>
+<div class="phone intro" id="phone">
+  <div class="status" aria-hidden="true"><b>9:41</b><i></i>
+    <svg width="66" height="14" viewBox="0 0 66 14" fill="#fff"><rect y="8" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" width="3" height="13" rx="1"/><path d="M31 2.2c2.6 0 5 1 6.800 2.700l1.200-1.300A11.600 11.600 0 0 0 31 .4c-3.100 0-5.900 1.200-8 3.200l1.200 1.300A9.900 9.900 0 0 1 31 2.200Zm0 4.100c1.500 0 2.900.6 3.900 1.500l1.300-1.300A7.600 7.600 0 0 0 31 4.500c-2 0-3.800.8-5.200 2l1.300 1.300c1-.9 2.400-1.500 3.900-1.500Zm0 4L28.700 9.300 31 13l2.300-3.700A3.500 3.500 0 0 0 31 8.500a3.500 3.500 0 0 0-2.300.8Z"/><rect x="43.500" y=".5" width="19" height="12" rx="3.500" fill="none" stroke="#fff" opacity=".5"/><rect x="45" y="2" width="16" height="9" rx="2.200"/><rect x="64" y="4.500" width="1.500" height="4" rx=".75" opacity=".5"/></svg>
+  </div>
+
+  <main class="screen" id="screen">
+    <section class="hero" aria-labelledby="verdict">
+      <div class="bar">
+        <div class="place">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="5" r="2.400"/><circle cx="19" cy="19" r="2.400"/><path d="M8.500 5H15a3.500 3.500 0 0 1 0 7H9a3.500 3.500 0 0 0 0 7h6.500"/></svg>
+          Германия, учёба с 1 апреля
+        </div>
+        <button class="avatar" aria-label="Профиль, Аня" data-soon><span>А</span></button>
+      </div>
+      <h1 id="verdict" aria-live="polite"></h1>
+      <div class="stage" id="stage"></div>
+    </section>
+
+    <section class="sheet" id="now" aria-label="Сделать сейчас"></section>
+    <section class="next" id="next" aria-label="Следующие дела"></section>
+  </main>
+
+  <nav class="tabs" id="tabs" aria-label="Разделы">
+    <button aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3.300 4 9.200c-.6.5-1 1.300-1 2.100V18.500A2.500 2.500 0 0 0 5.500 21H9v-5a1.500 1.500 0 0 1 1.500-1.500h3A1.500 1.500 0 0 1 15 16v5h3.500a2.500 2.500 0 0 0 2.500-2.500v-7.200c0-.8-.4-1.600-1-2.100l-7-5.900a1.600 1.600 0 0 0-2 0Z"/></svg>Главная</button>
+    <button data-soon><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.500 6.500 1.500 1.500 2.500-3M3.500 16.500 5 18l2.500-3M12 7h8.500M12 17h8.500"/></svg>План</button>
+    <button data-soon><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.500 3H7.500A2.500 2.500 0 0 0 5 5.500v13A2.500 2.500 0 0 0 7.500 21h9a2.500 2.500 0 0 0 2.500-2.500v-10L13.500 3Zm0 0v5.500H19M9 13h6M9 16.500h4"/></svg>Документы</button>
+    <button data-soon><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 11.500c0 4.100-3.800 7.500-8.500 7.500-1.200 0-2.400-.2-3.400-.6L4 20l1.300-3.700a6.900 6.900 0 0 1-1.800-4.800C3.500 7.400 7.300 4 12 4s8.500 3.400 8.500 7.500Z"/></svg>Эксперты</button>
+  </nav>
+  <div class="homebar" aria-hidden="true"></div>
+
+  <div class="toast" id="toast" role="status"><span id="toastText"></span><button id="undo">Отменить</button></div>
+
+  <div id="helpWrap">
+    <div class="veil" id="veil"></div>
+    <div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpT" tabindex="-1">
+      <img src="movo/support.webp" alt="">
+      <h2 id="helpT">Что не получается?</h2>
+      <p>Так бывает, даже если делать всё вовремя.</p>
+      <ul id="cases"></ul>
+      <div class="acts"><button class="main" id="ask">Спросить эксперта</button></div>
+      <button class="soft" id="closeHelp">Закрыть</button>
+    </div>
+  </div>
+</div>
+<div class="states" role="group" aria-label="Состояние прототипа"><button data-s="ok">Успеваете</button><button data-s="tight">Впритык</button><button data-s="late">Виза опаздывает</button></div>
+
+<script>
+const $=s=>document.getElementById(s), N='\u00a0';
+const FLIGHT=88;                        // 22 декабря .. вылет 20 марта, в днях
+/* Все сроки и шаги это пример для прототипа. Запас = вылет минус ожидаемый ответ по визе. */
+const home={par:1,icon:'home',title:'Найти жильё с регистрацией',due:`До${N}20${N}февраля`,time:'можно по частям',short:'Поиск жилья',when:`до${N}20${N}февраля`,
+  why:`Адрес понадобится сразу после приезда.`,steps:['Выбрать район и бюджет','Спросить, дадут ли регистрацию','Подписать договор'],done:'Жильё найдено',stuck:['Никто не отвечает на заявки','Напишите в службу жилья вуза и добавьте временное жильё на первый месяц как запасной вариант.']};
+const reg={icon:'pin',short:'Регистрация адреса',when:'после приезда'}, fly={icon:'plane',short:'Вылет',when:`20${N}марта`};
+const ins={par:1,icon:'shield',title:'Оформить медицинскую страховку',due:`До${N}5${N}января`,short:'Страховка',when:`до${N}5${N}января`,
+  why:'Полис приложите к документам на визу.',steps:['Сравнить страховки для студентов','Заполнить заявку','Сохранить полис для визы'],done:'Страховка оформлена',stuck:['Непонятно, какую страховку выбрать','Сверьте требования на сайте посольства и вуза. Если они расходятся, спросите эксперта.']};
+const S={
+ ok:{h:'Вы успеваете',s:`Виза за${N}3${N}недели до${N}вылета`,pose:'plan',visa:21,ans:67,vl:`12${N}января`,al:`27${N}февраля`,ready:4,later:[fly,reg],tasks:[
+  {par:1,icon:'card',title:`Открыть заблокированный${N}счёт`,due:`До${N}28${N}декабря`,short:'Заблокированный счёт',when:`до${N}28${N}декабря`,why:`Счёт с деньгами на год. Нужен для${N}визы.`,
+   steps:['Выбрать банк или сервис','Подтвердить личность по паспорту','Перевести сумму на год учёбы','Сохранить подтверждение для визы'],done:'Счёт открыт',stuck:['Не проходит проверка личности','Попробуйте ещё раз днём, при ровном свете и с паспортом в руках. Не вышло, напишите в поддержку сервиса.']},ins,
+  {visa:1,icon:'doc',title:'Подать документы на визу',due:`12${N}января`,short:'Подать на визу',when:`12${N}января`,
+   why:`Ответ ждём примерно к${N}27${N}февраля.`,steps:['Проверить список документов','Прийти на подачу','Сохранить номер заявления'],done:'Документы поданы'},home]},
+ tight:{h:'Всё впритык',s:`Виза за${N}4${N}дня до${N}вылета`,pose:'reminder',visa:38,ans:84,vl:`29${N}января`,al:`16${N}марта`,ready:5,later:[{icon:'doc',short:'Подать на визу',when:`29${N}января`},fly,reg],tasks:[ins,
+  {par:1,icon:'doc',title:`Поискать запись на${N}визу пораньше`,due:'В любой день',short:'Запись пораньше',when:'в любой день',why:'Так запас станет больше.',ok:'Нашли',
+   steps:['Проверить центры в других городах','Включить уведомление о свободных местах','Перенести запись, если место нашлось'],done:'Запись найдена',
+   stuck:['Ранней записи нигде нет','Проверьте ещё раз завтра: места освобождаются, когда кто-то отменяет.'],
+   found:{h:'Вы успеваете',s:`Виза за${N}11${N}дней до${N}вылета`,pose:'plan',visa:31,ans:77,vl:`22${N}января`,al:`9${N}марта`,later:[{icon:'doc',short:'Подать на визу',when:`22${N}января`},fly,reg]}},
+  {par:1,icon:'doc',title:`Собрать документы на${N}визу заранее`,due:`До${N}15${N}января`,short:'Документы на визу',when:`до${N}15${N}января`,why:'Чтобы на подаче ничего не забыть.',
+   steps:['Сверить список с сайтом посольства','Сделать копии','Проверить фото и подписи'],done:'Документы собраны'},home]},
+ late:{h:'Виза опаздывает',s:`На${N}неделю позже вылета`,pose:'thinking',visa:49,ans:95,vl:`9${N}февраля`,al:`27${N}марта`,ready:6,later:[{icon:'doc',short:'Подать на визу',when:`9${N}февраля`},reg],tasks:[
+  {par:1,icon:'doc',title:`Поискать запись на${N}визу пораньше`,due:'Сегодня',short:'Запись на визу пораньше',when:'сегодня',why:`Нужна запись до${N}26${N}января. К${N}началу учёбы вы пока успеваете.`,
+   steps:['Проверить центры в других городах','Включить уведомление о свободных местах','Перенести запись, если место нашлось'],done:'Запись найдена',ok:'Нашли',
+   stuck:['Ранней записи нигде нет','Проверьте ещё раз завтра: места освобождаются, когда кто-то отменяет. А пока узнайте, можно ли перенести билет.'],
+   found:{h:'Вы успеваете',s:`Виза за${N}неделю до${N}вылета`,pose:'plan',visa:35,ans:81,vl:`26${N}января`,al:`13${N}марта`,later:[{icon:'doc',short:'Подать на визу',when:`26${N}января`},fly,reg]}},
+  {par:1,icon:'plane',title:`Узнать, можно${N}ли перенести билет`,due:'Сегодня',short:'Перенос билета',when:'сегодня',why:'На случай, если виза задержится.',
+   steps:['Открыть правила тарифа','Узнать цену переноса','Выбрать запасную дату'],done:'Правила проверены'},home]}
+};
+for(const k in S)S[k].start=[...S[k].tasks];
+const CASES=[
+ ['Сайт не работает или нет записи','Сохраните скриншот с датой: он покажет, что вы пробовали вовремя. Затем напишите в центр письмом.'],
+ ['Слишком долго нет ответа','Напишите письмом и попросите номер обращения. А пока можно искать жильё.'],
+ ['Не хватает документа','Спросите, можно ли подать сейчас и донести позже. Это решает центр, куда вы подаёте.']];
+const IC={card:'<rect x="2.500" y="4.500" width="17" height="13" rx="2.500"/><path d="M2.500 9h17M6 13.500h3"/>',shield:'<path d="M11 2.500 3.800 5v5.500c0 4.300 3 7.500 7.200 9 4.200-1.500 7.200-4.700 7.200-9V5L11 2.500ZM11 7.800v6M8 10.800h6"/>',home:'<path d="m3 9.800 8-6.800 8 6.800V18a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 3 18V9.800ZM8.500 19.500v-6h5v6"/>',
+ doc:'<path d="M12.500 2.500h-6A2 2 0 0 0 4.500 4.500v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-10l-5-5Zm0 0v5h5M8 12h6M8 15.500h4"/>',plane:'<path d="m19.500 2.500-8.200 17-2.600-6.700L2 10.200l17.500-7.700ZM8.700 12.800l4.300-4.300"/>',pin:'<path d="M11 19.500c-3-3.800-7-6.900-7-11a7 7 0 0 1 14 0c0 4.100-4 7.200-7 11Z"/><circle cx="11" cy="8.500" r="2.300"/>'};
+const icon=k=>`<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#32538F" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const cur=()=>{const b=S[mode],f=b.tasks.slice(0,done).find(t=>t.found);return f?{...b,...f.found,tasks:b.tasks}:b};
+const waitingNow=()=>S[mode].tasks.slice(0,done).some(t=>t.visa);
+let mode='ok', done=0, open=false, timer;
+
+function stage(prev){
+  const el=$('stage'),cs=getComputedStyle(document.documentElement),px=v=>parseFloat(cs.getPropertyValue(v));
+  const c=cur(),waiting=c.tasks.slice(0,done).some(t=>t.visa),from=waiting?c.visa:0,W=el.clientWidth,H=px('--stage'),M=px('--movo'),R=px('--rise'),pad=px('--pad');
+  const L=H-28-54, U=L-R, today=Math.round(W*.212), end=W-pad-8, late=c.ans>FLIGHT, span=Math.max(FLIGHT,c.ans)-from;
+  const x=d=>today+(end-today)*(d-from)/span, visa=x(c.visa), ans=late?end:Math.min(x(c.ans),end-26), flight=late?Math.min(x(FLIGHT),end-26):end;
+  const rest=!c.tasks[done], me=today;
+  const up=waiting?me+M*.43:visa+14, s1=up+R*1.300, m=(up+s1)/2;
+  const curve=`L${up} ${L}C${m} ${L} ${m} ${U} ${s1} ${U}`, n=c.ready+done;
+  const tail=late?`<path d="M${flight} ${U}H${end}" stroke="#F2BCCB" stroke-width="8" stroke-linecap="round"/>`:`<path d="M${ans} ${U}H${end}" stroke="#B6C9E7" stroke-width="8" stroke-linecap="round"/>`;
+  el.innerHTML=`
+  <svg class="route" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <defs>
+      <radialGradient id="g"><stop offset="0" stop-color="#3F63A6" stop-opacity=".75"/><stop offset="1" stop-color="#32538F" stop-opacity="0"/></radialGradient>
+      <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D3F82"/><stop offset="1" stop-color="#173672"/></linearGradient>
+    </defs>
+    <circle cx="${me+6}" cy="${L-M*.48}" r="${M*.82}" fill="url(#g)" class="glow"/>
+    <path d="M0 ${L}L${visa} ${L}${curve}L${W} ${U}V${H+30}H0Z" fill="url(#gr)"/>
+    <path d="M${me} ${L}H${waiting?up:visa}" stroke="#8FABD9" stroke-width="4"/>
+    <path class="late" d="M${waiting?up:visa} ${L}${curve}L${end} ${U}" fill="none" stroke="#8FABD9" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 9"/>
+    <path d="M0 ${L}H${me}" stroke="#fff" stroke-width="4"/>
+    <g class="late">${tail}
+      ${waiting?'':`<circle cx="${visa}" cy="${L}" r="6.500" fill="#102D69" stroke="#fff" stroke-width="3"/>`}
+      <circle cx="${ans}" cy="${U}" r="5" fill="#102D69" stroke="${late?'#F2BCCB':'#fff'}" stroke-width="3"/>
+      <path transform="translate(${flight} ${U-5})" d="M0 0C-4-7-10-11.500-10-18a10 10 0 0 1 20 0C10-11.500 4-7 0 0Z" fill="#fff"/><circle cx="${flight}" cy="${U-23}" r="3.800" fill="#9B2D4E"/>
+    </g>
+    <ellipse class="shade" cx="${me+M*(rest?-.02:.03)}" cy="${L+2}" rx="${M*(rest?.4:.2)}" ry="4" fill="#0A1C45" opacity=".55" style="filter:blur(1.500px)"/>
+  </svg>
+  <img class="movo ${rest?'sit ':''}${prev!=null&&done>prev?'hop':''}" src="movo/${c.tasks[done]?c.pose:'settle'}.webp" alt="" style="left:${me-M*.455}px;top:${L-M*.972}px">
+  <p class="lab c" style="left:${me}px;top:${L+13}px"><b>Сегодня</b></p>
+  ${waiting?'':`<p class="lab late c" style="left:${Math.max(visa,me+68)}px;top:${L+13}px"><b>Подача</b>${c.vl}</p>`}
+  ${late?`<p class="lab late c" style="left:${flight}px;bottom:${H-U+36}px"><b>Вылет</b>20${N}марта</p>
+  <p class="lab late miss" style="right:${pad}px;top:${L+13}px;text-align:right"><b>Виза</b>к${N}${c.al}</p>`
+  :`<p class="lab late" style="right:${pad}px;top:${L+13}px;text-align:right"><b>Вылет</b>20${N}марта</p>
+  <p class="lab late" style="right:${W-Math.min(ans+24,flight-16)}px;bottom:${H-U+14}px;text-align:right"><b>Виза</b>к${N}${c.al}</p>`}`;
+  el.setAttribute('role','img');el.setAttribute('aria-label',`Маршрут. Сделано ${n} из 15 дел. ${waiting?'Виза подана':'Подача на визу '+c.vl}. Ответ по визе ждём к ${c.al}. Вылет 20 марта. ${c.s}.`);
+}
+const tick='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.500 8.500 3 3 6-7"/></svg>';
+const quest='<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="M7 7.300a2 2 0 1 1 2.900 1.800c-.6.300-.9.700-.9 1.300"/><path d="M9 12.700v.01" stroke-width="2"/></svg>';
+const stuckB=q=>`<button class="stuck" id="stuck" aria-haspopup="dialog"><span>${quest}${q}</span></button>`;
+function render(prev){
+  const c=cur(), t=c.tasks[done], label='Показать шаги';
+  $('phone').classList.toggle('late-s',c.ans>FLIGHT);
+  $('verdict').innerHTML=`${c.h}<span>${c.s}</span>`;
+  stage(prev);
+  $('now').innerHTML=t?`
+    <div class="meta"><p><b>${t.due}</b></p>${stuckB('Застряли?')}</div>
+    <h2 id="title" tabindex="-1">${t.title}</h2>
+    <p class="why">${t.why}</p>
+    <div class="acts"><button class="main" id="toggle" aria-expanded="${open}" aria-controls="steps">${open?'Скрыть шаги':label}</button><button class="ready" id="markDone" aria-label="${t.ok||'Готово'}: ${t.title}">${tick}${t.ok||'Готово'}</button></div>
+    <div class="steps ${open?'open':''}" id="steps"><div><ol>${t.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div></div>`
+  :`<div class="meta"><p>На сегодня всё</p>${stuckB(waitingNow()?'Нет ответа?':'Есть вопрос?')}</div><h2 id="title" tabindex="-1">Можно отдохнуть</h2><p class="why">${mode=='ok'?`Документы поданы, осталось дождаться ответа. Movo${N}напомнит о${N}следующем шаге.`:'Movo напомнит, когда появится следующий шаг.'}</p>`;
+  const chev='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.500 4.500 4.500L6 12.500"/></svg>';
+  const row=r=>`<li class="row">${icon(r.icon)}<span>${r.short}</span><time>${r.when}</time></li>`;
+  const pick=r=>`<li class="row"><button data-pick="${c.tasks.indexOf(r)}">${icon(r.icon)}<span>${r.short}</span><time>${r.when}${chev}</time></button></li>`;
+  const rest=c.tasks.slice(done+1), par=rest.filter(r=>r.par), later=(waitingNow()?[{icon:'doc',short:'Ответ по визе',when:`к${N}${c.al}`}]:[]).concat(rest.filter(r=>!r.par),c.later);
+const cnt=`<span>Сделано ${c.ready+done} из${N}15</span>`;
+  $('next').innerHTML=(par.length?`<h3>Можно начать уже сейчас${cnt}</h3><ul>${par.map(pick).join('')}</ul>`:'')+`<h3>Дальше по плану${par.length?'':cnt}</h3><ul>${later.map(row).join('')}</ul>`;
+  if(t){
+    $('toggle').onclick=()=>{open=!open;$('steps').classList.toggle('open',open);$('toggle').textContent=open?'Скрыть шаги':label;$('toggle').setAttribute('aria-expanded',open);
+      if(open)setTimeout(()=>reveal('smooth'),340)};
+    $('markDone').onclick=complete;
+  }
+  $('stuck').onclick=()=>help(true);
+  document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const l=c.tasks,x=l.splice(+b.dataset.pick,1)[0];l.splice(done,0,x);open=false;render();$('screen').scrollTo({top:0,behavior:'smooth'});$('toast').classList.remove('on');$('title').focus({preventScroll:true})});
+  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==mode));
+}
+function reveal(b){const c=$('screen'),d=$('steps').getBoundingClientRect().bottom+20-c.getBoundingClientRect().bottom;if(d>0)c.scrollBy({top:d,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':b||'auto'})}
+function toast(text,undo){clearTimeout(timer);$('toastText').textContent=text;$('undo').hidden=!undo;$('undo').disabled=!undo;$('toast').classList.add('on');timer=setTimeout(()=>$('toast').classList.remove('on'),undo?7000:2600)}
+function complete(){
+  const t=S[mode].tasks[done]; $('markDone').classList.add('on'); $('markDone').disabled=true;
+  setTimeout(()=>{$('phone').classList.remove('intro');const p=done;done++;open=false;render(p);$('screen').scrollTo({top:0,behavior:'smooth'});toast(t.done,true);$('title').focus({preventScroll:true})},260);
+}
+$('undo').onclick=()=>{if($('undo').disabled||!done)return;$('undo').disabled=true;done--;open=false;render();$('toast').classList.remove('on');$('title').focus({preventScroll:true})};
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{mode=b.dataset.s;S[mode].tasks=[...S[mode].start];done=0;open=false;$('toast').classList.remove('on');help(false);render()});
+function cases(){
+  const t=S[mode].tasks[done], list=(t&&t.stuck?[t.stuck]:[]).concat(CASES).slice(0,3);
+  $('cases').innerHTML=list.map(([q,a],i)=>`<li><button aria-expanded="false" aria-controls="c${i}">${q}<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 5 5 5-5"/></svg></button><p id="c${i}" hidden>${a}</p></li>`).join('');
+  $('cases').querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-expanded')=='true';$('cases').querySelectorAll('button').forEach(x=>{x.setAttribute('aria-expanded',false);x.nextElementSibling.hidden=true});if(!o){b.setAttribute('aria-expanded',true);b.nextElementSibling.hidden=false}});
+}
+$('ask').onclick=()=>{help(false);toast('Чат с экспертом появится в следующей версии')};
+function help(on){if(on){cases();const p=$('phone').getBoundingClientRect(),n=$('now').getBoundingClientRect();document.querySelector('.help').style.minHeight=Math.max(0,Math.min(p.height*.72,p.bottom-n.top))+'px'}
+  $('helpWrap').classList.toggle('on',on); ['screen','tabs','toast'].forEach(i=>$(i).inert=on);
+  on?$('help').focus({preventScroll:true}):$('stuck')?.focus({preventScroll:true});
+}
+$('veil').onclick=$('closeHelp').onclick=()=>help(false);
+document.onkeydown=e=>{if(!$('helpWrap').classList.contains('on'))return;
+  if(e.key=='Escape')help(false);
+  if(e.key=='Tab'){const b=[...$('help').querySelectorAll('button')],a=document.activeElement;
+    if(e.shiftKey&&(a==b[0]||a==$('help'))){e.preventDefault();b.at(-1).focus()}else if(!e.shiftKey&&a==b.at(-1)){e.preventDefault();b[0].focus()}}};
+document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>toast('В прототипе собрана только главная'));
+
+const h=location.hash.slice(1); if(S[h])mode=h; if(/^done\d$/.test(h))done=Math.min(4,+h[4]); if(h=='open')open=true; if(h=='found'){mode='late';done=1}
+render(); if(h=='help')help(true); if(h=='open')setTimeout(reveal,400);
+addEventListener('resize',()=>{$('phone').classList.remove('intro');stage()});
+</script>
+</body>
+</html>
